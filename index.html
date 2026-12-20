@@ -87,7 +87,7 @@
   #drawCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
   #skelSvg{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
   #stage.tool-draw #drawCanvas,#stage.tool-skel #skelSvg{pointer-events:auto}
-  #skelSvg .bone{stroke:#fde047;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+  #skelSvg .bone{stroke:#fde047;stroke-width:3;stroke-linecap:round}
   #skelSvg .joint{fill:#111;stroke:#fde047;stroke-width:3;cursor:grab;pointer-events:auto}
   #skelSvg .jlabel{fill:#fef9c3;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.85);stroke-width:3px;pointer-events:none}
   /* ---- transport ---- */
@@ -397,17 +397,119 @@
   .result-links a,.result-links button{flex:1;min-width:160px;min-height:52px;border-radius:12px;font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px 12px;background:var(--cyan);color:#082f3f;border:1px solid var(--cyan)}
   .result-links button{background:var(--panel2);color:var(--text);border-color:var(--line)}
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.cam-badge .rec-dot{animation:none}.tabbar button:active{transform:none}}
+  /* ---- 見やすさ改善：入口カード・大きい文字とボタン・余白 ---- */
+  body{font-size:17px;line-height:1.65}
+  .wrap{padding:18px 16px 36px}
+  .lead{font-size:16px;margin:4px 2px 16px}
+  .entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .entry-card{
+    text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:20px;
+    padding:18px 16px;min-height:132px;display:flex;flex-direction:column;gap:6px;color:var(--text);
+  }
+  .entry-card .entry-num{
+    width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:900;background:var(--lime);color:#1a2e05;
+  }
+  .entry-card:nth-child(2) .entry-num{background:var(--cyan);color:#082f3f}
+  .entry-card:nth-child(3) .entry-num{background:var(--red);color:#2a0a12}
+  .entry-card:nth-child(4) .entry-num{background:var(--amber);color:#451a03}
+  .entry-card .entry-title{font-size:21px;font-weight:900;line-height:1.3}
+  .entry-card .entry-desc{font-size:14px;color:var(--sub);line-height:1.55}
+  @media (min-width:768px){.entry-grid{grid-template-columns:repeat(4,1fr)}.entry-card{min-height:150px}}
+  .tab-lead{
+    font-size:17px;font-weight:800;color:#ecfccb;background:#16200f;border:1px solid #334d1a;
+    border-radius:14px;padding:14px 16px;margin:18px 0 4px;grid-column:1/-1;
+  }
+  .tab-lead small{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-top:2px}
+  .panel{padding:22px 20px;margin-top:20px;border-radius:20px}
+  .panel h2{font-size:21px;margin-bottom:8px}
+  .panel .desc{font-size:15px;margin-bottom:16px}
+  .btn{min-height:60px;font-size:17px;padding:10px 18px;border-radius:14px}
+  .mini{min-height:54px;font-size:15px}
+  .filebtn{min-height:60px;font-size:17px}
+  .seg button{min-height:60px;font-size:16px}
+  .tbtn{min-height:62px;font-size:16px}
+  .speeds button{min-height:54px;font-size:16px}
+  .tag-btns{gap:12px}
+  .tag-btns button{min-height:88px;font-size:21px;border-radius:16px}
+  .tag-btns button small{font-size:12px}
+  .tabbar button{font-size:14px;min-height:68px}
+  .note{font-size:14px;padding:14px 16px}
+  .details-box{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:6px 16px;margin-top:16px;grid-column:1/-1;
+  }
+  .details-box>summary{
+    cursor:pointer;font-weight:900;font-size:16px;color:var(--sub);
+    padding:14px 2px;list-style:none;min-height:52px;display:flex;align-items:center;gap:8px;
+  }
+  .details-box>summary::-webkit-details-marker{display:none}
+  .details-box>summary::after{content:"▸";margin-left:auto;font-size:18px}
+  .details-box[open]>summary::after{content:"▾"}
+  .details-box .panel{margin-top:4px;margin-bottom:14px}
+  #transport .details-box{background:transparent;border:0;padding:0;margin-top:8px}
+  #transport .details-box>summary{padding:10px 2px;min-height:48px;font-size:14px}
+  .glossary{margin:0 0 14px;display:grid;gap:10px;font-size:15px}
+  .glossary dt{font-weight:900;color:var(--lime)}
+  .glossary dd{margin:0;color:var(--sub)}
+  @media (max-width:560px){
+    .entry-card{min-height:124px;padding:16px 14px}
+    .entry-card .entry-title{font-size:19px}
+    .panel{padding:20px 16px}
+    .tbtn{min-height:58px;font-size:14px}
+    #playBtn{font-size:17px}
+    .speeds button{min-height:50px;font-size:15px}
+  }
+  /* ---- 単体／比較の分離 ---- */
+  #stage.is-single .paneA{left:0;top:0;width:100%;height:100%;border:0}
+  #stage.is-single .paneB{display:none}
+  #stage.is-single .badge{display:none}
+  body.is-single #timeBWrap,body.is-single .ab-label{display:none}
+  body:not(.is-single) #singlePicker{display:none}
+  #singlePicker{margin-top:12px}
+  #singlePicker .filename{text-align:center;font-size:13px}
+  body.is-single #poseSrcB{display:none}
+  /* ---- 投球／バッティング切替：現在のモードを色ではっきり ---- */
+  .sport-seg{padding:8px;gap:8px;margin-bottom:16px;border-radius:18px}
+  .sport-seg button{min-height:72px;font-size:20px;border-radius:13px;opacity:.45;white-space:nowrap;letter-spacing:-.02em}
+  .sport-seg button small{font-size:12px}
+  .sport-seg button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
+  .sport-seg button[aria-pressed="true"]::before{content:"✓ "}
 </style>
 </head>
-<body>
+<body class="is-single">
 <div class="wrap">
-  <p class="lead" id="leadText"><strong>投球フォームを2本の動画で比べる見本アプリ</strong>です。並べる／重ねる、スロー再生、コマ送り、線と骨組みの描画、回転数メモまで試せます。動画を選ばなくても、見本アニメーションで操作を試せます。下のタブで「比較／タギング／描画／計測／保存」を切り替えられます。遅延再生・AI骨組み・選手ごとの保存・注釈入り動画の書き出しも入っています。</p>
-  <div class="sport-seg" role="group" aria-label="投球・打撃モード">
-    <button id="sportPitch" aria-pressed="true">⚾ 投球モード<small>リリースでタイミングを合わせる</small></button>
-    <button id="sportBat" aria-pressed="false">🏏 バッティングモード<small>インパクトでタイミングを合わせる</small></button>
+  <p class="lead" id="leadText"><strong>フォームを動画で見るアプリ</strong>です。まず投球かバッティングかを選び、やりたいことをカードから選んでください。動画がなくても見本アニメーションで試せます。</p>
+  <!-- 投球／バッティング切替：上部にこれ一つだけ。画面は共通で、タグ・局面・見本だけが変わる -->
+  <div class="sport-seg" role="group" aria-label="投球・バッティングの切り替え">
+    <button id="sportPitch" aria-pressed="true">⚾ 投球<small>タグ・見本が投球用に</small></button>
+    <button id="sportBat" aria-pressed="false">🏏 バッティング<small>タグ・見本が打撃用に</small></button>
   </div>
-  <!-- ステージ -->
-  <div id="stage" class="mode-side">
+  <!-- 入口カード：やりたいことから選ぶ -->
+  <div class="entry-grid" role="group" aria-label="やりたいことから選ぶ">
+    <button type="button" class="entry-card" data-entry-tab="tagging" data-entry-target="camBox">
+      <span class="entry-num" aria-hidden="true">1</span>
+      <span class="entry-title">撮ってタギング</span>
+      <span class="entry-desc">カメラで撮りながら、良い球に印（タグ）を付ける</span>
+    </button>
+    <button type="button" class="entry-card" data-entry-tab="compare" data-entry-target="stage">
+      <span class="entry-num" aria-hidden="true">2</span>
+      <span class="entry-title">2動画を比較</span>
+      <span class="entry-desc">2本の動画を並べる／重ねて、フォームの違いを見る</span>
+    </button>
+    <button type="button" class="entry-card" data-entry-tab="tagging" data-entry-target="ytPanel">
+      <span class="entry-num" aria-hidden="true">3</span>
+      <span class="entry-title">YouTubeを分析</span>
+      <span class="entry-desc">試合映像のURLを貼って、場面に印を付けて見返す</span>
+    </button>
+    <button type="button" class="entry-card" data-entry-tab="save" data-entry-target="savePanel">
+      <span class="entry-num" aria-hidden="true">4</span>
+      <span class="entry-title">保存した記録</span>
+      <span class="entry-desc">選手ごとに保存したタグやメモを呼び出す</span>
+    </button>
+  </div>
+  <!-- ステージ：単体モードでは動画1本を大きく、比較タブでのみ2本表示 -->
+  <div id="stage" class="mode-side is-single">
     <div class="pane paneA" id="paneA">
       <canvas class="sample" id="sampleA" aria-label="見本アニメーションA"></canvas>
       <video id="videoA" playsinline muted loop preload="auto"></video><div class="yt" id="ytA"></div>
@@ -434,24 +536,34 @@
       <button class="tbtn" id="fwd10">+1秒<small>進む</small></button>
     </div>
     <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
-    <div class="times"><span>A <b id="timeA">0.00秒</b></span><span id="seekLabel">位置を動かすと2本とも動きます</span><span>B <b id="timeB">0.00秒</b></span></div>
+    <div class="times"><span><span class="ab-label">A </span><b id="timeA">0.00秒</b></span><span id="seekLabel">位置を動かすと動画が動きます</span><span id="timeBWrap">B <b id="timeB">0.00秒</b></span></div>
     <div class="speeds" role="group" aria-label="再生速度">
       <button data-speed="0.1" aria-pressed="false">0.1倍</button>
       <button data-speed="0.25" aria-pressed="false">0.25倍</button>
       <button data-speed="0.5" aria-pressed="false">0.5倍</button>
       <button data-speed="1" aria-pressed="true">1倍（通常）</button>
     </div>
+    <details class="details-box">
+    <summary>詳しい設定：コマ単位の微調整（1コマずつ動かす）</summary>
     <div class="frame-row" role="group" aria-label="コマ単位の微調整">
       <span class="flabel">コマ微調整（240fps換算・1コマ＝1/240秒）</span>
       <button data-frame-step="-10">−10コマ</button>
       <button data-frame-step="-1">−1コマ</button>
       <button data-frame-step="1">＋1コマ</button>
       <button data-frame-step="10">＋10コマ</button>
-      <span id="frameInfo">A 現在 0.000秒（約0コマ目）／1コマ＝1/240秒≒4.2ミリ秒</span>
+      <span id="frameInfo">現在 0.000秒（約0コマ目）／1コマ＝1/240秒≒4.2ミリ秒</span>
     </div>
+    </details>
   </div>
 
-  <div class="tab-panel" data-panel="compare" role="tabpanel" aria-label="比較">
+  <!-- 単体モード用：動画1本を選ぶ（比較タブではA/B選択に切り替わる） -->
+  <div id="singlePicker">
+    <label class="filebtn a">📹 動画を選ぶ（1本）<input type="file" id="fileSingle" accept="video/*"></label>
+    <div class="filename" id="nameSingle">未選択（見本アニメーション表示中）</div>
+  </div>
+
+  <div class="tab-panel" data-panel="compare" role="tabpanel" aria-label="比較" hidden>
+  <p class="tab-lead">比較：2本の動画を並べて、フォームの違いを見比べる画面です。<small>まず動画A（お手本）と動画B（比べる方）を選んでください。</small></p>
   <div class="privacy"><span aria-hidden="true">🔒</span><span>選んだ動画は<strong>この端末の中だけで</strong>再生され、どこにもアップロードされません。ページを閉じると動画の選択は消えますが、「保存」タブで選手ごとに保存したタグ・メモはこの端末の中に残ります（動画ファイル自体は保存されません）。</span></div>
 
   <!-- 動画選択 -->
@@ -468,7 +580,7 @@
     </div>
     <div class="picker">
       <div class="tag"><span class="dot b"></span>動画B（比べる方）</div>
-      <p class="hint" id="hintB">例：今日の投球／気になるフォーム</p>
+      <p class="hint" id="hintB">例：今日のフォーム／気になる動き</p>
       <label class="filebtn b">📹 動画Bを選ぶ<input type="file" id="fileB" accept="video/*"></label>
       <div class="filename" id="nameB">未選択（見本アニメーション表示中）</div>
       <div class="row">
@@ -488,7 +600,7 @@
   <!-- タイミング調整 -->
   <section class="panel">
     <h2>開始タイミングを合わせる</h2>
-    <p class="desc" id="timingDesc">2本の「リリースの瞬間」がそろうように、Bの開始位置をずらします。まず両方をリリース付近で止めてから、少しずつ動かすのがコツです。</p>
+    <p class="desc" id="timingDesc">2本の決定的な瞬間（リリース／インパクト）がそろうように、Bの開始位置をずらします。まず両方をその付近で止めてから、少しずつ動かすのがコツです。</p>
     <div class="slider-row">
       <label for="offset">Bをずらす</label>
       <input type="range" id="offset" min="-2" max="2" step="0.01" value="0">
@@ -510,7 +622,7 @@
   <!-- 重ね調整 -->
   <section class="panel hidden" id="overlayPanel">
     <h2>重ね方の調整（サイマルカム風）</h2>
-    <p class="desc" id="overlayDesc">上の動画Bを半透明にして、位置と大きさをAに合わせます。マウンドや体の中心がそろうと、腕の位置の違いが見えやすくなります。</p>
+    <p class="desc" id="overlayDesc">上の動画Bを半透明にして、位置と大きさをAに合わせます。地面や体の中心がそろうと、腕やバットの位置の違いが見えやすくなります。</p>
     <div class="slider-row"><label for="opacity">Bの濃さ</label><input type="range" id="opacity" min="10" max="90" step="1" value="50"><output id="opacityOut">50%</output></div>
     <div class="slider-row"><label for="posX">左右の位置</label><input type="range" id="posX" min="-40" max="40" step="0.5" value="0"><output id="posXOut">0%</output></div>
     <div class="slider-row"><label for="posY">上下の位置</label><input type="range" id="posY" min="-40" max="40" step="0.5" value="0"><output id="posYOut">0%</output></div>
@@ -523,36 +635,48 @@
   <!-- チェックポイント -->
   <section class="panel">
     <h2>局面を記録して行き来する</h2>
-    <p class="desc" id="checksDesc">動画Aで「トップ」「リリース」などの瞬間を記録しておくと、ボタンひとつでその場面に戻れます。</p>
+    <p class="desc" id="checksDesc">動画Aで局面（トップ、リリース／インパクトなど）の瞬間を記録しておくと、ボタンひとつでその場面に戻れます。</p>
     <div class="checks" id="checks"></div>
   </section>
 
-  <!-- 使い方 -->
+  <!-- 使い方・用語（詳しい説明は折りたたみ） -->
+  <details class="details-box">
+  <summary>詳しい説明：おすすめの比べ方と用語メモ</summary>
   <section class="panel">
     <h2>おすすめの比べ方</h2>
     <ol class="steps" id="tipsList">
       <li><b>同じ角度で撮る：</b>真横（3塁側など）から、同じ距離・同じ高さで撮ると比べやすくなります。</li>
-      <li><b>リリースで合わせる：</b>両方をリリースの瞬間で止め、「開始タイミング」でずれを調整します。</li>
+      <li><b>決定的な瞬間で合わせる：</b>両方をリリース／インパクトの瞬間で止め、「開始タイミング」でずれを調整します。</li>
       <li><b>スローで見る：</b>0.25倍で全体、気になる場面はコマ送りで1コマずつ確認します。</li>
       <li><b>重ねて違いを見る：</b>「重ねる」モードで濃さ50%くらいにすると、肘や踏み込みの差が浮かび上がります。</li>
       <li><b>線と骨組みで残す：</b>気づいた点に線を引いてスクリーンショットを撮ると、練習ノート代わりになります。</li>
     </ol>
+    <h2 style="margin-top:20px">用語メモ</h2>
+    <dl class="glossary">
+      <div><dt>タグ（タギング）</dt><dd>動画の場面に付ける「しおり」。タップするとその場面へすぐ戻れます。</dd></div>
+      <div><dt>骨組み</dt><dd>頭・肩・肘などの関節をつないだ線。肘や膝の角度が自動で出ます。</dd></div>
+      <div><dt>切り出し範囲（デュレーション）</dt><dd>タグの前後何秒を1つの場面として見るかの設定です。</dd></div>
+      <div><dt>遅延再生</dt><dd>カメラ映像を数秒遅らせて流す機能。投げ終わって画面を見ると、自分の投球が再生されます。</dd></div>
+      <div><dt>rpm／fps</dt><dd>rpmは1分あたりの回転数、fpsは1秒あたりのコマ数です。</dd></div>
+    </dl>
   </section>
+  </details>
   </div>
-  <div class="tab-panel" data-panel="tagging" role="tabpanel" aria-label="タギング" hidden>
-  <section class="yt-panel" aria-label="YouTube動画">
+  <div class="tab-panel" data-panel="tagging" role="tabpanel" aria-label="タギング">
+  <p class="tab-lead">タギング：撮りながら／見ながら、良い場面に印（タグ）を付ける画面です。<small>タグ＝あとでその場面へすぐ戻れる「しおり」です。</small></p>
+  <section class="yt-panel" id="ytPanel" aria-label="YouTube動画">
     <div class="yt-head"><strong>▶ YouTubeの試合映像</strong><span>URLを貼るとここで再生して、ライブタギングできます</span></div>
     <div class="yt-row">
       <input id="ytUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube動画のURL">
-      <button class="primary" id="ytLoadA">Aで開く</button>
-      <button id="ytLoadB">Bで開く</button>
+      <button class="primary" id="ytLoadA">▶ この動画を開く</button>
+      <button id="ytLoadB">比較のBで開く</button>
     </div>
     <div class="yt-status" id="ytStatus">草野球の試合映像などを貼って、良い場面にタグを付けられます。タグからは時刻付きリンク（t=秒）を作って共有できます。YouTubeのスローは0.25倍までです。</div>
   </section>
   <!-- ライブタギング -->
   <section class="panel" id="tagPanel">
     <h2>ライブタギング</h2>
-    <p class="desc" id="tagDesc">再生しながら大きなボタンを押すと、その時刻にタグが付きます。試合映像を見ながら「良い球」「要確認」を残すのに使えます。</p>
+    <p class="desc" id="tagDesc">再生しながら大きなボタンを押すと、その時刻にタグが付きます。試合映像を見ながら「良い球／良い打球」「要確認」を残すのに使えます。</p>
     <div class="cam-head"><strong>🎥 その場で撮影しながらタギング</strong><span>録画開始からの時刻でタグが付きます</span></div>
     <div class="cam-view" id="camView">
         <video id="camVideo" playsinline webkit-playsinline muted autoplay></video>
@@ -617,6 +741,8 @@
       <button id="addCustomTag">今の時刻に付ける</button>
     </div>
     <div id="tagStatus" aria-live="polite"></div>
+    <details class="details-box">
+    <summary>詳しい設定：切り出し範囲（タグの前後何秒を見るか）</summary>
     <div class="dur-box" id="durBox">
       <div class="dur-head"><strong>✂ デュレーション（切り出し範囲）</strong><span>タグの前後何秒を見るかを決めます</span></div>
       <p class="dur-desc">たとえば「前3秒・後5秒」なら、タグを付けた瞬間の3秒前から5秒後まで（合計8秒）が1つの場面になります。下のタグ一覧から、その範囲だけを再生したり、クリップとして保存したりできます。</p>
@@ -648,6 +774,7 @@
       <div id="clipResult"></div>
       <p class="dur-note">YouTubeのタグは、時刻付きリンクが「範囲の開始時刻」から始まるようになります。書き出しテキストにも各タグの範囲が入ります。撮影した動画・読み込んだ動画は、範囲だけのクリップ保存も試せます（範囲の長さだけ再生しながら切り出すので、少し時間がかかります。音声は入りません）。YouTube映像はクリップ保存できないので、範囲再生とリンク共有を使ってください。設定は「保存」タブで選手ごとに保存すると、一緒に残ります。</p>
     </div>
+    </details>
     <div id="tagTrack" aria-label="タグの位置"><div class="line"></div></div>
     <div class="tag-head">
       <strong>タグ一覧 <span id="tagCount"></span></strong>
@@ -663,10 +790,11 @@
 
   </div>
   <div class="tab-panel" data-panel="draw" role="tabpanel" aria-label="描画・骨組み" hidden>
+  <p class="tab-lead">描画：止めた画面に線や骨組みを描いて、角度を確認する画面です。<small>骨組み＝頭・肩・肘などの関節をつないだ線のことです。</small></p>
   <!-- 描画・骨組み -->
   <section class="panel">
     <h2>線・円・骨組みを描く</h2>
-    <p class="desc" id="drawDesc">止めた画面の上に、腕の角度や踏み込み位置を書き込めます。骨組みは、AI自動検出（下のボタン）と、関節をタップで置いていく手動方式の両方が使えます。</p>
+    <p class="desc" id="drawDesc">止めた画面の上に、腕やバットの角度、踏み込み位置を書き込めます。骨組みは、AI自動検出（下のボタン）と、関節をタップで置いていく手動方式の両方が使えます。</p>
     <div class="btnrow" role="group" aria-label="描画ツール">
       <button class="btn tool-btn" data-tool="none" aria-pressed="true">操作（描かない）</button>
       <button class="btn tool-btn" data-tool="line" aria-pressed="false">／ 直線</button>
@@ -707,6 +835,7 @@
 
   </div>
   <div class="tab-panel" data-panel="measure" role="tabpanel" aria-label="計測" hidden>
+  <p class="tab-lead">計測：回転数や球速の目安をメモ・計算する画面です。<small>rpm＝1分あたりの回転数、fps＝1秒あたりのコマ数です。</small></p>
   <!-- 回転数 -->
   <section class="panel" id="spinPanel">
     <h2>回転数メモ（手入力＋数える補助）</h2>
@@ -796,14 +925,21 @@
   <section class="panel">
     <h2>撮影ガイド（比較の精度を上げる撮り方）</h2>
     <p class="desc">比較や重ね合わせの精度は、撮り方でほぼ決まります。2本とも同じ条件で撮るのが一番のコツです。</p>
-    <ul class="guide" id="guideList"></ul>
+    <ul class="guide" id="guideList">
+      <li><b>真横から撮る：</b>投げる／打つ方向が画面の左右になる位置から。腕やバットの動きが一番よく見えます。</li>
+      <li><b>同じ角度・同じ距離・同じ高さ：</b>地面に目印を置いて毎回そろえます。カメラの高さは腰〜胸くらいが目安です。</li>
+      <li><b>240fpsのスローモーション推奨：</b>iPhoneのスローモーション（240fps＝1秒に240コマ）なら、決定的な瞬間をコマ単位で確認できます。</li>
+      <li><b>全身が入る画角で固定：</b>三脚やフェンスに固定し、腕やバットの先が切れない画角に。ズームは毎回同じにします。</li>
+      <li><b>明るい場所で、前後に余分を：</b>逆光を避け、動きの前後に2〜3秒ずつ余分に撮ると、タイミング合わせが楽になります。</li>
+    </ul>
   </section>
 
   </div>
   <div class="tab-panel" data-panel="save" role="tabpanel" aria-label="保存" hidden>
-  <section class="panel">
+  <p class="tab-lead">保存：選手ごとにタグやメモを保存して、あとで呼び出す画面です。<small>保存先はこの端末の中だけです（動画ファイル自体は保存されません）。</small></p>
+  <section class="panel" id="savePanel">
     <h2>選手ごとに保存する</h2>
-    <p class="desc">選手名・日付・メモと、今のタグ（球種・結果・時刻）やデュレーション設定、線・骨組みを、この端末のブラウザ内（localStorage）に保存します。次に開いたときも一覧から呼び出せます。</p>
+    <p class="desc">選手名・日付・メモと、今のタグ（球種・結果・時刻）や切り出し範囲の設定、線・骨組みを、この端末の中に保存します。次に開いたときも一覧から呼び出せます。</p>
     <p class="note"><strong>正直な注意：</strong>動画ファイル自体は保存されません（ブラウザの制限です）。呼び出したあと、同じ動画を選び直してください。YouTubeのタグは、呼び出し時に自動で読み込み直します。端末を変えると保存は引き継がれないので、大事な記録は下のJSON書き出しでバックアップしてください。</p>
     <div class="form-grid" style="margin-top:12px">
       <div class="field">
@@ -873,8 +1009,8 @@
   </div>
 </div>
 <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
-  <button type="button" role="tab" data-tab="compare" aria-selected="true"><span class="ticon" aria-hidden="true">⚖️</span>比較</button>
-  <button type="button" role="tab" data-tab="tagging" aria-selected="false"><span class="ticon" aria-hidden="true">🏷️</span>タギング</button>
+  <button type="button" role="tab" data-tab="compare" aria-selected="false"><span class="ticon" aria-hidden="true">⚖️</span>比較</button>
+  <button type="button" role="tab" data-tab="tagging" aria-selected="true"><span class="ticon" aria-hidden="true">🏷️</span>タギング</button>
   <button type="button" role="tab" data-tab="draw" aria-selected="false"><span class="ticon" aria-hidden="true">✏️</span>描画</button>
   <button type="button" role="tab" data-tab="measure" aria-selected="false"><span class="ticon" aria-hidden="true">📐</span>計測</button>
   <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">💾</span>保存</button>
@@ -964,9 +1100,10 @@ if(video.dataset.url) URL.revokeObjectURL(video.dataset.url);
 var url=URL.createObjectURL(file);
 video.dataset.url=url; video.src=url; video.playbackRate=speed;
 pane.classList.add("has-video");
-if(which==="A"){ fileA=true; $("nameA").textContent=file.name;}
+if(which==="A"){ fileA=true; $("nameA").textContent=file.name; $("nameSingle").textContent=file.name;}
 else{ fileB=true; $("nameB").textContent=file.name;}
 pauseAll();
+requestFrame();
 }
 function clearVideo(which){
 if(which==="A") cam.inA=false;
@@ -974,11 +1111,13 @@ clearYouTube(which);
 var video=videoOf(which), pane=which==="A"?paneA:paneB;
 video.pause(); video.removeAttribute("src"); video.load();
 if(video.dataset.url){ URL.revokeObjectURL(video.dataset.url); delete video.dataset.url;}
-if(which==="A"){ fileA=false; $("nameA").textContent="未選択（見本アニメーション表示中）"; $("fileA").value="";}
+if(which==="A"){ fileA=false; $("nameA").textContent="未選択（見本アニメーション表示中）"; $("nameSingle").textContent="未選択（見本アニメーション表示中）"; $("fileA").value=""; $("fileSingle").value="";}
 else{ fileB=false; $("nameB").textContent="未選択（見本アニメーション表示中）"; $("fileB").value="";}
 if(!loaded(which)) pane.classList.remove("has-video");
+requestFrame();
 }
 $("fileA").addEventListener("change",function(e){ loadVideo("A",e.target.files[0]);});
+$("fileSingle").addEventListener("change",function(e){ loadVideo("A",e.target.files[0]);});
 $("fileB").addEventListener("change",function(e){ loadVideo("B",e.target.files[0]);});
 $("clearA").addEventListener("click",function(){ clearVideo("A");});
 $("clearB").addEventListener("click",function(){ clearVideo("B");});
@@ -1072,6 +1211,7 @@ box.innerHTML='<iframe id="'+frameId+'" src="'+src+'" title="YouTube動画'+whic
 '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 pane.classList.add("has-video","has-yt");
 $(which==="A"?"nameA":"nameB").textContent="YouTube："+parsed.id;
+if(which==="A") $("nameSingle").textContent="YouTube："+parsed.id;
 applyFlip();
 $("ytStatus").textContent="動画"+which+"にYouTubeを読み込みました。再生しながら下の大きなボタンでタグを付けられます。";
 ensureYtApi();
@@ -1087,8 +1227,8 @@ if(yt.start>0) seekPane(which,yt.start);
 },
 onStateChange:function(ev){
 if(which!=="A") return;
-if(ev.data===1){ playing=true; setPlayLabel();}
-else if(ev.data===2){ playing=false; setPlayLabel();}
+if(ev.data===1){ playing=true; setPlayLabel(); scheduleLoop();}
+else if(ev.data===2){ playing=false; setPlayLabel(); requestFrame();}
 }
 }
 });
@@ -1096,6 +1236,7 @@ else if(ev.data===2){ playing=false; setPlayLabel();}
 };
 if(ytApiReady) attach(); else ytPending.push(attach);
 renderTags();
+requestFrame();
 }
 $("ytLoadA").addEventListener("click",function(){ loadYouTube("A");});
 $("ytLoadB").addEventListener("click",function(){ loadYouTube("B");});
@@ -1133,9 +1274,13 @@ $("opacity").value=50; $("posX").value=0; $("posY").value=0; $("scaleB").value=1
 
 /* ---------- 再生 ---------- */
 function setPlayLabel(){
-$("playBtn").innerHTML=playing?"⏸ 一時停止<small>2本まとめて</small>":"▶ 同時再生<small>2本まとめて</small>";
+var compare=typeof viewMode!=="undefined"&&viewMode==="compare";
+$("playBtn").innerHTML=playing
+?"⏸ 一時停止<small>"+(compare?"2本まとめて":"止める")+"</small>"
+:(compare?"▶ 同時再生<small>2本まとめて</small>":"▶ 再生<small>動画を流す</small>");
 }
 function alignB(){
+if(viewMode!=="compare") return;
 if(loaded("A")&&loaded("B")) seekPane("B",getT("A")-offset);
 }
 function startPlayback(baseT,seekA){
@@ -1147,7 +1292,7 @@ playPane("A");
 }else{
 sampleT=((baseT%SAMPLE_LEN)+SAMPLE_LEN)%SAMPLE_LEN;
 }
-if(loaded("B")){
+if(viewMode==="compare"&&loaded("B")){
 var target=baseT-offset;
 if(target<0){
 seekPane("B",0); pausePane("B");
@@ -1157,6 +1302,7 @@ seekPane("B",target); playPane("B");
 }
 }
 playing=true; setPlayLabel();
+scheduleLoop();
 }
 function playAll(fromStart){
 if(typeof clipPlay!=="undefined"&&clipPlay){ clipPlay=null; renderTags();}
@@ -1168,14 +1314,16 @@ clearTimeout(delayTimer);
 pausePane("A"); pausePane("B");
 playing=false; setPlayLabel();
 if(typeof clipPlay!=="undefined"&&clipPlay){ clipPlay=null; renderTags();}
+requestFrame();
 }
 $("playBtn").addEventListener("click",function(){ playing?pauseAll():playAll(false);});
 
 function stepBy(sec){
 pauseAll();
 if(loaded("A")) seekPane("A",getT("A")+sec);
-if(loaded("B")) seekPane("B",getT("B")+sec);
+if(viewMode==="compare"&&loaded("B")) seekPane("B",getT("B")+sec);
 if(!loaded("A")) sampleT=((sampleT+sec)%SAMPLE_LEN+SAMPLE_LEN)%SAMPLE_LEN;
+requestFrame();
 }
 $("frameFwd").addEventListener("click",function(){ stepBy(1/30);});
 $("frameBack").addEventListener("click",function(){ stepBy(-1/30);});
@@ -1188,7 +1336,7 @@ function updateFrameInfo(t){
 var f=Math.floor(t*240);
 if(f===lastFrameShown) return;
 lastFrameShown=f;
-$("frameInfo").textContent="A 現在 "+t.toFixed(3)+"秒（約"+f+"コマ目 @240fps）／1コマ＝1/240秒≒4.2ミリ秒";
+$("frameInfo").textContent="現在 "+t.toFixed(3)+"秒（約"+f+"コマ目 @240fps）／1コマ＝1/240秒≒4.2ミリ秒";
 }
 $("back10").addEventListener("click",function(){ stepBy(-1);});
 
@@ -1215,8 +1363,9 @@ var dur=getDur("A");
 if(dur>0){ seekPane("A",ratio*dur); alignB();}
 }else{
 sampleT=ratio*SAMPLE_LEN;
-if(loaded("B")) seekPane("B",sampleT-offset);
+if(viewMode==="compare"&&loaded("B")) seekPane("B",sampleT-offset);
 }
+requestFrame();
 });
 
 /* ---------- タイミング調整 ---------- */
@@ -1225,6 +1374,7 @@ offset=clamp(Math.round(v*100)/100,-2,2);
 $("offset").value=offset;
 $("offsetOut").textContent=(offset>0?"+":"")+offset.toFixed(2)+"秒";
 if(!playing) alignB();
+requestFrame();
 }
 $("offset").addEventListener("input",function(){ setOffset(+$("offset").value);});
 document.querySelectorAll("[data-offset-step]").forEach(function(btn){
@@ -1340,6 +1490,8 @@ function setDur(pre,post){
 durPre=clamp(Math.round(pre*2)/2,0,30);
 durPost=clamp(Math.round(post*2)/2,0,30);
 updateDurUI();
+lastTrackDur=-1; /* タグの範囲バーも置き直す */
+requestFrame();
 }
 $("durPre").addEventListener("input",function(){ setDur(+$("durPre").value,durPost);});
 $("durPost").addEventListener("input",function(){ setDur(durPre,+$("durPost").value);});
@@ -1612,9 +1764,10 @@ $("camView").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 if(loaded("A")) seekPane("A",tag.time);
 else sampleT=((tag.time%SAMPLE_LEN)+SAMPLE_LEN)%SAMPLE_LEN;
-if(loaded("B")) seekPane("B",tag.time-offset);
-if(playing){ playPane("A"); playPane("B");}
+if(viewMode==="compare"&&loaded("B")) seekPane("B",tag.time-offset);
+if(playing){ playPane("A"); if(viewMode==="compare") playPane("B");}
 $("tagStatus").textContent=fmtClock(tag.time)+"「"+tag.label+"」へジャンプしました。";
+requestFrame();
 }
 function filteredTags(){
 var sorted=tags.slice().sort(function(a,b){ return a.time-b.time;});
@@ -1963,6 +2116,7 @@ return;
 cam.startAt=performance.now();
 $("camTimer").textContent="00:00.0";
 setCamMode("recording");
+scheduleLoop(); /* 録画タイマー用にループを回す */
 renderTags();
 if(navigator.wakeLock&&navigator.wakeLock.request){
 navigator.wakeLock.request("screen").then(function(lock){ cam.wakeLock=lock;}).catch(function(){});
@@ -2023,6 +2177,7 @@ videoA.src=cam.url; videoA.playbackRate=speed;
 paneA.classList.add("has-video");
 fileA=true; cam.inA=true;
 $("nameA").textContent="撮影した動画："+cam.fileName;
+$("nameSingle").textContent="撮影した動画："+cam.fileName;
 fixVideoDuration(videoA);
 var dl=$("camDownload");
 dl.href=cam.url; dl.setAttribute("download",cam.fileName);
@@ -2120,15 +2275,25 @@ if(bat!==null) bat+=32*k; // バットが遅れる
 }
 return {pts:pts,phase:phase,bat:bat};
 }
+/* 軽量化：canvasの解像度は最大2倍まで（iPhoneの3倍描画は重いため）。
+   サイズ・context・グラデーションはキャッシュし、毎フレームの再取得を避ける */
+function cappedDpr(){ return Math.min(window.devicePixelRatio||1,2);}
 function drawSample(canvas,variant,phase){
-var dpr=window.devicePixelRatio||1;
-var w=canvas.clientWidth,h=canvas.clientHeight;
+var dpr=cappedDpr();
+var w=canvas._w,h=canvas._h;
+if(!w||!h){ w=canvas.clientWidth; h=canvas.clientHeight; canvas._w=w; canvas._h=h;}
 if(!w||!h) return;
-if(canvas.width!==Math.round(w*dpr)){ canvas.width=w*dpr; canvas.height=h*dpr;}
-var ctx=canvas.getContext("2d");
+if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr); canvas._grad=null;
+}
+var ctx=canvas._ctx||(canvas._ctx=canvas.getContext("2d"));
 ctx.setTransform(dpr,0,0,dpr,0,0);
-var g=ctx.createLinearGradient(0,0,0,h);
+var g=canvas._grad;
+if(!g){
+g=ctx.createLinearGradient(0,0,0,h);
 g.addColorStop(0,"#10160c"); g.addColorStop(0.86,"#0a0c09"); g.addColorStop(0.861,"#1d2a12"); g.addColorStop(1,"#141f0c");
+canvas._grad=g;
+}
 ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
 ctx.strokeStyle="rgba(163,230,53,0.10)"; ctx.lineWidth=1;
 for(var gx=1;gx<4;gx++){ ctx.beginPath();ctx.moveTo(w*gx/4,0);ctx.lineTo(w*gx/4,h);ctx.stroke();}
@@ -2198,27 +2363,63 @@ ctx.beginPath(); ctx.arc(bx,by,Math.max(5,drawW*0.022),0,Math.PI*2); ctx.fill();
 }
 }
 
-/* ---------- メインループ ---------- */
+/* ---------- メインループ（軽量化：必要なときだけ回す） ----------
+   以前は再生していなくても毎秒60回、見本アニメーション2枚と時刻表示を
+   描き直していたため、iPhoneで重く感じる原因になっていた。
+   ・再生中／録画中だけ連続ループする
+   ・止まっているときは、操作があったときだけ1フレーム描く（requestFrame）
+   ・ステージが画面外・ページが非表示のときは見本を描かない
+   ・時刻やシークバーのDOM更新は50msに1回まで、値が変わったときだけ
+   ・requestAnimationFrameは常に最大1本（多重起動防止） */
+var loopId=null,stageVisible=true,forceDraw=true;
+var lastWorkAt=0,lastUiAt=0,lastTrackDur=-1;
+var lastTimeAStr="",lastTimeBStr="",lastCamTimerStr="";
+function loopActive(){ return playing||cam.mode==="recording";}
+function needsLoop(){ return loopActive()||((ytA||ytB)&&stageVisible);}
+function scheduleLoop(){
+if(loopId!==null||document.hidden) return;
+if(!needsLoop()&&!forceDraw) return;
+loopId=requestAnimationFrame(tick);
+}
+function requestFrame(){ forceDraw=true; scheduleLoop();}
 function tick(now){
+loopId=null;
+if(document.hidden){ lastTick=null; return;}
+var active=loopActive();
+if(!forceDraw){
+/* 画面外では20fps、YouTubeを直接再生したときの時刻追従は4fpsで十分 */
+var pace=active?(stageVisible?0:50):250;
+if(pace&&now-lastWorkAt<pace){ scheduleLoop(); return;}
+}
+lastWorkAt=now;
+var wasForce=forceDraw; forceDraw=false;
 if(lastTick===null) lastTick=now;
 var dt=Math.min(0.1,(now-lastTick)/1000); lastTick=now;
 if(playing&&!loaded("A")) sampleT=(sampleT+dt*speed)%SAMPLE_LEN;
 var tAcur=loaded("A")?getT("A"):sampleT;
 var samplePhaseB=((tAcur-offset)%SAMPLE_LEN+SAMPLE_LEN)%SAMPLE_LEN/SAMPLE_LEN;
 var tBcur=loaded("B")?getT("B"):samplePhaseB*SAMPLE_LEN;
+if(stageVisible){
 if(!loaded("A")) drawSample($("sampleA"),"A",sampleT/SAMPLE_LEN);
-if(!loaded("B")) drawSample($("sampleB"),"B",samplePhaseB);
+if(viewMode==="compare"&&!loaded("B")) drawSample($("sampleB"),"B",samplePhaseB);
+}
+if(wasForce||now-lastUiAt>=50){
+lastUiAt=now;
 var durA=getDur("A"),durB=getDur("B");
 updateFrameInfo(tAcur);
-$("timeA").textContent=fmt(tAcur)+(loaded("A")?(durA>0?" / "+fmt(durA):""):"（見本）");
-$("timeB").textContent=fmt(tBcur)+(loaded("B")?(durB>0?" / "+fmt(durB):""):"（見本）");
+var strA=fmt(tAcur)+(loaded("A")?(durA>0?" / "+fmt(durA):""):"（見本）");
+if(strA!==lastTimeAStr){ lastTimeAStr=strA; $("timeA").textContent=strA;}
+var strB=fmt(tBcur)+(loaded("B")?(durB>0?" / "+fmt(durB):""):"（見本）");
+if(strB!==lastTimeBStr){ lastTimeBStr=strB; $("timeB").textContent=strB;}
 if(!seeking){
 var dur=durA>0?durA:SAMPLE_LEN;
-seek.value=Math.round(clamp(tAcur/dur,0,1)*1000);
+var seekVal=Math.round(clamp(tAcur/dur,0,1)*1000);
+if(+seek.value!==seekVal) seek.value=seekVal;
 }
-// タグ位置マーカーを動画の長さに合わせて更新
+/* タグ位置マーカーは動画の長さが変わったときだけ置き直す */
 var trackDur=cam.mode==="recording"?Math.max(camElapsed(),1):durA;
-if(tags.length&&trackDur>0){
+if(tags.length&&trackDur>0&&Math.abs(trackDur-lastTrackDur)>0.01){
+lastTrackDur=trackDur;
 $("tagTrack").querySelectorAll(".tick").forEach(function(el){
 el.style.left=clamp(parseFloat(el.dataset.time)/trackDur,0,1)*100+"%";
 });
@@ -2228,22 +2429,49 @@ var e=clamp(parseFloat(el.dataset.end)/trackDur,0,1);
 el.style.left=s*100+"%"; el.style.width=Math.max(0,e-s)*100+"%";
 });
 }
-checkRangePlayback(tAcur);
-if(cam.mode==="recording") $("camTimer").textContent=fmtRec(camElapsed());
-requestAnimationFrame(tick);
+if(cam.mode==="recording"){
+var timerStr=fmtRec(camElapsed());
+if(timerStr!==lastCamTimerStr){ lastCamTimerStr=timerStr; $("camTimer").textContent=timerStr;}
 }
-requestAnimationFrame(tick);
+}
+checkRangePlayback(tAcur);
+if(needsLoop()||forceDraw) scheduleLoop();
+else lastTick=null;
+}
+/* ステージが画面内にあるときだけ見本アニメーションを描く */
+if(window.IntersectionObserver){
+new IntersectionObserver(function(entries){
+stageVisible=entries[0].isIntersecting;
+if(stageVisible) requestFrame();
+},{threshold:0.01}).observe(stage);
+}
+/* ページが非表示になったらループを止め、戻ったら1フレーム描き直す */
+document.addEventListener("visibilitychange",function(){
+if(document.hidden){
+if(loopId!==null){ cancelAnimationFrame(loopId); loopId=null;}
+lastTick=null;
+}else requestFrame();
+});
+/* 動画のシーク・読み込み完了でも表示を1フレームだけ更新する */
+[videoA,videoB].forEach(function(v){
+v.addEventListener("seeked",requestFrame);
+v.addEventListener("loadedmetadata",requestFrame);
+});
+requestFrame();
 
 /* ---------- 描画（線・円・軌道） ---------- */
 var tool="none",drawColor="#a3e635",shapes=[],draft=null;
 var drawCanvas=$("drawCanvas");
 function resizeDraw(){
-var dpr=window.devicePixelRatio||1;
+var dpr=cappedDpr();
 drawCanvas.width=stage.clientWidth*dpr; drawCanvas.height=stage.clientHeight*dpr;
+/* 見本canvasのキャッシュしたサイズも測り直させる */
+[$("sampleA"),$("sampleB")].forEach(function(c){ c._w=0; c._h=0; c._grad=null;});
 redrawShapes(); renderSkel();
+requestFrame();
 }
 function redrawShapes(){
-var dpr=window.devicePixelRatio||1;
+var dpr=cappedDpr();
 var ctx=drawCanvas.getContext("2d");
 var w=stage.clientWidth,h=stage.clientHeight;
 ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -2554,7 +2782,7 @@ $("memoRpm").value=""; $("memoSpeed").value=""; $("memoAxis").value=""; $("memoN
 /* ---------- 投球／打撃モード切替 ---------- */
 var SPORT_TEXT={
 pitch:{
-lead:'<strong>投球フォームを2本の動画で比べる見本アプリ</strong>です。並べる／重ねる、スロー再生、コマ送り、線と骨組みの描画、回転数メモまで試せます。動画を選ばなくても、見本アニメーションで操作を試せます。下のタブで「比較／タギング／描画／計測／保存」を切り替えられます。遅延再生・AI骨組み・選手ごとの保存・注釈入り動画の書き出しも入っています。',
+lead:'<strong>投球フォームを動画で見比べるアプリ</strong>です。やりたいことを下のカードから選んでください。動画がなくても見本アニメーションで試せます。',
 hintA:"例：調子のいいとき／お手本", hintB:"例：今日の投球／気になるフォーム",
 noteA:"見本A：肘が高いフォーム", noteB:"見本B：肘が下がるフォーム",
 timing:"2本の「リリースの瞬間」がそろうように、Bの開始位置をずらします。まず両方をリリース付近で止めてから、少しずつ動かすのがコツです。",
@@ -2575,7 +2803,7 @@ tips:"<li><b>同じ角度で撮る：</b>真横（3塁側など）から、同�
 "<li><b>線と骨組みで残す：</b>気づいた点に線を引いてスクリーンショットを撮ると、練習ノート代わりになります。</li>"
 },
 bat:{
-lead:'<strong>バッティングフォームを2本の動画で比べる見本アプリ</strong>です。並べる／重ねる、スロー再生、コマ送り、バットの軌道と骨組みの描画まで試せます。動画を選ばなくても、打撃の見本アニメーションで操作を試せます。下のタブで「比較／タギング／描画／計測／保存」を切り替えられます。遅延再生・AI骨組み・選手ごとの保存・注釈入り動画の書き出しも入っています。',
+lead:'<strong>バッティングフォームを動画で見比べるアプリ</strong>です。やりたいことを下のカードから選んでください。動画がなくても見本アニメーションで試せます。',
 hintA:"例：良い打球のとき／お手本", hintB:"例：今日の打席／気になるスイング",
 noteA:"見本A：頭が残るスイング", noteB:"見本B：頭が突っ込みバットが遅れる",
 timing:"2本の「インパクトの瞬間」がそろうように、Bの開始位置をずらします。まず両方をインパクト付近で止めてから、少しずつ動かすのがコツです。",
@@ -2596,46 +2824,63 @@ tips:"<li><b>同じ角度で撮る：</b>投手方向が画面の左右になる
 "<li><b>局面で行き来する：</b>構え→トップ→踏み込み→インパクトを記録して、コマ送りで頭と手の位置を確認します。</li>"
 }
 };
+/* 投球／バッティング切替：画面は共通のまま、変わるのは
+   タグボタン・局面プリセット・見本アニメーションだけ */
 function setSport(s){
 sport=s; pendingTagId=null;
 $("sportPitch").setAttribute("aria-pressed",String(s==="pitch"));
 $("sportBat").setAttribute("aria-pressed",String(s==="bat"));
 var t=SPORT_TEXT[s];
-$("leadText").innerHTML=t.lead;
-$("hintA").textContent=t.hintA; $("hintB").textContent=t.hintB;
 $("noteA").textContent=t.noteA; $("noteB").textContent=t.noteB;
-$("timingDesc").textContent=t.timing;
-$("overlayDesc").textContent=t.overlay;
-$("drawDesc").textContent=t.draw;
-$("checksDesc").textContent=t.checks;
-$("tagDesc").textContent=t.tag;
-$("pathToolBtn").textContent=t.path;
-$("tipsList").innerHTML=t.tips;
-$("guideList").innerHTML=t.guide;
-$("spinPanel").classList.toggle("hidden",s!=="pitch");
 renderTagButtons();
 renderChecks();
+requestFrame();
 }
 $("sportPitch").addEventListener("click",function(){ setSport("pitch");});
 $("sportBat").addEventListener("click",function(){ setSport("bat");});
 
-/* ---------- 下部タブ ---------- */
-var currentTab="compare";
+/* ---------- 下部タブと単体／比較の分離 ----------
+   メインは単体モード（動画1本を大きく表示。撮影・タギング・描画・
+   骨組み・計測は単体で完結）。2動画表示・重ね・同期は比較タブだけ。
+   起動時は単体モード（タギング画面）。 */
+var currentTab="tagging";
+var viewMode="single"; /* single | compare */
+function applyViewMode(){
+var single=viewMode==="single";
+stage.classList.toggle("is-single",single);
+document.body.classList.toggle("is-single",single);
+if(single){ clearTimeout(delayTimer); pausePane("B");}
+setPlayLabel();
+resizeDraw(); /* ペインの大きさが変わるので見本canvasを測り直す */
+requestFrame();
+}
 function setTab(name){
 currentTab=name;
+viewMode=name==="compare"?"compare":"single";
 document.querySelectorAll(".tabbar button[data-tab]").forEach(function(b){
 b.setAttribute("aria-selected",String(b.dataset.tab===name));
 });
 document.querySelectorAll(".tab-panel[data-panel]").forEach(function(p){
 p.hidden=p.dataset.panel!==name;
 });
-if(name==="draw") resizeDraw();
+applyViewMode();
 if(name==="tagging") renderTags();
-if(name==="save"&&typeof renderPlayers==="function"){ renderPlayers(); refreshExpSources();}
+if(name==="save"&&typeof renderPlayers==="function"){ ensurePlayers(); renderPlayers(); refreshExpSources();}
 window.scrollTo(0,0);
+requestFrame();
 }
 document.querySelectorAll(".tabbar button[data-tab]").forEach(function(b){
 b.addEventListener("click",function(){ setTab(b.dataset.tab);});
+});
+/* 入口カード：該当タブへ移動して、使う場所までスクロールする */
+document.querySelectorAll("[data-entry-tab]").forEach(function(card){
+card.addEventListener("click",function(){
+setTab(card.dataset.entryTab);
+var target=$(card.dataset.entryTarget);
+if(target) setTimeout(function(){
+target.scrollIntoView({behavior:"smooth",block:"start"});
+},60);
+});
 });
 /* ---------- 遅延再生（カメラ映像を遅らせて再生） ---------- */
 var delay={on:false,sec:10,queue:[],timer:null,firstAt:0,shownAt:0,capCanvas:document.createElement("canvas"),busy:false};
@@ -2652,7 +2897,7 @@ ctx.fillStyle="#000"; ctx.fillRect(0,0,c.width,c.height);
 if(msg) setDelayStatus(msg);
 }
 function delayTick(){
-if(!delay.on) return;
+if(!delay.on||document.hidden) return;
 var v=$("camVideo");
 var camReady=(cam.mode==="live"||cam.mode==="recording")&&v.readyState>=2&&v.videoWidth>0;
 if(camReady){
@@ -2757,8 +3002,10 @@ else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
 else setDelayStatus("この端末では全画面表示が使えませんでした。iPadを横向きにすると大きく見られます。");
 });
 
-/* ---------- AI骨組み（MediaPipe Pose・使えない環境は手動へ） ---------- */
-var poseState={obj:null,loading:false,live:false,timer:null,busy:false,source:"A",gotAny:false};
+/* ---------- AI骨組み（MediaPipe Pose・使えない環境は手動へ） ----------
+   重いライブラリは初期表示では一切読み込まず、「自動検出／自動追跡」
+   ボタンを押したときに初めて読み込む（遅延読み込み）。 */
+var poseState={obj:null,loading:false,loadQueue:[],live:false,timer:null,busy:false,source:"A",gotAny:false};
 function setPoseStatus(html){ $("poseStatus").innerHTML=html; }
 function poseFallback(msg){
 poseStopLive();
@@ -2767,13 +3014,19 @@ setPoseStatus("<strong>"+msg+"</strong>手動骨組みに切り替えました�
 }
 function loadPoseLib(cb){
 if(window.Pose){ cb(true); return;}
-if(poseState.loading){ cb(false); return;}
+/* 読み込み中に連打されても、scriptは1回だけ追加して全員に結果を返す */
+poseState.loadQueue.push(cb);
+if(poseState.loading) return;
 poseState.loading=true;
 setPoseStatus("AI骨組みのプログラムを読み込んでいます…（初回だけ少し時間がかかります）");
 var sc=document.createElement("script");
 sc.src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js";
 var done=false;
-var finish=function(ok){ if(done) return; done=true; poseState.loading=false; cb(ok&&!!window.Pose);};
+var finish=function(ok){
+if(done) return; done=true; poseState.loading=false;
+var queue=poseState.loadQueue; poseState.loadQueue=[];
+queue.forEach(function(fn){ fn(ok&&!!window.Pose);});
+};
 sc.onload=function(){ finish(true);};
 sc.onerror=function(){ finish(false);};
 document.head.appendChild(sc);
@@ -2783,6 +3036,7 @@ function ensurePose(cb){
 if(poseState.obj){ cb(true); return;}
 loadPoseLib(function(ok){
 if(!ok){ cb(false); return;}
+if(poseState.obj){ cb(true); return;} /* 連打で二重に作らない */
 try{
 poseState.obj=new window.Pose({locateFile:function(file){
 return "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/"+file;
@@ -2854,6 +3108,7 @@ setPoseStatus("<span class=\"ok\">自動検出できました</span>（関節 "+
 }
 }
 function poseSendOnce(){
+if(poseState.live&&document.hidden) return;
 var el=poseSourceEl();
 if(!el){
 if(ytOf(poseState.source)) poseFallback("YouTube映像ではAI骨組みを使えません。");
@@ -2945,6 +3200,13 @@ x2:clamp(num(sh.x2,0),0,1),y2:clamp(num(sh.y2,0),0,1)};
 videoName:str(r.videoName).slice(0,120),
 createdAt:num(r.createdAt,Date.now())
 };
+}
+var playersLoaded=false;
+function ensurePlayers(){
+if(playersLoaded) return;
+playersLoaded=true;
+loadPlayerRecords();
+$("playerDate").value=todayStr();
 }
 function loadPlayerRecords(){
 try{
@@ -3119,9 +3381,8 @@ setPlayerStatus("<strong>JSONを読み取れませんでした。</strong>この
 reader.readAsText(file);
 e.target.value="";
 });
-loadPlayerRecords();
-$("playerDate").value=todayStr();
-renderPlayers();
+/* 軽量化：保存記録の読み込みと一覧描画は、初期表示では行わず
+   「保存」タブを初めて開いたときに行う（setTabから呼ばれる） */
 
 /* ---------- 注釈入り書き出し（合成canvas録画＋静止画） ---------- */
 var expJob=null,expUrl=null;
@@ -3183,10 +3444,16 @@ ctx.drawImage(v,0,0,dw,dh); ctx.restore();
 }else ctx.drawImage(v,dx,dy,dw,dh);
 }
 }else{
+/* ステージが画面外で見本の描画が止まっていても、書き出し用に最新フレームを描く */
+var tAexp=loaded("A")?getT("A"):sampleT;
+var phaseExp=which==="A"?sampleT/SAMPLE_LEN
+:((tAexp-offset)%SAMPLE_LEN+SAMPLE_LEN)%SAMPLE_LEN/SAMPLE_LEN;
+drawSample($(which==="A"?"sampleA":"sampleB"),which,phaseExp);
 ctx.drawImage($(which==="A"?"sampleA":"sampleB"),x,y,w,h);
 }
 ctx.restore();
-// A/Bバッジ
+// A/Bバッジ（比較モードのときだけ）
+if(viewMode!=="compare") return;
 ctx.save();
 ctx.fillStyle=which==="A"?"#b6f34a":"#38bdf8";
 var bw=44*sx,bh=30*sy;
@@ -3199,7 +3466,7 @@ ctx.textAlign="center"; ctx.textBaseline="middle";
 ctx.fillText(which,x+10*sx+bw/2,y+10*sy+bh/2+1);
 ctx.restore();
 }
-drawPane("A"); drawPane("B");
+drawPane("A"); if(viewMode==="compare") drawPane("B");
 // 描画（線・円・軌道）
 ctx.save();
 ctx.lineWidth=Math.max(2,4*sx); ctx.lineCap="round"; ctx.lineJoin="round";
@@ -3406,9 +3673,14 @@ job.raf=requestAnimationFrame(loop);
 };
 job.raf=requestAnimationFrame(loop);
 });
-refreshExpSources();
+/* 書き出し範囲の一覧は「保存」タブを開いたときに作る（初期表示を軽く） */
 
-window.addEventListener("resize",resizeDraw);
+/* 回転・リサイズ中は連続発火するので、落ち着いてから1回だけ測り直す */
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+if(resizeTimer) clearTimeout(resizeTimer);
+resizeTimer=setTimeout(function(){ resizeTimer=null; resizeDraw();},120);
+});
 setSport("pitch");
 setOffset(0); applyOverlay(); resizeDraw(); setPlayLabel(); updateDurUI();
 })();
