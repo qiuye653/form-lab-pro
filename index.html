@@ -475,6 +475,72 @@
   .sport-seg button small{font-size:12px}
   .sport-seg button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
   .sport-seg button[aria-pressed="true"]::before{content:"✓ "}
+  /* ---- デカくディレイ＋ライブ（全画面に近い表示） ---- */
+  .big-entry{
+    width:100%;text-align:left;background:var(--cyan);color:#082f3f;border:0;border-radius:20px;
+    padding:20px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:4px;min-height:104px;
+  }
+  .big-entry .big-entry-title{font-size:26px;font-weight:900;line-height:1.3}
+  .big-entry .big-entry-desc{font-size:15px;font-weight:700;opacity:.85;line-height:1.55}
+  #bigMode{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column}
+  #bigMode[hidden]{display:none!important}
+  body.big-open{overflow:hidden}
+  .big-panes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000}
+  #bigMode.layout-stack .big-panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .big-pane{position:relative;overflow:hidden;background:#050605;min-width:0;min-height:0}
+  .big-pane video,.big-pane canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .big-pane video.mirror{transform:scaleX(-1)}
+  .big-label{
+    position:absolute;top:12px;left:12px;z-index:5;font-weight:900;font-size:20px;
+    padding:6px 18px;border-radius:999px;pointer-events:none;white-space:nowrap;
+    max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
+  }
+  .big-label.live{background:var(--lime);color:#1a2e05}
+  .big-label.delay{background:var(--cyan);color:#082f3f}
+  .big-empty{
+    position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;color:var(--sub);font-size:18px;font-weight:700;line-height:1.7;
+  }
+  .big-empty[hidden]{display:none}
+  .big-bar{
+    display:flex;gap:8px;align-items:stretch;background:rgba(10,12,8,.98);border-top:2px solid var(--line);
+    padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .big-secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1;min-width:0}
+  .big-secs button{
+    background:var(--panel2);border:2px solid var(--line);border-radius:14px;font-weight:900;
+    font-size:22px;min-height:72px;color:var(--text);padding:4px 2px;white-space:nowrap;min-width:0;overflow:hidden;
+  }
+  .big-secs button small{display:block;font-size:11px;font-weight:700;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .big-secs button[aria-pressed="true"]{background:var(--cyan);color:#082f3f;border-color:var(--cyan)}
+  #bigLayoutToggle{
+    background:var(--panel2);border:2px solid var(--line);border-radius:14px;font-weight:900;
+    font-size:17px;min-height:72px;padding:4px 16px;color:var(--text);line-height:1.3;
+  }
+  #bigExit{
+    background:#fff;color:#991b1b;border:2px solid #fff;border-radius:14px;font-weight:900;
+    font-size:20px;min-height:72px;padding:4px 22px;white-space:nowrap;
+  }
+  @media (max-width:560px){
+    .big-entry .big-entry-title{font-size:22px}
+    .big-bar{gap:6px;padding-left:6px;padding-right:6px}
+    .big-secs{gap:6px}
+    .big-secs button{font-size:18px;min-height:64px}
+    #bigLayoutToggle{font-size:14px;padding:4px 10px;min-height:64px}
+    #bigExit{font-size:17px;padding:4px 14px;min-height:64px}
+    .big-label{font-size:16px;top:8px;left:8px;padding:5px 14px}
+    .big-empty{font-size:16px;padding:16px}
+  }
+  @media (max-width:560px) and (orientation:portrait){
+    .big-bar{flex-wrap:wrap}
+    .big-secs{flex:1 1 100%}
+    #bigLayoutToggle{flex:1}
+    #bigExit{flex:1}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .big-secs button,#bigLayoutToggle,#bigExit{min-height:60px}
+    .big-bar{padding-top:8px}
+  }
 </style>
 </head>
 <body class="is-single">
@@ -485,6 +551,11 @@
     <button id="sportPitch" aria-pressed="true">⚾ 投球<small>タグ・見本が投球用に</small></button>
     <button id="sportBat" aria-pressed="false">🏏 バッティング<small>タグ・見本が打撃用に</small></button>
   </div>
+  <!-- デカくディレイ＋ライブ：ワンタップで全画面に近い表示へ -->
+  <button type="button" class="big-entry" id="bigEntryBtn">
+    <span class="big-entry-title">⏪ デカくディレイ＋ライブ</span>
+    <span class="big-entry-desc">ライブ映像と、少し遅れて流れる自分のフォームだけを画面いっぱいに表示します。横向きにすると特に大きく見えます。</span>
+  </button>
   <!-- 入口カード：やりたいことから選ぶ -->
   <div class="entry-grid" role="group" aria-label="やりたいことから選ぶ">
     <button type="button" class="entry-card" data-entry-tab="tagging" data-entry-target="camBox">
@@ -717,6 +788,7 @@
       </div>
       <div class="cam-controls">
         <button type="button" class="cam-start" id="delayToggle">⏪ 遅延再生を始める</button>
+        <button type="button" class="cam-start" id="delayBigBtn">⛶ デカくディレイ＋ライブ</button>
         <button type="button" id="delayFull" hidden>⛶ 大きく表示</button>
       </div>
       <div id="delayStatus" aria-live="polite">使い方：三脚などでカメラを固定し、投げ終わったらこの画面を見るだけです。選んだ秒数だけ遅れて、投球が自動で再生されます。映像はこの端末の中だけで処理されます。</div>
@@ -1015,6 +1087,32 @@
   <button type="button" role="tab" data-tab="measure" aria-selected="false"><span class="ticon" aria-hidden="true">📐</span>計測</button>
   <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">💾</span>保存</button>
 </nav>
+
+<!-- デカくディレイ＋ライブ：ライブとディレイだけを大きく。操作は遅延秒数・並び方・終了だけ -->
+<div id="bigMode" hidden role="dialog" aria-label="デカくディレイとライブ">
+  <div class="big-panes">
+    <div class="big-pane">
+      <video id="bigLiveVideo" playsinline webkit-playsinline muted autoplay></video>
+      <span class="big-label live">● ライブ</span>
+      <div class="big-empty" id="bigLiveEmpty">カメラを起動しています…</div>
+    </div>
+    <div class="big-pane">
+      <canvas id="bigDelayCanvas" width="960" height="540" aria-label="遅延再生の映像（大きく表示）"></canvas>
+      <span class="big-label delay" id="bigDelayLabel">⏪ ディレイ</span>
+      <div class="big-empty" id="bigDelayEmpty">ディレイ準備中…</div>
+    </div>
+  </div>
+  <div class="big-bar">
+    <div class="big-secs" role="group" aria-label="遅らせる秒数">
+      <button type="button" data-big-delay-sec="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
+      <button type="button" data-big-delay-sec="10" aria-pressed="true">10秒<small>おすすめ</small></button>
+      <button type="button" data-big-delay-sec="15" aria-pressed="false">15秒<small>ゆっくり戻る</small></button>
+      <button type="button" data-big-delay-sec="30" aria-pressed="false">30秒<small>連続投球向け</small></button>
+    </div>
+    <button type="button" id="bigLayoutToggle">⇅ 上下に並べる</button>
+    <button type="button" id="bigExit">✕ 終了</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2903,7 +3001,7 @@ var camReady=(cam.mode==="live"||cam.mode==="recording")&&v.readyState>=2&&v.vid
 if(camReady){
 var now=performance.now();
 if(!delay.firstAt) delay.firstAt=now;
-// フレームを取り込む（約8fps・JPEGで保持してメモリを抑える）
+// フレームを取り込む（約15fps・JPEGで保持してメモリを抑える）
 if(!delay.busy){
 delay.busy=true;
 var scale=Math.min(1,854/v.videoWidth);
@@ -2919,7 +3017,7 @@ delay.busy=false;
 if(!delay.on||!blob) return;
 delay.queue.push({t:capturedAt,blob:blob});
 delay.queue.sort(function(a,b){ return a.t-b.t;});
-var cap=delay.sec*8+24;
+var cap=delay.sec*16+32;
 while(delay.queue.length>cap) delay.queue.shift();
 },"image/jpeg",0.62);
 }else delay.busy=false;
@@ -2969,7 +3067,7 @@ delay.on=true; delay.queue=[]; delay.firstAt=0; delay.shownAt=0;
 $("delayToggle").textContent="■ 遅延再生を止める";
 $("delayFull").hidden=false;
 if(delay.timer) clearInterval(delay.timer);
-delay.timer=setInterval(delayTick,125);
+delay.timer=setInterval(delayTick,66);
 if(cam.mode!=="live"&&cam.mode!=="recording"){
 setDelayStatus("カメラを起動します。許可を求められたら「許可」を押してください。映像が出てから約"+delay.sec+"秒後に、遅延再生が始まります。");
 startCamera();
@@ -3000,6 +3098,125 @@ var el=$("delayView");
 if(el.requestFullscreen) el.requestFullscreen().catch(function(){});
 else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
 else setDelayStatus("この端末では全画面表示が使えませんでした。iPadを横向きにすると大きく見られます。");
+});
+
+/* ---------- デカくディレイ＋ライブ ----------
+   ライブ映像とディレイ映像だけを全画面に近く大きく表示する。
+   映像は既存のカメラ（cam.stream）と遅延canvasをそのまま映すので、
+   録画・タギング側の状態には触れない。操作は遅延秒数・並び方・終了だけ。 */
+var bigMode={on:false,layout:"side",manual:false,raf:null,wakeLock:null,
+lastLabel:"",lastLiveEmpty:"",lastDelayEmpty:"",lastSec:0};
+function setBigLayout(layout,manual){
+bigMode.layout=layout;
+if(manual) bigMode.manual=true;
+$("bigMode").classList.toggle("layout-stack",layout==="stack");
+$("bigLayoutToggle").textContent=layout==="side"?"⇅ 上下に並べる":"⇄ 左右に並べる";
+}
+function bigTick(){
+if(!bigMode.on) return;
+/* ライブ：カメラのストリームをそのまま映す（起動が遅れても拾う） */
+var lv=$("bigLiveVideo");
+if(cam.stream){
+if(lv.srcObject!==cam.stream){
+lv.srcObject=cam.stream;
+var p=lv.play(); if(p&&p.catch) p.catch(function(){});
+}
+lv.classList.toggle("mirror",$("camVideo").classList.contains("mirror"));
+$("bigLiveEmpty").hidden=true;
+}else{
+if(lv.srcObject) lv.srcObject=null;
+$("bigLiveEmpty").hidden=false;
+var liveMsg=$("camStatus").textContent.replace(/下の「カメラアプリ/g,"元の画面の「カメラアプリ");
+if(liveMsg!==bigMode.lastLiveEmpty){ bigMode.lastLiveEmpty=liveMsg; $("bigLiveEmpty").textContent=liveMsg;}
+}
+/* ディレイ：遅延canvasの絵を大きく映す */
+var label="⏪ ディレイ（"+delay.sec+"秒遅れ）";
+if(label!==bigMode.lastLabel){ bigMode.lastLabel=label; $("bigDelayLabel").textContent=label;}
+var src=$("delayCanvas"),dst=$("bigDelayCanvas");
+var hasFrame=delay.on&&$("delayEmpty").style.display==="none";
+$("bigDelayEmpty").hidden=hasFrame;
+if(hasFrame){
+if(dst.width!==src.width||dst.height!==src.height){ dst.width=src.width; dst.height=src.height;}
+dst.getContext("2d").drawImage(src,0,0);
+}else{
+var delayMsg=delay.on?($("delayBadge").textContent||"ディレイ準備中…"):"ディレイ準備中…";
+if(delayMsg!==bigMode.lastDelayEmpty){ bigMode.lastDelayEmpty=delayMsg; $("bigDelayEmpty").textContent=delayMsg;}
+}
+/* 遅延秒数ボタンの選択状態を本体とそろえる */
+if(delay.sec!==bigMode.lastSec){
+bigMode.lastSec=delay.sec;
+document.querySelectorAll("[data-big-delay-sec]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.bigDelaySec,10)===delay.sec));
+});
+}
+}
+function bigLoop(){
+if(!bigMode.on) return;
+bigTick();
+bigMode.raf=requestAnimationFrame(bigLoop);
+}
+function enterBigMode(){
+if(bigMode.on) return;
+bigMode.on=true;
+$("bigMode").hidden=false;
+document.body.classList.add("big-open");
+if(!bigMode.manual) setBigLayout(window.innerWidth>=window.innerHeight?"side":"stack",false);
+/* ワンタップで使えるよう、カメラとディレイを自動で始める */
+if(!delay.on) delayStart();
+else if(cam.mode!=="live"&&cam.mode!=="recording") startCamera();
+bigTick();
+if(bigMode.raf) cancelAnimationFrame(bigMode.raf);
+bigMode.raf=requestAnimationFrame(bigLoop);
+/* できる端末では本当の全画面に（iPhone等で使えなくても固定表示で大きく出る） */
+var el=$("bigMode");
+try{
+if(el.requestFullscreen){ var fp=el.requestFullscreen(); if(fp&&fp.catch) fp.catch(function(){});}
+else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}catch(e){}
+if(navigator.wakeLock&&navigator.wakeLock.request){
+navigator.wakeLock.request("screen").then(function(lock){
+if(bigMode.on) bigMode.wakeLock=lock; else lock.release();
+}).catch(function(){});
+}
+$("bigExit").focus();
+}
+function exitBigMode(){
+if(!bigMode.on) return;
+bigMode.on=false;
+$("bigMode").hidden=true;
+document.body.classList.remove("big-open");
+if(bigMode.raf){ cancelAnimationFrame(bigMode.raf); bigMode.raf=null;}
+var lv=$("bigLiveVideo");
+if(lv.srcObject) lv.srcObject=null;
+if(bigMode.wakeLock){ try{ bigMode.wakeLock.release();}catch(e){} bigMode.wakeLock=null;}
+try{
+if(document.fullscreenElement&&document.exitFullscreen){
+var ep=document.exitFullscreen(); if(ep&&ep.catch) ep.catch(function(){});
+}
+}catch(e){}
+/* カメラとディレイは止めずに元の画面へ戻る（すぐ入り直せる） */
+}
+$("bigEntryBtn").addEventListener("click",enterBigMode);
+$("delayBigBtn").addEventListener("click",enterBigMode);
+$("bigExit").addEventListener("click",exitBigMode);
+$("bigLayoutToggle").addEventListener("click",function(){
+setBigLayout(bigMode.layout==="side"?"stack":"side",true);
+});
+document.querySelectorAll("[data-big-delay-sec]").forEach(function(btn){
+btn.addEventListener("click",function(){
+/* 本体の秒数ボタンを押して、設定・再開の処理をそのまま使う */
+var target=document.querySelector("[data-delay-sec=\""+btn.dataset.bigDelaySec+"\"]");
+if(target) target.click();
+bigTick();
+});
+});
+window.addEventListener("resize",function(){
+if(bigMode.on&&!bigMode.manual){
+setBigLayout(window.innerWidth>=window.innerHeight?"side":"stack",false);
+}
+});
+document.addEventListener("keydown",function(e){
+if(bigMode.on&&e.key==="Escape") exitBigMode();
 });
 
 /* ---------- AI骨組み（MediaPipe Pose・使えない環境は手動へ） ----------
