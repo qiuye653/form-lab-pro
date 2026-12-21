@@ -1110,6 +1110,50 @@
     .duo-status{font-size:17px;padding:14px}
     .duo-join button{flex:1}
   }
+  /* ---- 球速測定（計測／映像分析） ---- */
+  .speed-box{background:#101a24;border:2px solid #155e75;border-radius:18px;padding:18px;margin-top:22px}
+  .speed-box h3{margin:0 0 6px;font-size:22px}
+  .speed-box .desc{margin-bottom:12px}
+  .speed-steps{margin:0 0 14px;padding-left:24px;display:grid;gap:6px;font-size:15px;color:var(--sub)}
+  .speed-steps b{color:var(--text)}
+  .speed-marks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .speed-marks button{min-height:84px;border-radius:16px;font-size:19px;font-weight:900;padding:10px 6px;background:var(--panel2);border:2px solid var(--line);color:var(--text);line-height:1.35}
+  .speed-marks button small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+  .speed-marks button.done{border-color:var(--lime);background:#16200f}
+  .speed-marks button.done small{color:var(--lime)}
+  .speed-step-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .speed-step-row button{background:#0f120d;border:1px solid var(--line);border-radius:12px;font-weight:900;min-height:56px;font-size:16px;padding:4px 2px;white-space:nowrap}
+  .speed-now{font-size:14px;color:var(--amber);font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums;min-height:22px}
+  .speed-fps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .speed-fps button{background:var(--panel2);border:2px solid var(--line);border-radius:14px;font-weight:900;min-height:68px;font-size:20px;color:var(--text);padding:6px 2px;line-height:1.3}
+  .speed-fps button small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+  .speed-fps button[aria-pressed="true"]{background:var(--cyan);color:#082f3f;border-color:var(--cyan)}
+  .speed-fps button[aria-pressed="true"] small{color:#155e75}
+  #spdResult{font-size:30px;font-weight:900;color:var(--lime);margin-top:16px;min-height:40px;line-height:1.35}
+  #spdDetail{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.65}
+  #spdAttachStatus{font-size:15px;font-weight:800;color:#d9f99d;margin-top:10px;min-height:24px;line-height:1.6}
+  .speed-stats{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .speed-stats h4{margin:0 0 4px;font-size:17px}
+  .speed-stats .ss-note{font-size:13px;color:var(--sub);margin:0 0 10px}
+  .speed-stats .ss-empty{font-size:14px;color:var(--sub);line-height:1.65}
+  .ss-row{display:grid;grid-template-columns:1.2fr .7fr 1fr 1fr;gap:8px;align-items:center;padding:10px 2px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .ss-row.ss-head{border-top:0;padding-top:2px;font-size:12px;color:var(--sub);font-weight:800}
+  .ss-row .ss-pitch{font-weight:900;color:var(--cyan);font-size:16px}
+  .ss-row .ss-max{font-weight:900;color:var(--lime);font-size:18px;white-space:nowrap}
+  .ss-row .ss-avg{font-weight:800;white-space:nowrap}
+  ul.tag-list .jump .spd{display:block;font-size:16px;color:var(--lime);font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums}
+  .ana-speed-box{background:#101a24;border:1px solid #155e75;border-radius:14px;padding:14px;margin-top:16px}
+  .ana-speed-box h3{margin:0 0 4px;font-size:18px}
+  .ana-speed-box p{font-size:14px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  @media (max-width:560px){
+    .speed-box{padding:16px 14px}
+    .speed-marks button{font-size:17px;min-height:80px}
+    .speed-step-row button{font-size:14px;min-height:54px}
+    #spdResult{font-size:26px}
+    .ss-row{grid-template-columns:1.1fr .55fr 1fr 1fr;gap:6px;font-size:14px}
+    .ss-row .ss-pitch{font-size:14px}
+    .ss-row .ss-max{font-size:16px}
+  }
 </style>
 </head>
 <body class="is-single">
@@ -1625,6 +1669,14 @@
       <button type="button" class="btn" id="anaMemoTag">📝 比較結果を直近のタグにメモ</button>
       <button type="button" class="btn danger" id="anaClearPrev">直前の球をクリア</button>
     </div>
+    <div class="ana-speed-box" id="anaSpeedBox">
+      <h3>⚾ 球速測定（スロー動画のコマ数から）</h3>
+      <p>240fps（1秒に240コマ）のスロー動画で「ボールが手から離れたコマ」と「ミットに入ったコマ」を指定すると、その間のコマ数と距離から平均球速を計算します。測った球速はタグに付けて保存でき、下に選手×球種の最高・平均が出ます。スピードガンの初速より少し遅く出る平均値です。</p>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="anaGotoSpeed">⚾ 計測タブで球速を測る →</button>
+      </div>
+      <div class="speed-stats" id="anaSpeedStats" aria-live="polite"></div>
+    </div>
     <div class="ana-manual">
       <h3>🦴 AIが使えないとき（手動骨組みで比較）</h3>
       <p>AI骨格を読み込めない環境や、人が検出できない画角では、手動骨組みで同じ比較ができます。「描画」タブで骨組みを置いてから、下のボタンで「直前の球」「今の球」として取り込んでください。</p>
@@ -1715,37 +1767,67 @@
     </div>
     <div id="spinResult" aria-live="polite">使い方：リリース直後で「数え始め」を記録 → コマ送りしながら縫い目が1回転するごとに「＋1回転」→「数え終わり」を記録すると、目安の回転数（rpm）が出ます。</div>
 
-    <h3 class="subhead">球速の目安計算（距離＋コマ数）</h3>
-    <p class="desc">リリースからミットまでの「実際の距離」と、240fpsスローで数えた「コマ数」から平均球速を計算します。下のボタンで動画Aの位置からコマ数を自動で入れることもできます。</p>
-    <div class="btnrow">
-      <button class="btn" id="markRelease">⚾ リリース位置を記録</button>
-      <button class="btn" id="markMitt">🧤 ミット到達を記録</button>
+    <div class="speed-box" id="speedBox">
+    <h3>⚾ 球速測定（スロー動画のコマ数から）</h3>
+    <p class="desc">スピードガンがなくても、スロー動画から平均球速を測れます。上の動画（動画を選ぶ／撮影した動画）を止めて、コマ送りで2つの瞬間を指定してください。</p>
+    <ol class="speed-steps">
+      <li><b>リリース</b>（ボールが指から離れた最初のコマ）で止めて「リリースを記録」</li>
+      <li>コマ送りで<b>ミット到達</b>（ボールがミットに入った最初のコマ）まで進めて「ミット到達を記録」</li>
+      <li>距離と撮影fps（1秒あたりのコマ数）を確認すると、平均球速が出ます。そのままタグに付けて保存できます</li>
+    </ol>
+    <div class="speed-marks">
+      <button type="button" id="markRelease">⚾ ① リリースを記録<small id="spdRelInfo">まだ記録していません</small></button>
+      <button type="button" id="markMitt">🧤 ② ミット到達を記録<small id="spdMittInfo">まだ記録していません</small></button>
     </div>
-    <div class="form-grid" style="margin-top:10px">
+    <div class="speed-step-row" role="group" aria-label="コマ送り（球速測定用）">
+      <button type="button" data-spd-step="-10">−10コマ</button>
+      <button type="button" data-spd-step="-1">−1コマ</button>
+      <button type="button" data-spd-step="1">＋1コマ</button>
+      <button type="button" data-spd-step="10">＋10コマ</button>
+    </div>
+    <div class="speed-now" id="spdNow" aria-live="polite">コマ送りは選んだfpsに合わせて動きます（240fpsなら1コマ＝約0.004秒）。</div>
+    <div class="form-grid" style="margin-top:12px">
       <div class="field">
         <label for="spdDist">リリース〜ミットの距離（m）</label>
-        <input id="spdDist" type="number" inputmode="decimal" step="0.01" min="1" max="30" value="16.94">
+        <input id="spdDist" type="number" inputmode="decimal" step="0.1" min="1" max="30" value="16.9">
       </div>
       <div class="field">
-        <label for="spdFrames">かかったコマ数</label>
+        <label for="spdFrames">かかったコマ数（自動で入ります）</label>
         <input id="spdFrames" type="number" inputmode="numeric" min="1" max="2000" placeholder="例：110">
       </div>
+    </div>
+    <p class="desc" style="margin:12px 0 8px"><b>撮影fps</b>（1秒あたりのコマ数。iPhoneのスローモーションは240fpsがおすすめ）</p>
+    <div class="speed-fps" role="group" aria-label="撮影fpsを選ぶ">
+      <button type="button" data-spd-fps="240" aria-pressed="true">240fps<small>iPhoneスロー・おすすめ</small></button>
+      <button type="button" data-spd-fps="120" aria-pressed="false">120fps<small>スロー</small></button>
+      <button type="button" data-spd-fps="60" aria-pressed="false">60fps<small>通常のなめらか動画</small></button>
+    </div>
+    <div id="spdResult" aria-live="polite">2点を記録すると、平均球速が出ます。</div>
+    <div id="spdDetail" aria-live="polite"></div>
+    <div class="form-grid" style="margin-top:14px">
       <div class="field">
-        <label for="spdFps">撮影fps（1秒のコマ数）</label>
-        <select id="spdFps">
-          <option value="240" selected>240fps（iPhoneスロー）</option>
-          <option value="120">120fps</option>
-          <option value="60">60fps</option>
-          <option value="30">30fps（通常動画）</option>
+        <label for="spdPitch">球種（新しいタグを作るとき）</label>
+        <select id="spdPitch">
+          <option>ストレート</option><option>スライダー</option><option>カーブ</option>
+          <option>フォーク</option><option>チェンジアップ</option><option>カットボール</option>
+          <option>シュート</option><option>シンカー</option>
         </select>
       </div>
       <div class="field">
-        <label>計算結果をメモへ</label>
-        <button class="btn" type="button" id="useSpeed" style="width:100%">球速欄に入れる</button>
+        <label for="spdTagSelect">球速を付けるタグ</label>
+        <select id="spdTagSelect"><option value="new">＋ 新しいタグを作る</option></select>
       </div>
     </div>
-    <div id="spdResult" aria-live="polite">距離とコマ数を入れると、平均球速の目安が出ます。</div>
-    <p class="note"><strong>注意：</strong>これは飛行中の<strong>平均球速</strong>で、ボールは飛ぶ間に減速するので、スピードガンの<strong>初速より遅く出ます</strong>（目安として数km/h程度）。距離は18.44mをそのまま使わず、踏み込んだ先のリリース位置から測ってください（初期値16.94mは18.44−約1.5mの目安です）。カメラが真横でないと距離がずれて誤差が大きくなります。</p>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn primary" type="button" id="spdAttach">⚾ この球速をタグに付けて保存</button>
+      <button class="btn" type="button" id="useSpeed">下のメモの球速欄に入れる</button>
+    </div>
+    <div id="spdAttachStatus" aria-live="polite"></div>
+    <div class="speed-stats" id="spdStats" aria-live="polite"></div>
+    <p class="note"><strong>スピードガンより少し遅く出ます：</strong>これはリリースからミットまでの<strong>平均球速</strong>です。ボールは飛ぶ間に空気の抵抗で減速するので、スピードガンが測る<strong>初速（離れた直後の速さ）より数km/h程度遅く</strong>出ます。「ガンで○○km/h」とは比べず、同じ測り方での変化を見るのが正しい使い方です。<br>
+    <strong>距離について：</strong>マウンド〜ホームは18.44mですが、リリースは踏み込んだ分だけ前（約1.5m）で、ミットもホームより少し後ろです。初期値16.9mはその目安です。草野球で距離が違う場合や、リリース位置が分かる場合は、実際の距離に直してください（選手ごとに保存されます）。<br>
+    <strong>正確に撮るコツ：</strong>①<b>真横</b>から撮る（投げる方向が画面の左右になる位置。斜めだとリリースとミットの見え方がずれて誤差が大きくなります）。②<b>240fpsのスローモーション</b>で撮る（コマが細かいほど、離れた瞬間・入った瞬間を正確に選べます。60fpsだと1コマの誤差だけで数km/hずれます）。③リリースからミットまで<b>両方画面に入る画角</b>で固定する。④明るい場所で撮るとボールがブレずに見えます。</p>
+    </div>
 
     <form id="memoForm" style="margin-top:16px">
       <div class="form-grid">
@@ -2874,7 +2956,7 @@ if(sorted.some(function(tag){ return tag.src==="camera";})){
 lines.push("動画：撮影した動画"+(cam.fileName?"（"+cam.fileName+"）":"")+" ※時刻は録画開始から");
 }
 sorted.forEach(function(tag){
-var line=fmtClock(tag.time)+" "+tag.label+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒で記録":"")+"）"+(tag.note?"　📝"+tag.note:"");
+var line=fmtClock(tag.time)+" "+tag.label+((typeof tag.speed==="number"&&tag.speed>0)?" ⚾平均約"+Math.round(tag.speed)+"km/h":"")+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒で記録":"")+"）"+(tag.note?"　📝"+tag.note:"");
 var link=tagLink(tag);
 if(link) line+=" "+link+"（範囲の開始から再生）";
 lines.push(line);
@@ -2916,6 +2998,7 @@ var link=tagLink(tag);
 jump.innerHTML='<span class="tt">'+fmtClock(tag.time)+"</span>"+
 (tag.pitch?'<span class="pitch-name">'+escapeHtml(tag.pitch)+"</span>"+(tag.result?"・"+escapeHtml(tag.result):""):escapeHtml(tag.label))+
 '<span class="md">'+(tag.mode==="bat"?"打撃":"投球")+"</span>"+
+((typeof tag.speed==="number"&&tag.speed>0)?'<span class="spd">⚾ 平均約'+Math.round(tag.speed)+" km/h"+(tag.speedMeta?"（"+tag.speedMeta.dist+"m・"+tag.speedMeta.frames+"コマ@"+tag.speedMeta.fps+"fps）":"")+"</span>":"")+
 '<span class="rng">✂ 範囲 '+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒":"")+"）</span>"+
 (tag.note?'<span class="rng">📝 '+escapeHtml(tag.note)+"</span>":"")+
 (link?"<small>"+escapeHtml(link)+"（範囲の開始から再生）</small>":tag.src==="camera"?"<small>撮影した動画 ・ タップでこの場面へジャンプ</small>":"<small>タップでこの場面へジャンプ</small>");
@@ -2979,6 +3062,7 @@ list.appendChild(li);
 $("tagExport").value=exportText();
 renderTagTrack(sorted);
 renderPending();
+if(typeof renderSpeedStats==="function") renderSpeedStats();
 if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 }
 function renderTagTrack(sorted){
@@ -3817,44 +3901,179 @@ $("useCalc").addEventListener("click",function(){
 if(calcRpm!==null) $("memoRpm").value=calcRpm;
 });
 
-/* ---------- 球速の目安計算 ---------- */
-var relT=null,mittT=null,calcSpeed=null;
+/* ---------- 球速測定（リリース〜ミットのコマ数から平均球速） ---------- */
+var relT=null,mittT=null,calcSpeed=null,spdFpsVal=240;
+function spdFmtPos(t){
+return fmtClock(t)+"（"+t.toFixed(3)+"秒・約"+Math.round(t*spdFpsVal)+"コマ目 @"+spdFpsVal+"fps）";
+}
 function updateSpeed(){
-var dist=parseFloat($("spdDist").value),frames=parseFloat($("spdFrames").value),fps=parseFloat($("spdFps").value);
-var el=$("spdResult");
-if(!(dist>0)||!(frames>0)||!(fps>0)){
+var dist=parseFloat($("spdDist").value),frames=parseFloat($("spdFrames").value);
+var el=$("spdResult"),detail=$("spdDetail");
+if(!(dist>0)||!(frames>0)){
 calcSpeed=null;
-el.textContent="距離とコマ数を入れると、平均球速の目安が出ます。";
+el.textContent=(relT!==null&&mittT===null)
+?"あとミット到達を記録すると、平均球速が出ます。"
+:"2点を記録すると、平均球速が出ます。";
+detail.textContent="距離とコマ数がそろうと、計算の内訳がここに出ます。コマ数は手で直すこともできます。";
+$("spdAttach").disabled=true;
 return;
 }
-var sec=frames/fps,kmh=dist/sec*3.6;
-calcSpeed=Math.round(kmh);
-el.textContent="目安："+dist.toFixed(2)+"m ÷ "+frames+"コマ（"+sec.toFixed(3)+"秒）＝ 平均 約"+calcSpeed+" km/h（初速はこれより速いです）";
+var sec=frames/spdFpsVal,kmh=dist/sec*3.6;
+calcSpeed=Math.round(kmh*10)/10;
+el.textContent="平均 約"+Math.round(calcSpeed)+" km/h";
+detail.textContent="計算："+dist.toFixed(2)+"m ÷ "+frames+"コマ（"+frames+"÷"+spdFpsVal+"fps＝"+sec.toFixed(3)+"秒）＝ "+calcSpeed.toFixed(1)+" km/h。これは飛行中の平均で、スピードガンの初速より少し遅く出ます。"
++(calcSpeed>180?" ⚠ 180km/hを超えています。fpsの選び間違い（240fpsで撮ったのに60fpsを選ぶ等）や、コマ数の数え間違いがないか確認してください。":"")
++(calcSpeed<40?" ⚠ かなり遅く出ています。fpsの選び間違いや、2点の記録位置がずれていないか確認してください。":"");
+$("spdAttach").disabled=false;
 }
-["spdDist","spdFrames","spdFps"].forEach(function(id){
-$(id).addEventListener("input",updateSpeed);
-$(id).addEventListener("change",updateSpeed);
-});
+function spdUpdateMarks(){
+$("spdRelInfo").textContent=relT===null?"まだ記録していません":"記録済み："+spdFmtPos(relT);
+$("spdMittInfo").textContent=mittT===null?"まだ記録していません":"記録済み："+spdFmtPos(mittT);
+$("markRelease").classList.toggle("done",relT!==null);
+$("markMitt").classList.toggle("done",mittT!==null);
+}
 function fillFramesFromMarks(){
-if(relT===null||mittT===null||mittT<=relT) return;
-var fps=parseFloat($("spdFps").value)||240;
-$("spdFrames").value=Math.round((mittT-relT)*fps);
+if(relT===null||mittT===null) return;
+if(mittT<=relT){
+calcSpeed=null;
+$("spdResult").textContent="ミット到達がリリースより前になっています。";
+$("spdDetail").textContent="リリース（"+spdFmtPos(relT)+"）より後のコマで「ミット到達を記録」を押し直してください。";
+$("spdAttach").disabled=true;
+return;
+}
+$("spdFrames").value=Math.max(1,Math.round((mittT-relT)*spdFpsVal));
 updateSpeed();
 }
 $("markRelease").addEventListener("click",function(){
+pauseAll();
 relT=nowT();
-$("spdResult").textContent="リリース位置："+fmt(relT)+"（記録済み）。コマ送りでミット到達まで進めて「ミット到達を記録」を押してください。";
-fillFramesFromMarks();
+if(mittT!==null&&mittT<=relT) mittT=null;
+spdUpdateMarks();
+if(mittT!==null) fillFramesFromMarks();
+else updateSpeed();
+$("spdNow").textContent="リリースを記録しました："+spdFmtPos(relT)+"。コマ送りでミット到達まで進めてください。";
 });
 $("markMitt").addEventListener("click",function(){
+pauseAll();
 mittT=nowT();
-if(relT===null){ $("spdResult").textContent="先にリリース位置を記録してください。"; return; }
+spdUpdateMarks();
+if(relT===null){
+$("spdResult").textContent="先にリリースを記録してください。";
+$("spdDetail").textContent="ミット到達（"+spdFmtPos(mittT)+"）は記録しました。リリースのコマに戻って「リリースを記録」を押すと計算できます。";
+return;
+}
 fillFramesFromMarks();
+$("spdNow").textContent="ミット到達を記録しました："+spdFmtPos(mittT)+"。";
+});
+document.querySelectorAll("[data-spd-step]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var n=parseInt(btn.dataset.spdStep,10);
+stepBy(n/spdFpsVal);
+setTimeout(function(){
+$("spdNow").textContent="今の位置："+spdFmtPos(nowT())+"（"+(n>0?"＋":"")+n+"コマ動かしました）";
+},60);
+});
+});
+document.querySelectorAll("[data-spd-fps]").forEach(function(btn){
+btn.addEventListener("click",function(){
+spdFpsVal=parseInt(btn.dataset.spdFps,10)||240;
+document.querySelectorAll("[data-spd-fps]").forEach(function(b){
+b.setAttribute("aria-pressed",String(b===btn));
+});
+spdUpdateMarks();
+if(relT!==null&&mittT!==null) fillFramesFromMarks(); else updateSpeed();
+$("spdNow").textContent="撮影fpsを"+spdFpsVal+"fpsにしました。コマ送りは1コマ＝約"+(1000/spdFpsVal).toFixed(1)+"ミリ秒で動きます。";
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
+});
+["spdDist","spdFrames"].forEach(function(id){
+$(id).addEventListener("input",function(){
+updateSpeed();
+if(id==="spdDist"&&typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
 });
 $("useSpeed").addEventListener("click",function(){
-if(calcSpeed!==null) $("memoSpeed").value=calcSpeed;
+if(calcSpeed!==null){
+$("memoSpeed").value=Math.round(calcSpeed);
+$("spdAttachStatus").textContent="下のメモの球速欄に "+Math.round(calcSpeed)+" km/h を入れました。";
+}
 });
+/* 球速をタグに紐づけて保存（選手バケットのタグとして自動保存される） */
+$("spdAttach").addEventListener("click",function(){
+if(calcSpeed===null) return;
+var dist=parseFloat($("spdDist").value),frames=parseFloat($("spdFrames").value);
+var meta={dist:Math.round(dist*100)/100,frames:Math.round(frames),fps:spdFpsVal,
+relT:relT,mittT:mittT};
+var sel=$("spdTagSelect").value,tag=null;
+if(sel!=="new"){
+tags.forEach(function(t){ if(String(t.id)===sel) tag=t;});
+}
+if(!tag){
+var pitch=$("spdPitch").value;
+tag=addTag(pitch,{pitch:pitch,time:relT!==null?relT:nowT(),
+note:"球速 平均約"+Math.round(calcSpeed)+"km/h（"+meta.dist+"m・"+meta.frames+"コマ@"+meta.fps+"fps）"});
+if(!tag) return;
+}else if(!tag.pitch){
+tag.pitch=$("spdPitch").value;
+if(tag.label===tag.result||!tag.result) tag.label=tag.pitch+(tag.result?"・"+tag.result:"");
+}
+tag.speed=calcSpeed;
+tag.speedMeta=meta;
+renderTags();
+$("spdTagSelect").value=String(tag.id);
+var st=speedStatsFor(tag.pitch);
+$("spdAttachStatus").textContent="✓ "+currentPlayerLabel()+"「"+tag.label+"」（"+fmtClock(tag.time)+"）に平均約"+Math.round(calcSpeed)+" km/hを付けて保存しました。"
++(st?" "+tag.pitch+"は今 "+st.count+"球で、最高 "+st.max.toFixed(1)+" km/h・平均 "+st.avg.toFixed(1)+" km/hです。":"");
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
+function speedStatsFor(pitch){
+var vals=tags.filter(function(t){ return t.pitch===pitch&&typeof t.speed==="number"&&t.speed>0;})
+.map(function(t){ return t.speed;});
+if(!vals.length) return null;
+var sum=vals.reduce(function(a,b){ return a+b;},0);
+return {count:vals.length,max:Math.max.apply(null,vals),avg:sum/vals.length};
+}
+function speedStatsHtml(){
+var head="<h4>📊 "+escapeHtml(currentPlayerLabel())+" の球速（選手×球種）</h4>"
++"<p class=\"ss-note\">タグに付けた平均球速の集計です。選手を切り替えると、その選手の集計に変わります。</p>";
+var order=(typeof PITCH_TYPES!=="undefined"?PITCH_TYPES.map(function(d){ return d[0];}):[]);
+tags.forEach(function(t){
+if(t.pitch&&typeof t.speed==="number"&&t.speed>0&&order.indexOf(t.pitch)<0) order.push(t.pitch);
+});
+var rows=order.map(function(pitch){
+var st=speedStatsFor(pitch);
+if(!st) return "";
+return "<div class=\"ss-row\"><span class=\"ss-pitch\">"+escapeHtml(pitch)+"</span>"
++"<span>"+st.count+"球</span>"
++"<span class=\"ss-max\">最高 "+st.max.toFixed(1)+"</span>"
++"<span class=\"ss-avg\">平均 "+st.avg.toFixed(1)+" km/h</span></div>";
+}).join("");
+if(!rows){
+return head+"<div class=\"ss-empty\">まだ球速付きのタグがありません。上の手順で測って「この球速をタグに付けて保存」を押すと、ここに球種ごとの最高・平均が出ます。</div>";
+}
+return head+"<div class=\"ss-row ss-head\"><span>球種</span><span>球数</span><span>最高（平均球速）</span><span>平均</span></div>"+rows;
+}
+function renderSpeedStats(){
+if(!$("spdStats")) return;
+var html=speedStatsHtml();
+$("spdStats").innerHTML=html;
+if($("anaSpeedStats")) $("anaSpeedStats").innerHTML=html;
+/* 付ける先タグの選択肢を最新にする（選択はできるだけ保つ） */
+var sel=$("spdTagSelect"),cur=sel.value;
+var sorted=tags.slice().sort(function(a,b){ return b.time-a.time;}).slice(0,30);
+sel.innerHTML="<option value=\"new\">＋ 新しいタグを作る</option>"+sorted.map(function(t){
+return "<option value=\""+t.id+"\">"+escapeHtml(fmtClock(t.time)+" "+t.label
++(typeof t.speed==="number"&&t.speed>0?"（約"+Math.round(t.speed)+"km/h）":""))+"</option>";
+}).join("");
+sel.value=sorted.some(function(t){ return String(t.id)===cur;})?cur:"new";
+}
+if($("anaGotoSpeed")) $("anaGotoSpeed").addEventListener("click",function(){
+setTab("measure");
+setTimeout(function(){ $("speedBox").scrollIntoView({behavior:"smooth",block:"start"});},60);
+});
+spdUpdateMarks();
 updateSpeed();
+renderSpeedStats();
 
 /* ---------- メモ ---------- */
 $("memoForm").addEventListener("submit",function(e){
@@ -5852,7 +6071,13 @@ src:t.src==="camera"?"camera":null,
 durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
 durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
 delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
-note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null};
+note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null,
+speed:isFinite(parseFloat(t.speed))&&parseFloat(t.speed)>0?clamp(parseFloat(t.speed),0,250):null,
+speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.speedMeta.dist))&&isFinite(parseFloat(t.speedMeta.frames)))
+?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
+fps:[240,120,60].indexOf(parseInt(t.speedMeta.fps,10))>=0?parseInt(t.speedMeta.fps,10):240,
+relT:isFinite(parseFloat(t.speedMeta.relT))?Math.max(0,parseFloat(t.speedMeta.relT)):null,
+mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null};
 }),
 durPre:clamp(num(r.durPre,3),0,30),durPost:clamp(num(r.durPost,5),0,30),
 joints:Array.isArray(r.joints)?r.joints.slice(0,JOINTS.length).map(function(pt){
@@ -5927,7 +6152,7 @@ return (b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0)
 });
 shown.forEach(function(rec){
 var card=document.createElement("div"); card.className="player-card";
-var tagText=(rec.tags||[]).map(function(t){ return fmtClock(t.time)+" "+t.label;}).join("／");
+var tagText=(rec.tags||[]).map(function(t){ return fmtClock(t.time)+" "+t.label+((typeof t.speed==="number"&&t.speed>0)?" ⚾約"+Math.round(t.speed)+"km/h":"");}).join("／");
 card.innerHTML='<div class="pc-head"><span class="pc-name">'+escapeHtml(rec.name)+'</span>'+
 '<span class="pc-date">'+escapeHtml(rec.date||"")+'</span>'+
 '<span class="pc-meta">'+(rec.sport==="bat"?"打撃":"投球")+'・タグ'+(rec.tags?rec.tags.length:0)+'件'+
@@ -5941,7 +6166,7 @@ var copyBtn=document.createElement("button"); copyBtn.className="btn"; copyBtn.t
 copyBtn.addEventListener("click",function(){
 var lines=[rec.name+" "+(rec.date||"")+"（"+(rec.sport==="bat"?"打撃":"投球")+"）"];
 if(rec.memo) lines.push(rec.memo);
-(rec.tags||[]).forEach(function(t){ lines.push(fmtClock(t.time)+" "+t.label);});
+(rec.tags||[]).forEach(function(t){ lines.push(fmtClock(t.time)+" "+t.label+((typeof t.speed==="number"&&t.speed>0)?" ⚾平均約"+Math.round(t.speed)+"km/h":""));});
 copyText(lines.join("\n"),"「"+rec.name+"」の記録をコピーしました。");
 setPlayerStatus("記録をコピーしました。LINEなどに貼れます。");
 });
@@ -6156,7 +6381,13 @@ src:t.src==="camera"?"camera":null,
 durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
 durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
 delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
-note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null};
+note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null,
+speed:isFinite(parseFloat(t.speed))&&parseFloat(t.speed)>0?clamp(parseFloat(t.speed),0,250):null,
+speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.speedMeta.dist))&&isFinite(parseFloat(t.speedMeta.frames)))
+?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
+fps:[240,120,60].indexOf(parseInt(t.speedMeta.fps,10))>=0?parseInt(t.speedMeta.fps,10):240,
+relT:isFinite(parseFloat(t.speedMeta.relT))?Math.max(0,parseFloat(t.speedMeta.relT)):null,
+mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null};
 });
 }
 function sanitizeSkelRaw(raw){
@@ -6211,7 +6442,8 @@ lastEval:JSON.parse(JSON.stringify(ana.bestLastEval))};
 b.settings={sport:sport,delaySec:delay.sec,durPre:durPre,durPost:durPost,
 durLoop:durLoop,anaSpeed:ana.speed,shootMode:shootMode,
 memo:$("playerMemo").value,date:$("playerDate").value||todayStr(),
-skelJoint:skelStyle.joint,skelLine:skelStyle.line};
+skelJoint:skelStyle.joint,skelLine:skelStyle.line,
+spdDist:parseFloat($("spdDist").value)||16.9,spdFps:spdFpsVal};
 if(typeof archiveBestInto==="function") archiveBestInto(b,b.best);
 b.tags=JSON.parse(JSON.stringify(tags));
 b.prev=ana.prev?JSON.parse(JSON.stringify(ana.prev)):null;
@@ -6269,6 +6501,15 @@ $("shootNote").textContent=shootMode==="delay"
 :"今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。";
 if(isFinite(parseFloat(st.skelJoint))) skelStyle.joint=clamp(parseFloat(st.skelJoint),2,12);
 if(isFinite(parseFloat(st.skelLine))) skelStyle.line=clamp(parseFloat(st.skelLine),1,5);
+if(isFinite(parseFloat(st.spdDist))&&parseFloat(st.spdDist)>0) $("spdDist").value=clamp(parseFloat(st.spdDist),1,30);
+if([240,120,60].indexOf(parseInt(st.spdFps,10))>=0){
+spdFpsVal=parseInt(st.spdFps,10);
+document.querySelectorAll("[data-spd-fps]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.spdFps,10)===spdFpsVal));
+});
+if(typeof spdUpdateMarks==="function") spdUpdateMarks();
+if(typeof updateSpeed==="function") updateSpeed();
+}
 $("skelJointSize").value=skelStyle.joint;
 $("skelLineSize").value=skelStyle.line;
 applySkelStyle();
