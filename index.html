@@ -1454,6 +1454,79 @@
     button{transition:none}
     button:active{transform:none}
   }
+  /* ---- 今日の投球数（選手ごと・球種別・上限の目安） ---- */
+  .pitch-count{
+    background:linear-gradient(180deg,#1d2a11,#131a0c);border:2px solid #4d7c0f;border-radius:20px;
+    padding:16px;margin:0 0 14px;
+  }
+  .pitch-count.near{border-color:var(--amber);background:linear-gradient(180deg,#2a2105,#1a1503)}
+  .pitch-count.over{border-color:#f43f5e;background:linear-gradient(180deg,#2d0a12,#1c060b)}
+  body[data-tab="analysis"] .wrap>.pitch-count,
+  body[data-tab="duo"] .wrap>.pitch-count{display:none}
+  .pc-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .pc-head .pc-title{font-size:19px;font-weight:900}
+  .pc-head .pc-who{font-size:14px;color:var(--sub);font-weight:700}
+  .pc-main{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:6px}
+  .pc-total{font-size:64px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--lime)}
+  .pc-total small{font-size:24px;font-weight:900}
+  .pitch-count.near .pc-total{color:var(--amber)}
+  .pitch-count.over .pc-total{color:#fda4af}
+  .pc-status{flex:1;min-width:200px;font-size:16px;font-weight:800;line-height:1.55}
+  .pc-status .pc-sub{display:block;font-size:13px;color:var(--sub);font-weight:700}
+  .pitch-count.near .pc-status{color:#fde68a}
+  .pitch-count.over .pc-status{color:#fecdd3}
+  .pc-bar{height:14px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:10px}
+  .pc-bar i{display:block;height:100%;background:var(--lime);border-radius:999px;transition:width .25s ease}
+  .pitch-count.near .pc-bar i{background:var(--amber)}
+  .pitch-count.over .pc-bar i{background:#f43f5e}
+  .pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+  .pc-cell{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .pc-cell .pc-name{font-size:14px;font-weight:800;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-cell .pc-num{font-size:30px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+  .pc-cell .pc-num small{font-size:14px;color:var(--sub)}
+  .pc-cell .pc-adj{display:flex;gap:6px;margin-top:4px}
+  .pc-cell .pc-adj button{
+    flex:1;min-height:44px;border-radius:10px;font-size:19px;font-weight:900;
+    background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:2px 0;
+  }
+  .pc-cell .pc-adj button:disabled{opacity:.35}
+  .pc-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .pc-limit{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;flex-wrap:wrap}
+  .pc-limit input{
+    width:84px;background:#0f120d;border:1px solid var(--line);border-radius:10px;
+    padding:10px 6px;font-size:18px;font-weight:900;min-height:52px;text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .pc-presets{display:flex;gap:6px;flex-wrap:wrap}
+  .pc-presets button{
+    background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-weight:800;
+    min-height:48px;padding:6px 14px;font-size:14px;color:var(--text);
+  }
+  .pc-presets button[aria-pressed="true"]{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  #pcReset{
+    margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:12px;
+    font-weight:800;min-height:52px;padding:8px 16px;font-size:15px;color:var(--sub);
+  }
+  #pcReset.arm{background:#dc2626;border-color:#fda4af;color:#fff}
+  .pc-note{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.6}
+  .pc-pill{
+    display:inline-flex;align-items:center;background:#16200f;border:2px solid #4d7c0f;color:#d9f99d;
+    border-radius:999px;padding:5px 14px;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .pc-pill.near{background:#2a1e05;border-color:var(--amber);color:#fde68a}
+  .pc-pill.over{background:#2d0a12;border-color:#f43f5e;color:#fecdd3}
+  .pc-line{margin:0 0 10px}
+  @media (max-width:560px){
+    .pitch-count{padding:14px}
+    .pc-total{font-size:52px}
+    .pc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .pc-cell{padding:8px}
+    .pc-cell .pc-name{font-size:12px}
+    .pc-cell .pc-num{font-size:24px}
+    .pc-cell .pc-adj{gap:4px}
+    .pc-cell .pc-adj button{font-size:17px}
+    #pcReset{margin-left:0;flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){.pc-bar i{transition:none}}
 </style>
 </head>
 <body class="is-single">
@@ -1466,6 +1539,32 @@
     </div>
     <div class="ps-summary" aria-live="polite"></div>
   </div>
+  <!-- 今日の投球数：選手ごとに保存。球種ボタンで自動カウント、手動＋−・リセット・上限設定つき -->
+  <section class="pitch-count" id="pitchCountCard" aria-label="今日の投球数">
+    <div class="pc-head">
+      <span class="pc-title">⚾ 今日の投球数</span>
+      <span class="pc-who" id="pcWho"></span>
+    </div>
+    <div class="pc-main">
+      <div class="pc-total" aria-live="polite"><span id="pcTotal">0</span><small>球</small></div>
+      <div class="pc-status" id="pcStatus" aria-live="polite"></div>
+    </div>
+    <div class="pc-bar" aria-hidden="true"><i id="pcBarFill" style="width:0%"></i></div>
+    <div class="pc-grid" id="pcGrid" aria-label="球種別の内訳（＋−で手動調整できます）"></div>
+    <div class="pc-controls">
+      <label class="pc-limit" for="pcLimitInput">上限の目安
+        <input id="pcLimitInput" type="number" min="1" max="999" step="1" inputmode="numeric" value="100" aria-label="上限の目安（球）">球
+      </label>
+      <div class="pc-presets" role="group" aria-label="上限の目安を選ぶ">
+        <button type="button" data-pc-limit="50">50球</button>
+        <button type="button" data-pc-limit="80">80球</button>
+        <button type="button" data-pc-limit="100">100球</button>
+        <button type="button" data-pc-limit="120">120球</button>
+      </div>
+      <button type="button" id="pcReset">今日の投球数をリセット</button>
+    </div>
+    <p class="pc-note">球種ボタン（撮影・ディレイ専用画面・映像分析・2台連携）を押すと自動で1球増えます。数え忘れ・押し間違いは球種ごとの＋−で直せます。選手ごとに今日の分をこの端末に保存し、日付が変わると0に戻ります（上限の目安は残ります）。上限はあくまで目安です。肩・肘の様子を見て調整してください。</p>
+  </section>
   <!-- 撮影する入口（トップ）：①ライブ用 ②ディレイ用 ③直前の分析用の3つ -->
   <p class="mode-entries-head">撮影する（タップですぐ開始）</p>
   <div class="mode-entries three" role="group" aria-label="撮影する入口">
@@ -1969,6 +2068,7 @@
       <div class="phase-cands" id="phaseCands"></div>
     </div>
     <h3 class="tag-subhead">⚾ 球種で付ける <span>ディレイで見返している瞬間に押すと、タグ＋「直前の球」保存が同時にできます。骨格は遅延補正済みフレーム（画面に出ている遅れた映像）から取ります</span></h3>
+    <p class="pc-line"><span class="pc-pill" id="anaPitchCount" aria-live="polite">今日 0球</span></p>
     <div class="tag-btns pitch-btns" id="anaPitchBtns" role="group" aria-label="球種でタグを付けて直前の球を保存する"></div>
     <div id="anaConfirm" aria-live="polite" hidden></div>
     <div id="anaResultWrap" hidden>
@@ -2509,6 +2609,7 @@
   <div class="big-tag" id="bigTagPanel">
     <div class="big-tag-head">
       <span class="big-tag-title">⚾ 球種タグ</span>
+      <span class="pc-pill" id="bigPitchCount" aria-live="polite">今日 0球</span>
       <span id="bigTagStatus" aria-live="polite"></span>
       <button type="button" id="bigStopTag">■ 停止してタギングへ</button>
     </div>
@@ -3243,10 +3344,10 @@ $("resultHead").innerHTML=sport==="pitch"
 renderPending();
 }
 function addPitchTag(pitch){
-var tag=addTag(pitch,{pitch:pitch});
+var tag=addTag(pitch,{pitch:pitch,countPitch:true});
 if(!tag) return;
 pendingTagId=tag.id;
-$("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました。続けて結果を押すと合体します。";
+$("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました（"+pitchCountSummaryText()+"）。続けて結果を押すと合体します。";
 renderTags();
 }
 function addResultTag(result){
@@ -3293,6 +3394,12 @@ else if(ytA){ tag.ytId=ytA.id; tag.ytTime=timeA;}
 else if(cam.inA&&loaded("A")){ tag.src="camera";}
 else if(ytB){ tag.ytId=ytB.id; tag.ytTime=getT("B");}
 tags.push(tag);
+if(opts.countPitch&&sport==="pitch"&&opts.pitch&&
+typeof pitchCountAdjust==="function"&&pitchCountNames().indexOf(opts.pitch)>=0){
+/* 球種ボタンで付けたタグだけ、今日の投球数に1球足す（球速・回転数の計測タグは数えない） */
+tag.countedDate=todayStr();
+pitchCountAdjust(opts.pitch,1);
+}
 $("tagStatus").textContent=fmtClock(timeA)+" に「"+label+"」のタグを付けました。";
 renderTags();
 return tag;
@@ -3394,7 +3501,7 @@ var del=document.createElement("button");
 del.className="sub del"; del.textContent="消す";
 del.setAttribute("aria-label","タグ「"+tag.label+"」を消す");
 del.addEventListener("click",function(){
-tags=tags.filter(function(t){ return t.id!==tag.id;});
+pitchCountOnTagRemoved(tag); tags=tags.filter(function(t){ return t.id!==tag.id;});
 if(pendingTagId===tag.id) pendingTagId=null;
 if(clipPlay&&clipPlay.tagId===tag.id) clipPlay=null;
 renderTags();
@@ -3498,7 +3605,7 @@ renderTags();
 });
 $("pendingCancel").addEventListener("click",function(){
 var tag=pendingTag(); pendingTagId=null;
-if(tag){ tags=tags.filter(function(t){ return t.id!==tag.id;});
+if(tag){ pitchCountOnTagRemoved(tag); tags=tags.filter(function(t){ return t.id!==tag.id;});
 $("tagStatus").textContent="「"+tag.pitch+"」のタグを取り消しました。";}
 renderTags();
 });
@@ -3516,6 +3623,7 @@ if(!text){ $("copyStatus").textContent="書き出すタグがありません。�
 copyText(text,"タグ一覧をコピーしました。LINEなどに貼って共有できます。");
 });
 $("clearTags").addEventListener("click",function(){
+pitchCountOnTagsRemoved(tags);
 tags=[]; pendingTagId=null; tagFilter="all"; clipPlay=null; renderTags();
 $("tagStatus").textContent="タグを全部消しました。";
 });
@@ -4675,6 +4783,7 @@ var t=SPORT_TEXT[s];
 $("noteA").textContent=t.noteA; $("noteB").textContent=t.noteB;
 renderTagButtons();
 renderChecks();
+if(typeof renderPitchCount==="function") renderPitchCount();
 if(typeof anaRenderDiffs==="function") anaRenderDiffs(true);
 requestFrame();
 if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
@@ -4939,12 +5048,12 @@ return;
 }
 syncDelayDuration();
 var tagTime=camElapsed()-delay.sec;
-var tag=addTag(pitch,{pitch:pitch,time:tagTime,
+var tag=addTag(pitch,{pitch:pitch,time:tagTime,countPitch:true,
 durPre:delay.sec/2,durPost:delay.sec/2,delaySec:delay.sec});
 if(!tag) return;
 pendingTagId=tag.id;
 var camCount=tags.filter(function(t){ return t.src==="camera";}).length;
-showBigConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました"+
+showBigConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました（⚾ "+escapeHtml(pitchCountSummaryText())+"）"+
 "（前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"／合計"+fmtSec(delay.sec)+"）"+
 "　この録画のタグ "+camCount+"件。続けて結果を押すと合体します。");
 $("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました（ディレイ"+delay.sec+"秒・前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"）。";
@@ -4989,7 +5098,7 @@ cancel.type="button"; cancel.className="big-result-sub"; cancel.textContent="取
 cancel.addEventListener("click",function(){
 var tag=pendingTag(); pendingTagId=null;
 if(tag){
-tags=tags.filter(function(t){ return t.id!==tag.id;});
+pitchCountOnTagRemoved(tag); tags=tags.filter(function(t){ return t.id!==tag.id;});
 showBigConfirm("「"+escapeHtml(tag.pitch)+"」のタグを取り消しました。");
 }
 renderTags(); updateBigTagUI(true);
@@ -6314,7 +6423,7 @@ var effDelaySec=Math.round(anaEffectiveDelaySec()*10)/10;
 var tagTime=(ana.playFrameT&&cam.mode==="recording")
 ?Math.max(0,(ana.playFrameT-cam.startAt)/1000)
 :camElapsed()-delay.sec;
-var tag=addTag(pitch,{pitch:pitch,time:tagTime,
+var tag=addTag(pitch,{pitch:pitch,time:tagTime,countPitch:true,
 durPre:delay.sec/2,durPost:delay.sec/2,delaySec:effDelaySec,note:note});
 if(!tag) return;
 pendingTagId=tag.id;
@@ -6330,7 +6439,7 @@ savedMsg="⚠ 骨格が取れていないため「直前の球」は保存でき
 bestMsg="骨格が取れていないため、今日のベストの評価もできませんでした。";
 if(anaBestSport()==="pitch"){ ana.lastPitchType=pitch; anaBestSave(); ana.bestSig="";}
 }
-anaShowConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました。"+escapeHtml(savedMsg)+
+anaShowConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました（⚾ "+escapeHtml(pitchCountSummaryText())+"）。"+escapeHtml(savedMsg)+
 (bestMsg?"<br>"+escapeHtml(bestMsg):"")+
 (note?"<br>📝 "+escapeHtml(note)+"（タグにメモとして残しました）":""));
 $("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました（映像分析・遅延補正済みフレーム／実際の遅れ約"+effDelaySec+"秒"+(ana.speed<1?"・"+ana.speed+"倍スロー中":"")+"）"+(note?"。"+note:"")+"。";
@@ -6377,7 +6486,7 @@ cancel.type="button"; cancel.className="big-result-sub"; cancel.textContent="取
 cancel.addEventListener("click",function(){
 var tag=pendingTag(); pendingTagId=null;
 if(tag){
-tags=tags.filter(function(t){ return t.id!==tag.id;});
+pitchCountOnTagRemoved(tag); tags=tags.filter(function(t){ return t.id!==tag.id;});
 anaShowConfirm("「"+escapeHtml(tag.pitch)+"」のタグを取り消しました（直前の球の保存はそのままです）。");
 }
 renderTags(); anaUpdateTagUI();
@@ -6601,6 +6710,7 @@ durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
 durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
 delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
 note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null,
+countedDate:/^\d{4}-\d{2}-\d{2}$/.test(t.countedDate||"")?t.countedDate:null,
 speed:isFinite(parseFloat(t.speed))&&parseFloat(t.speed)>0?clamp(parseFloat(t.speed),0,250):null,
 speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.speedMeta.dist))&&isFinite(parseFloat(t.speedMeta.frames)))
 ?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
@@ -6917,6 +7027,7 @@ durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
 durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
 delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
 note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null,
+countedDate:/^\d{4}-\d{2}-\d{2}$/.test(t.countedDate||"")?t.countedDate:null,
 speed:isFinite(parseFloat(t.speed))&&parseFloat(t.speed)>0?clamp(parseFloat(t.speed),0,250):null,
 speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.speedMeta.dist))&&isFinite(parseFloat(t.speedMeta.frames)))
 ?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
@@ -7158,11 +7269,213 @@ html+="選手を選ぶと、その選手の今日のベスト・タグ・記録�
 }else{
 html+="まだ選手が登録されていません。「＋ 選手を登録・編集」から登録すると、選手ごとにベスト・タグ・設定を分けて保存できます。";
 }
+html+="<br>⚾ 投球数：<b>"+escapeHtml(pitchCountSummaryText())+"</b>";
 if(!playerReg.storageOk){
 html+='<br><span class="ps-warn">この環境では端末内保存が使えないため、選手データは画面を開いている間だけ残ります。</span>';
 }
 summary.innerHTML=html;
 });
+renderPitchCount();
+}
+/* ---------- 今日の投球数（選手ごと・球種別・上限の目安） ----------
+   選手バケットの pitchCount に {date,limit,counts,other} で保存する。
+   球種ボタン（撮影／ディレイ専用／映像分析／2台連携）で自動カウントし、
+   手動＋−とリセットでも直せる。日付が変わると0に戻り、上限だけ残る。 */
+var pitchCountFallback=null,pitchCountSig="",pitchCountGridSig="",pitchCountResetArmUntil=0;
+function pitchCountNames(){
+return (typeof PITCH_TYPES!=="undefined"?PITCH_TYPES:[]).map(function(d){ return d[0];});
+}
+function pitchCountNormalize(raw){
+var counts={},names=pitchCountNames();
+names.forEach(function(n){
+var v=raw&&raw.counts?parseInt(raw.counts[n],10):0;
+counts[n]=isFinite(v)?clamp(v,0,9999):0;
+});
+var limit=raw?parseInt(raw.limit,10):NaN;
+var other=raw?parseInt(raw.other,10):NaN;
+return {
+date:raw&&/^\d{4}-\d{2}-\d{2}$/.test(raw.date||"")?raw.date:todayStr(),
+limit:isFinite(limit)?clamp(limit,1,999):100,
+counts:counts,
+other:isFinite(other)?clamp(other,0,9999):0};
+}
+function pitchCountState(){
+var ready=typeof playerReg!=="undefined"&&playerReg&&playerReg.ready;
+var bucket=ready?playerBucket():null;
+var st=pitchCountNormalize(bucket?bucket.pitchCount:pitchCountFallback);
+if(st.date!==todayStr()){
+/* 日付が変わったら今日の分は0から。上限の目安だけ引き継ぐ */
+pitchCountNames().forEach(function(n){ st.counts[n]=0;});
+st.other=0; st.date=todayStr();
+}
+if(bucket) bucket.pitchCount=st; else pitchCountFallback=st;
+return st;
+}
+function pitchCountTotal(st){
+st=st||pitchCountState();
+var total=st.other;
+pitchCountNames().forEach(function(n){ total+=st.counts[n]||0;});
+return total;
+}
+function pitchCountLevel(total,limit){
+if(total>limit) return "over";
+if(total===limit) return "limit";
+if(total>=Math.ceil(limit*0.8)) return "near";
+return "ok";
+}
+function pitchCountSummaryText(){
+var st=pitchCountState(),total=pitchCountTotal(st),level=pitchCountLevel(total,st.limit);
+var text="今日 "+total+"球／上限 "+st.limit+"球";
+if(level==="over") text+="（上限を"+(total-st.limit)+"球超えています）";
+else if(level==="limit") text+="（上限に到達）";
+else if(level==="near") text+="（あと"+(st.limit-total)+"球）";
+return text;
+}
+function pitchCountSave(){
+renderPitchCount(true);
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready){
+renderPlayerSwitchers();
+persistPlayerRegistry();
+}
+if(typeof duo!=="undefined"&&duo&&duo.role==="shoot"&&typeof duoRenderShootState==="function") duoRenderShootState();
+if(typeof duoSendState==="function") duoSendState();
+}
+function pitchCountAdjust(key,delta){
+var st=pitchCountState();
+if(key==="__other__"){
+var nextOther=clamp(st.other+delta,0,9999);
+if(nextOther===st.other) return pitchCountTotal(st);
+st.other=nextOther;
+}else{
+if(pitchCountNames().indexOf(key)<0) return pitchCountTotal(st);
+var next=clamp((st.counts[key]||0)+delta,0,9999);
+if(next===st.counts[key]) return pitchCountTotal(st);
+st.counts[key]=next;
+}
+pitchCountSave();
+return pitchCountTotal(st);
+}
+function pitchCountOnTagRemoved(tag){
+/* 今日カウントしたタグを取り消したら、投球数も1球戻す */
+if(!tag||!tag.pitch||tag.countedDate!==todayStr()) return;
+pitchCountAdjust(tag.pitch,-1);
+}
+function pitchCountOnTagsRemoved(list){
+var st=pitchCountState(),changed=false;
+(list||[]).forEach(function(tag){
+if(tag&&tag.pitch&&tag.countedDate===todayStr()&&st.counts[tag.pitch]>0){
+st.counts[tag.pitch]--; changed=true;
+}
+});
+if(changed) pitchCountSave();
+}
+function renderPitchCount(force){
+var card=$("pitchCountCard");
+if(!card) return;
+var st=pitchCountState(),total=pitchCountTotal(st),level=pitchCountLevel(total,st.limit);
+var sig=[typeof playerReg!=="undefined"&&playerReg?playerReg.currentId:"",st.date,total,
+st.limit,st.other,sport,currentPlayerLabel(),
+pitchCountNames().map(function(n){ return st.counts[n];}).join(",")].join("|");
+if(!force&&sig===pitchCountSig) return;
+pitchCountSig=sig;
+card.style.display=sport==="bat"?"none":"";
+card.classList.toggle("near",level==="near");
+card.classList.toggle("over",level==="limit"||level==="over");
+var d=st.date.split("-");
+$("pcWho").textContent=currentPlayerLabel()+"・"+parseInt(d[1],10)+"/"+parseInt(d[2],10);
+$("pcTotal").textContent=total;
+var status,sub="";
+if(level==="over"){
+status="⚠ 上限の目安 "+st.limit+"球を "+(total-st.limit)+"球超えています";
+sub="肩・肘の様子を見て、休憩や交代も考えてください。";
+}else if(level==="limit"){
+status="⚠ 上限の目安 "+st.limit+"球に到達しました";
+sub="肩・肘の様子を見て、休憩や交代も考えてください。";
+}else if(level==="near"){
+status="上限 "+st.limit+"球まであと "+(st.limit-total)+"球（目安の8割を超えました）";
+sub="肩・肘の様子を見ながら投げてください。";
+}else{
+status="上限の目安 "+st.limit+"球まであと "+(st.limit-total)+"球";
+sub="球種ボタンを押すと自動で増えます。";
+}
+$("pcStatus").innerHTML=escapeHtml(status)+'<span class="pc-sub">'+escapeHtml(sub)+"</span>";
+$("pcBarFill").style.width=clamp(total/st.limit*100,0,100)+"%";
+/* 内訳グリッドは球数が変わったときだけ作り直す（上限入力直後のタップを取りこぼさないため） */
+var gridSig=st.date+"|"+st.other+"|"+
+pitchCountNames().map(function(n){ return st.counts[n];}).join(",");
+if(gridSig!==pitchCountGridSig){
+pitchCountGridSig=gridSig;
+var cells=pitchCountNames().map(function(n){ return [n,st.counts[n]||0];});
+cells.push(["__other__",st.other]);
+$("pcGrid").innerHTML=cells.map(function(cell){
+var key=cell[0],label=key==="__other__"?"その他":key;
+var ariaLabel=key==="__other__"?"その他（球種なし）":key;
+return '<div class="pc-cell"><div class="pc-name">'+escapeHtml(label)+'</div>'+
+'<div class="pc-num">'+cell[1]+'<small>球</small></div>'+
+'<div class="pc-adj">'+
+'<button type="button" data-pc-key="'+escapeHtml(key)+'" data-pc-delta="-1"'+
+(cell[1]<=0?" disabled":"")+' aria-label="'+escapeHtml(ariaLabel)+'を1球減らす">−</button>'+
+'<button type="button" data-pc-key="'+escapeHtml(key)+'" data-pc-delta="1" aria-label="'+
+escapeHtml(ariaLabel)+'を1球増やす">＋</button>'+
+"</div></div>";
+}).join("");
+}
+var input=$("pcLimitInput");
+if(document.activeElement!==input) input.value=st.limit;
+document.querySelectorAll("[data-pc-limit]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.pcLimit,10)===st.limit));
+});
+["bigPitchCount","anaPitchCount"].forEach(function(id){
+var pill=$(id);
+if(!pill) return;
+pill.textContent="⚾ "+pitchCountSummaryText();
+pill.classList.toggle("near",level==="near");
+pill.classList.toggle("over",level==="limit"||level==="over");
+});
+}
+function pitchCountSetLimit(v){
+var st=pitchCountState();
+var limit=clamp(Math.round(parseFloat(v))||100,1,999);
+if(limit===st.limit){ renderPitchCount(true); return;}
+st.limit=limit;
+pitchCountSave();
+}
+function initPitchCount(){
+$("pcGrid").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-pc-key]"):null;
+if(!btn||btn.disabled) return;
+pitchCountAdjust(btn.dataset.pcKey,parseInt(btn.dataset.pcDelta,10)||0);
+if(navigator.vibrate) navigator.vibrate(20);
+});
+$("pcLimitInput").addEventListener("change",function(){
+pitchCountSetLimit(this.value);
+});
+document.querySelectorAll("[data-pc-limit]").forEach(function(b){
+b.addEventListener("click",function(){ pitchCountSetLimit(b.dataset.pcLimit);});
+});
+$("pcReset").addEventListener("click",function(){
+var btn=this;
+if(Date.now()<pitchCountResetArmUntil){
+pitchCountResetArmUntil=0;
+btn.classList.remove("arm");
+btn.textContent="今日の投球数をリセット";
+var st=pitchCountState();
+pitchCountNames().forEach(function(n){ st.counts[n]=0;});
+st.other=0;
+pitchCountSave();
+return;
+}
+pitchCountResetArmUntil=Date.now()+3000;
+btn.classList.add("arm");
+btn.textContent="本当にリセット？もう一度押す";
+setTimeout(function(){
+if(Date.now()>=pitchCountResetArmUntil){
+btn.classList.remove("arm");
+btn.textContent="今日の投球数をリセット";
+}
+},3100);
+});
+renderPitchCount(true);
 }
 function setRegStatus(html){ $("regStatus").innerHTML=html;}
 function findPlayerByName(name){
@@ -7463,6 +7776,7 @@ setRegStatus('<span class="ok">ソールフレンズ'+added+
 setInterval(function(){
 if(!playerReg.ready||playerReg.applying||document.hidden) return;
 capturePlayerState();
+renderPitchCount(); /* 日付が変わったら投球数を0に戻す */
 },5000);
 window.addEventListener("beforeunload",function(){ capturePlayerState();});
 document.addEventListener("visibilitychange",function(){
@@ -8556,7 +8870,8 @@ function duoRenderShootState(){
 if(duo.role!=="shoot") return;
 $("duoShootState").innerHTML="撮影側："+duoCamText()+
 "／補正：<b>"+(duo.correct==="delay"?"ディレイ"+delay.sec+"秒を引く":"押した時刻そのまま")+"</b>"+
-"／接続：<b>"+(duo.connected?"接続中（"+duo.via+"）":"接続待ち")+"</b>";
+"／接続：<b>"+(duo.connected?"接続中（"+duo.via+"）":"接続待ち")+"</b>"+
+"<br>⚾ 投球数：<b>"+escapeHtml(pitchCountSummaryText())+"</b>（"+escapeHtml(currentPlayerLabel())+"）";
 var camBtn=$("duoCamBtn"),recBtn=$("duoRecBtn");
 camBtn.textContent=cam.mode==="idle"?"📷 カメラを起動":
 cam.mode==="playback"?"🎥 もう一度撮る（カメラ起動）":"📷 カメラ起動済み";
@@ -8604,8 +8919,10 @@ if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 function duoSendState(){
 if(duo.role!=="shoot"||!duo.connected) return;
 var pending=pendingTag();
+var pc=pitchCountState();
 duoSend({type:"state",camMode:cam.mode,elapsed:camElapsed(),delaySec:delay.sec,
-correct:duo.correct,sport:sport,pending:pending?pending.pitch:null});
+correct:duo.correct,sport:sport,pending:pending?pending.pitch:null,
+pitchTotal:pitchCountTotal(pc),pitchLimit:pc.limit});
 }
 function duoLog(html,bad){
 var list=$("duoLog");
@@ -8628,7 +8945,7 @@ var resultNames=TAG_DEFS.pitch.concat(TAG_DEFS.bat).map(function(d){ return d[0]
 if(kind==="done"||kind==="cancel"){
 var pending=pendingTag();
 if(kind==="cancel"&&pending){
-tags=tags.filter(function(t){ return t.id!==pending.id;});
+pitchCountOnTagRemoved(pending); tags=tags.filter(function(t){ return t.id!==pending.id;});
 pendingTagId=null;
 renderTags();
 duoLog("取り消し：「"+escapeHtml(pending.pitch)+"」（"+fmtClock(pending.time)+"）",false);
@@ -8686,7 +9003,7 @@ syncDelayDuration();
 opts.durPre=delay.sec/2; opts.durPost=delay.sec/2; opts.delaySec=delay.sec;
 }
 opts.time=tagTime;
-if(kind==="pitch") opts.pitch=label; else opts.result=label;
+if(kind==="pitch"){ opts.pitch=label; opts.countPitch=true;} else opts.result=label;
 var newTag=addTag(label,opts);
 if(!newTag){ duoAck(false,"タグを付けられませんでした。もう一度押してください。"); return;}
 if(kind==="pitch") pendingTagId=newTag.id;
@@ -8768,7 +9085,11 @@ var camText=r.camMode==="recording"
 $("duoTagState").innerHTML=camText+
 "／補正：<b>"+(r.correct==="delay"?"ディレイ"+r.delaySec+"秒を引く":"押した時刻そのまま")+"</b>"+
 (r.pending?"／<b>「"+escapeHtml(r.pending)+"」を記録中</b> — 結果を押すと合体します":"")+
-(duo.clockRtt!==null?"／時計合わせ済み":"");
+(duo.clockRtt!==null?"／時計合わせ済み":"")+
+(r.pitchTotal!==null&&r.pitchTotal!==undefined?
+"<br>⚾ 投球数：<b>今日 "+r.pitchTotal+"球"+(r.pitchLimit?"／上限 "+r.pitchLimit+"球":"")+"</b>"+
+(r.pitchLimit&&r.pitchTotal>r.pitchLimit?"（上限を"+(r.pitchTotal-r.pitchLimit)+"球超えています）":
+r.pitchLimit&&r.pitchTotal===r.pitchLimit?"（上限に到達）":""):"");
 if(r.sport&&r.sport!==duoButtonsSport){
 duoButtonsSport=r.sport;
 duoRenderButtons(r.sport);
@@ -8828,7 +9149,9 @@ elapsed:isFinite(parseFloat(msg.elapsed))?clamp(parseFloat(msg.elapsed),0,86400)
 delaySec:[5,10,15,30].indexOf(parseInt(msg.delaySec,10))>=0?parseInt(msg.delaySec,10):10,
 correct:msg.correct==="live"?"live":"delay",
 sport:msg.sport==="bat"?"bat":"pitch",
-pending:pitchNames2.indexOf(msg.pending)>=0?msg.pending:null
+pending:pitchNames2.indexOf(msg.pending)>=0?msg.pending:null,
+pitchTotal:isFinite(parseInt(msg.pitchTotal,10))?clamp(parseInt(msg.pitchTotal,10),0,9999):null,
+pitchLimit:isFinite(parseInt(msg.pitchLimit,10))?clamp(parseInt(msg.pitchLimit,10),1,999):null
 };
 duoRenderTagState();
 }else if(msg.type==="tag"&&duo.role==="shoot"){
@@ -9543,6 +9866,7 @@ trendRender();
 }
 
 if(typeof initPlayerRegistry==="function") initPlayerRegistry();
+initPitchCount();
 phaseInit();
 trendInit();
 setSport(sport||"pitch");
