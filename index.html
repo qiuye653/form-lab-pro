@@ -1195,6 +1195,15 @@
   .ss-row .ss-max{font-weight:900;color:var(--lime);font-size:18px;white-space:nowrap}
   .ss-row .ss-avg{font-weight:800;white-space:nowrap}
   ul.tag-list .jump .spd{display:block;font-size:16px;color:var(--lime);font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums}
+  /* ---- 回転数のざっくり推定（計測） ---- */
+  .spin-box{background:#141a0d;border:2px solid #4d7c0f;border-radius:18px;padding:18px;margin-top:16px}
+  .spin-box h3{margin:0 0 6px;font-size:22px}
+  .spin-box .desc{margin-bottom:12px}
+  #spinResult{font-size:30px;font-weight:900;color:var(--lime);margin-top:16px;min-height:40px;line-height:1.35}
+  #spinDetail{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.65}
+  #spinAttachStatus{font-size:15px;font-weight:800;color:#d9f99d;margin-top:10px;min-height:24px;line-height:1.6}
+  ul.tag-list .jump .spin{display:block;font-size:16px;color:#7dd3fc;font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){.spin-box{padding:16px 14px}#spinResult{font-size:26px}}
   .ana-speed-box{background:#101a24;border:1px solid #155e75;border-radius:14px;padding:14px;margin-top:16px}
   .ana-speed-box h3{margin:0 0 4px;font-size:18px}
   .ana-speed-box p{font-size:14px;color:var(--sub);margin:0 0 10px;line-height:1.65}
@@ -2073,21 +2082,69 @@
   <p class="tab-lead">計測：回転数や球速の目安をメモ・計算する画面です。<small>rpm＝1分あたりの回転数、fps＝1秒あたりのコマ数です。</small></p>
   <!-- 回転数 -->
   <section class="panel" id="spinPanel">
-    <h2>回転数メモ（手入力＋数える補助）</h2>
-    <p class="desc">計測器（ラプソード等）で測った回転数をメモしたり、スロー動画の縫い目を数えて目安を計算したりできます。</p>
-    <p class="note"><strong>正直な注意：</strong>スマホ動画だけでは回転数を正確に自動計測することはできません。下のカウンターは「縫い目の回転を目で数えた回数」と「かかった時間」から計算する<strong>目安</strong>です。数えるなら、iPhoneのスローモーション（240fps）で撮った動画を0.1倍＋コマ送りで見るのがおすすめです。</p>
+    <h2>回転数のざっくり推定＋メモ</h2>
+    <p class="desc">スロー動画をコマ送りして、縫い目（やボールに付けた印）が回るコマ数を数えると、回転数（rpm＝1分あたりの回転数）の目安が出ます。測った値はタグに付けて保存でき、下に選手×球種の最高・平均が出ます。</p>
 
-    <div class="counter">
-      <div class="big"><span id="rotCount">0</span><small>数えた回転数（回）</small></div>
-      <button class="btn" id="rotPlus">＋1回転</button>
-      <button class="btn" id="rotMinus">−1</button>
-      <button class="btn" id="rotReset">リセット</button>
+    <div class="spin-box" id="spinBox">
+    <h3>🌀 回転数のざっくり推定（スロー動画のコマ数から）</h3>
+    <p class="desc">上の動画（動画を選ぶ／撮影した動画）を止めて、コマ送りで2つの瞬間を指定してください。</p>
+    <ol class="speed-steps">
+      <li>印や縫い目が<b>はっきり見えるコマ</b>で止めて「数え始めを記録」</li>
+      <li>コマ送りで印が<b>ちょうど決めた回数だけ回ったコマ</b>まで進めて「数え終わりを記録」（1回転だけだと数コマしかなく誤差が大きいので、できれば<b>3〜5回転</b>ぶん数えるのがおすすめ）</li>
+      <li>回転数と撮影fps（1秒あたりのコマ数）を確認すると、rpmの目安が出ます。そのままタグに付けて保存できます</li>
+    </ol>
+    <div class="speed-marks">
+      <button type="button" id="markSpinStart">🌀 ① 数え始めを記録<small id="spinStartInfo">まだ記録していません</small></button>
+      <button type="button" id="markSpinEnd">🏁 ② 数え終わりを記録<small id="spinEndInfo">まだ記録していません</small></button>
     </div>
-    <div class="btnrow" style="margin-top:8px">
-      <button class="btn" id="markStart">▶ 数え始めの位置を記録</button>
-      <button class="btn" id="markEnd">■ 数え終わりの位置を記録</button>
+    <div class="speed-step-row" role="group" aria-label="コマ送り（回転数推定用）">
+      <button type="button" data-spin-step="-10">−10コマ</button>
+      <button type="button" data-spin-step="-1">−1コマ</button>
+      <button type="button" data-spin-step="1">＋1コマ</button>
+      <button type="button" data-spin-step="10">＋10コマ</button>
     </div>
-    <div id="spinResult" aria-live="polite">使い方：リリース直後で「数え始め」を記録 → コマ送りしながら縫い目が1回転するごとに「＋1回転」→「数え終わり」を記録すると、目安の回転数（rpm）が出ます。</div>
+    <div class="speed-now" id="spinNow" aria-live="polite">コマ送りは選んだfpsに合わせて動きます（240fpsなら1コマ＝約0.004秒）。</div>
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field">
+        <label for="spinRot">数えた回転数（回）</label>
+        <input id="spinRot" type="number" inputmode="decimal" step="0.5" min="0.5" max="30" value="3">
+      </div>
+      <div class="field">
+        <label for="spinFrames">かかったコマ数（自動で入ります）</label>
+        <input id="spinFrames" type="number" inputmode="numeric" min="1" max="2000" placeholder="例：20">
+      </div>
+    </div>
+    <p class="desc" style="margin:12px 0 8px"><b>撮影fps</b>（1秒あたりのコマ数。iPhoneのスローモーションは240fpsがおすすめ）</p>
+    <div class="speed-fps" role="group" aria-label="撮影fpsを選ぶ（回転数推定）">
+      <button type="button" data-spin-fps="240" aria-pressed="true">240fps<small>iPhoneスロー・おすすめ</small></button>
+      <button type="button" data-spin-fps="120" aria-pressed="false">120fps<small>スロー</small></button>
+      <button type="button" data-spin-fps="60" aria-pressed="false">60fps<small>通常のなめらか動画</small></button>
+    </div>
+    <div id="spinResult" aria-live="polite">2点を記録すると、回転数の目安（rpm）が出ます。</div>
+    <div id="spinDetail" aria-live="polite"></div>
+    <div class="form-grid" style="margin-top:14px">
+      <div class="field">
+        <label for="spinPitch">球種（新しいタグを作るとき）</label>
+        <select id="spinPitch">
+          <option>ストレート</option><option>スライダー</option><option>カーブ</option>
+          <option>フォーク</option><option>チェンジアップ</option><option>カットボール</option>
+          <option>シュート</option><option>シンカー</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="spinTagSelect">回転数を付けるタグ</label>
+        <select id="spinTagSelect"><option value="new">＋ 新しいタグを作る</option></select>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn primary" type="button" id="spinAttach">🌀 この回転数をタグに付けて保存</button>
+      <button class="btn" type="button" id="spinReset">記録をリセット</button>
+    </div>
+    <div id="spinAttachStatus" aria-live="polite"></div>
+    <div class="speed-stats" id="spinStats" aria-live="polite"></div>
+    <p class="note"><strong>正直な注意：正確な測定ではありません。</strong>これはラプソードなどの計測器の値ではなく、目で数えたコマ数からの<strong>ざっくりした推定</strong>です。1回転は240fpsでも7コマ前後しかないので、<strong>1コマ数え間違うだけで数百rpmずれます</strong>（結果の下に「±1コマならこの範囲」も出します）。「計測器で○○rpm」とは比べず、<strong>同じ撮り方・同じ数え方での変化</strong>を見るのが正しい使い方です。何球か測って平均を見ると、ブレが少し収まります。<br>
+    <strong>数えやすく撮るコツ：</strong>①<b>240fpsのスローモーション</b>で撮る（60fpsだと1回転が2コマ弱しかなく、ほぼ数えられません）。②<b>練習球にマジックで大きな点や太い線の印</b>を付ける（縫い目だけだと、半回転で似た見え方になって数え間違いやすいです。試合球には描けないことがあるので、練習用でどうぞ）。③ボールが<b>画面の中で大きく</b>映る距離・ズームで、明るい場所で撮る（暗いとボールがブレて印が見えません）。④背景がごちゃごちゃしていない向きから撮ると印を追いやすいです。</p>
+    </div>
 
     <div class="speed-box" id="speedBox">
     <h3>⚾ 球速測定（スロー動画のコマ数から）</h3>
@@ -3278,7 +3335,7 @@ if(sorted.some(function(tag){ return tag.src==="camera";})){
 lines.push("動画：撮影した動画"+(cam.fileName?"（"+cam.fileName+"）":"")+" ※時刻は録画開始から");
 }
 sorted.forEach(function(tag){
-var line=fmtClock(tag.time)+" "+tag.label+((typeof tag.speed==="number"&&tag.speed>0)?" ⚾平均約"+Math.round(tag.speed)+"km/h":"")+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒で記録":"")+"）"+(tag.note?"　📝"+tag.note:"");
+var line=fmtClock(tag.time)+" "+tag.label+((typeof tag.speed==="number"&&tag.speed>0)?" ⚾平均約"+Math.round(tag.speed)+"km/h":"")+((typeof tag.spin==="number"&&tag.spin>0)?" 🌀ざっくり約"+Math.round(tag.spin)+"rpm":"")+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒で記録":"")+"）"+(tag.note?"　📝"+tag.note:"");
 var link=tagLink(tag);
 if(link) line+=" "+link+"（範囲の開始から再生）";
 lines.push(line);
@@ -3321,6 +3378,7 @@ jump.innerHTML='<span class="tt">'+fmtClock(tag.time)+"</span>"+
 (tag.pitch?'<span class="pitch-name">'+escapeHtml(tag.pitch)+"</span>"+(tag.result?"・"+escapeHtml(tag.result):""):escapeHtml(tag.label))+
 '<span class="md">'+(tag.mode==="bat"?"打撃":"投球")+"</span>"+
 ((typeof tag.speed==="number"&&tag.speed>0)?'<span class="spd">⚾ 平均約'+Math.round(tag.speed)+" km/h"+(tag.speedMeta?"（"+tag.speedMeta.dist+"m・"+tag.speedMeta.frames+"コマ@"+tag.speedMeta.fps+"fps）":"")+"</span>":"")+
+((typeof tag.spin==="number"&&tag.spin>0)?'<span class="spin">🌀 ざっくり約'+Math.round(tag.spin)+" rpm"+(tag.spinMeta?"（"+tag.spinMeta.rotations+"回転・"+tag.spinMeta.frames+"コマ@"+tag.spinMeta.fps+"fps）":"")+"</span>":"")+
 '<span class="rng">✂ 範囲 '+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒":"")+"）</span>"+
 (tag.note?'<span class="rng">📝 '+escapeHtml(tag.note)+"</span>":"")+
 (link?"<small>"+escapeHtml(link)+"（範囲の開始から再生）</small>":tag.src==="camera"?"<small>撮影した動画 ・ タップでこの場面へジャンプ</small>":"<small>タップでこの場面へジャンプ</small>");
@@ -3385,6 +3443,7 @@ $("tagExport").value=exportText();
 renderTagTrack(sorted);
 renderPending();
 if(typeof renderSpeedStats==="function") renderSpeedStats();
+if(typeof renderSpinStats==="function") renderSpinStats();
 if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 }
 function renderTagTrack(sorted){
@@ -4194,34 +4253,178 @@ el.appendChild(div);
 });
 }
 
-/* ---------- 回転数カウンター（投球モード） ---------- */
-var rot=0,markStartT=null,markEndT=null,calcRpm=null;
+/* ---------- 回転数のざっくり推定（縫い目・印が回るコマ数から） ---------- */
+var spinStartT=null,spinEndT=null,calcRpm=null,spinFpsVal=240;
 function nowT(){ return loaded("A")?getT("A"):sampleT;}
+function spinFmtPos(t){
+return fmtClock(t)+"（"+t.toFixed(3)+"秒・約"+Math.round(t*spinFpsVal)+"コマ目 @"+spinFpsVal+"fps）";
+}
+function spinFmtRot(r){ return (Math.round(r*10)/10).toString();}
 function updateSpin(){
-$("rotCount").textContent=rot;
-var el=$("spinResult");
-if(markStartT!==null&&markEndT!==null&&markEndT>markStartT&&rot>0){
-var sec=markEndT-markStartT;
-calcRpm=Math.round(rot/sec*60);
-el.textContent="目安："+rot+"回転 ÷ "+sec.toFixed(3)+"秒 × 60 ＝ 約 "+calcRpm+" rpm（縫い目の数え方で誤差が出ます）";
-}else if(markStartT!==null){
-el.textContent="数え始め："+fmt(markStartT)+"（記録済み）。コマ送りしながら回転を数えて、「数え終わり」を記録してください。";
-}else{
+var rot=parseFloat($("spinRot").value),frames=parseFloat($("spinFrames").value);
+var el=$("spinResult"),detail=$("spinDetail");
+if(!(rot>0)||!(frames>0)){
 calcRpm=null;
+el.textContent=(spinStartT!==null&&spinEndT===null)
+?"あと数え終わりを記録すると、回転数の目安が出ます。"
+:"2点を記録すると、回転数の目安（rpm）が出ます。";
+detail.textContent="回転数とコマ数がそろうと、計算の内訳と「±1コマずれたらどのくらい変わるか」がここに出ます。コマ数は手で直すこともできます。";
+$("spinAttach").disabled=true;
+return;
 }
+var sec=frames/spinFpsVal,rpm=rot/sec*60;
+calcRpm=Math.round(rpm);
+el.textContent="ざっくり約"+calcRpm+" rpm";
+var lo=frames>1?Math.round(rot/((frames+1)/spinFpsVal)*60):null;
+var hi=Math.round(rot/((frames-1>0?frames-1:0.5)/spinFpsVal)*60);
+detail.textContent="計算："+spinFmtRot(rot)+"回転 ÷ "+frames+"コマ（"+frames+"÷"+spinFpsVal+"fps＝"+sec.toFixed(3)+"秒）× 60 ＝ 約"+calcRpm+" rpm"
++"（1回転あたり約"+(frames/rot).toFixed(1)+"コマ）。"
++(lo!==null?" もし1コマ数え間違えていたら、だいたい "+lo+"〜"+hi+" rpm の範囲です。":"")
++(calcRpm>3500?" ⚠ かなり高く出ています。fpsの選び間違い（240fpsで撮ったのに60fpsを選ぶ等）や、回転数の数え間違いがないか確認してください。":"")
++(calcRpm<500?" ⚠ かなり低く出ています。fpsの選び間違いや、2点の記録位置がずれていないか確認してください。":"")
++(frames/rot<4?" 1回転あたりのコマ数が少ないので誤差が大きめです。240fpsで撮るか、もっと多くの回転ぶんを数えると安定します。":"");
+$("spinAttach").disabled=false;
 }
-$("rotPlus").addEventListener("click",function(){ rot++; updateSpin();});
-$("rotMinus").addEventListener("click",function(){ rot=Math.max(0,rot-1); updateSpin();});
-$("rotReset").addEventListener("click",function(){
-rot=0; markStartT=null; markEndT=null; calcRpm=null;
-$("spinResult").textContent="リセットしました。リリース直後で「数え始め」を記録してから数えてください。";
+function spinUpdateMarks(){
+$("spinStartInfo").textContent=spinStartT===null?"まだ記録していません":"記録済み："+spinFmtPos(spinStartT);
+$("spinEndInfo").textContent=spinEndT===null?"まだ記録していません":"記録済み："+spinFmtPos(spinEndT);
+$("markSpinStart").classList.toggle("done",spinStartT!==null);
+$("markSpinEnd").classList.toggle("done",spinEndT!==null);
+}
+function fillSpinFramesFromMarks(){
+if(spinStartT===null||spinEndT===null) return;
+if(spinEndT<=spinStartT){
+calcRpm=null;
+$("spinResult").textContent="数え終わりが数え始めより前になっています。";
+$("spinDetail").textContent="数え始め（"+spinFmtPos(spinStartT)+"）より後のコマで「数え終わりを記録」を押し直してください。";
+$("spinAttach").disabled=true;
+return;
+}
+$("spinFrames").value=Math.max(1,Math.round((spinEndT-spinStartT)*spinFpsVal));
 updateSpin();
+}
+$("markSpinStart").addEventListener("click",function(){
+pauseAll();
+spinStartT=nowT();
+if(spinEndT!==null&&spinEndT<=spinStartT) spinEndT=null;
+spinUpdateMarks();
+if(spinEndT!==null) fillSpinFramesFromMarks(); else updateSpin();
+$("spinNow").textContent="数え始めを記録しました："+spinFmtPos(spinStartT)+"。コマ送りで、印が決めた回数だけ回ったコマまで進めてください。";
 });
-$("markStart").addEventListener("click",function(){ markStartT=nowT(); markEndT=null; updateSpin();});
-$("markEnd").addEventListener("click",function(){ markEndT=nowT(); updateSpin();});
+$("markSpinEnd").addEventListener("click",function(){
+pauseAll();
+spinEndT=nowT();
+spinUpdateMarks();
+if(spinStartT===null){
+$("spinResult").textContent="先に数え始めを記録してください。";
+$("spinDetail").textContent="数え終わり（"+spinFmtPos(spinEndT)+"）は記録しました。数え始めのコマに戻って「数え始めを記録」を押すと計算できます。";
+return;
+}
+fillSpinFramesFromMarks();
+$("spinNow").textContent="数え終わりを記録しました："+spinFmtPos(spinEndT)+"。";
+});
+document.querySelectorAll("[data-spin-step]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var n=parseInt(btn.dataset.spinStep,10);
+stepBy(n/spinFpsVal);
+setTimeout(function(){
+$("spinNow").textContent="今の位置："+spinFmtPos(nowT())+"（"+(n>0?"＋":"")+n+"コマ動かしました）";
+},60);
+});
+});
+document.querySelectorAll("[data-spin-fps]").forEach(function(btn){
+btn.addEventListener("click",function(){
+spinFpsVal=parseInt(btn.dataset.spinFps,10)||240;
+document.querySelectorAll("[data-spin-fps]").forEach(function(b){
+b.setAttribute("aria-pressed",String(b===btn));
+});
+spinUpdateMarks();
+if(spinStartT!==null&&spinEndT!==null) fillSpinFramesFromMarks(); else updateSpin();
+$("spinNow").textContent="撮影fpsを"+spinFpsVal+"fpsにしました。コマ送りは1コマ＝約"+(1000/spinFpsVal).toFixed(1)+"ミリ秒で動きます。";
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
+});
+["spinRot","spinFrames"].forEach(function(id){
+$(id).addEventListener("input",updateSpin);
+});
+$("spinReset").addEventListener("click",function(){
+spinStartT=null; spinEndT=null; $("spinFrames").value="";
+spinUpdateMarks(); updateSpin();
+$("spinNow").textContent="リセットしました。印がはっきり見えるコマで「数え始めを記録」からやり直してください。";
+});
 $("useCalc").addEventListener("click",function(){
 if(calcRpm!==null) $("memoRpm").value=calcRpm;
 });
+/* 回転数をタグに紐づけて保存（選手バケットのタグとして自動保存される） */
+$("spinAttach").addEventListener("click",function(){
+if(calcRpm===null) return;
+var rot=parseFloat($("spinRot").value),frames=parseFloat($("spinFrames").value);
+var meta={rotations:Math.round(rot*10)/10,frames:Math.round(frames),fps:spinFpsVal,
+startT:spinStartT,endT:spinEndT};
+var sel=$("spinTagSelect").value,tag=null;
+if(sel!=="new"){
+tags.forEach(function(t){ if(String(t.id)===sel) tag=t;});
+}
+if(!tag){
+var pitch=$("spinPitch").value;
+tag=addTag(pitch,{pitch:pitch,time:spinStartT!==null?spinStartT:nowT(),
+note:"回転数 ざっくり約"+calcRpm+"rpm（"+spinFmtRot(meta.rotations)+"回転・"+meta.frames+"コマ@"+meta.fps+"fps）"});
+if(!tag) return;
+}else if(!tag.pitch){
+tag.pitch=$("spinPitch").value;
+if(tag.label===tag.result||!tag.result) tag.label=tag.pitch+(tag.result?"・"+tag.result:"");
+}
+tag.spin=calcRpm;
+tag.spinMeta=meta;
+renderTags();
+$("spinTagSelect").value=String(tag.id);
+var st=spinStatsFor(tag.pitch);
+$("spinAttachStatus").textContent="✓ "+currentPlayerLabel()+"「"+tag.label+"」（"+fmtClock(tag.time)+"）にざっくり約"+calcRpm+" rpmを付けて保存しました。"
++(st?" "+tag.pitch+"は今 "+st.count+"球で、最高 約"+Math.round(st.max)+" rpm・平均 約"+Math.round(st.avg)+" rpmです。":"");
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
+function spinStatsFor(pitch){
+var vals=tags.filter(function(t){ return t.pitch===pitch&&typeof t.spin==="number"&&t.spin>0;})
+.map(function(t){ return t.spin;});
+if(!vals.length) return null;
+var sum=vals.reduce(function(a,b){ return a+b;},0);
+return {count:vals.length,max:Math.max.apply(null,vals),avg:sum/vals.length};
+}
+function spinStatsHtml(){
+var head="<h4>📊 "+escapeHtml(currentPlayerLabel())+" の回転数（選手×球種・ざっくり推定）</h4>"
++"<p class=\"ss-note\">タグに付けた推定rpmの集計です。選手を切り替えると、その選手の集計に変わります。計測器の値ではないので、同じ撮り方・数え方での変化を見てください。</p>";
+var order=(typeof PITCH_TYPES!=="undefined"?PITCH_TYPES.map(function(d){ return d[0];}):[]);
+tags.forEach(function(t){
+if(t.pitch&&typeof t.spin==="number"&&t.spin>0&&order.indexOf(t.pitch)<0) order.push(t.pitch);
+});
+var rows=order.map(function(pitch){
+var st=spinStatsFor(pitch);
+if(!st) return "";
+return "<div class=\"ss-row\"><span class=\"ss-pitch\">"+escapeHtml(pitch)+"</span>"
++"<span>"+st.count+"球</span>"
++"<span class=\"ss-max\">最高 約"+Math.round(st.max)+"</span>"
++"<span class=\"ss-avg\">平均 約"+Math.round(st.avg)+" rpm</span></div>";
+}).join("");
+if(!rows){
+return head+"<div class=\"ss-empty\">まだ回転数付きのタグがありません。上の手順で数えて「この回転数をタグに付けて保存」を押すと、ここに球種ごとの最高・平均が出ます。</div>";
+}
+return head+"<div class=\"ss-row ss-head\"><span>球種</span><span>球数</span><span>最高（推定）</span><span>平均</span></div>"+rows;
+}
+function renderSpinStats(){
+if(!$("spinStats")) return;
+$("spinStats").innerHTML=spinStatsHtml();
+/* 付ける先タグの選択肢を最新にする（選択はできるだけ保つ） */
+var sel=$("spinTagSelect"),cur=sel.value;
+var sorted=tags.slice().sort(function(a,b){ return b.time-a.time;}).slice(0,30);
+sel.innerHTML="<option value=\"new\">＋ 新しいタグを作る</option>"+sorted.map(function(t){
+return "<option value=\""+t.id+"\">"+escapeHtml(fmtClock(t.time)+" "+t.label
++(typeof t.spin==="number"&&t.spin>0?"（約"+Math.round(t.spin)+"rpm）":""))+"</option>";
+}).join("");
+sel.value=sorted.some(function(t){ return String(t.id)===cur;})?cur:"new";
+}
+spinUpdateMarks();
+updateSpin();
+renderSpinStats();
 
 /* ---------- 球速測定（リリース〜ミットのコマ数から平均球速） ---------- */
 var relT=null,mittT=null,calcSpeed=null,spdFpsVal=240;
@@ -6403,7 +6606,13 @@ speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.spe
 ?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
 fps:[240,120,60].indexOf(parseInt(t.speedMeta.fps,10))>=0?parseInt(t.speedMeta.fps,10):240,
 relT:isFinite(parseFloat(t.speedMeta.relT))?Math.max(0,parseFloat(t.speedMeta.relT)):null,
-mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null};
+mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null,
+spin:isFinite(parseFloat(t.spin))&&parseFloat(t.spin)>0?clamp(parseFloat(t.spin),0,6000):null,
+spinMeta:(t.spinMeta&&typeof t.spinMeta==="object"&&isFinite(parseFloat(t.spinMeta.rotations))&&isFinite(parseFloat(t.spinMeta.frames)))
+?{rotations:clamp(parseFloat(t.spinMeta.rotations),0,30),frames:clamp(Math.round(parseFloat(t.spinMeta.frames)),1,2000),
+fps:[240,120,60].indexOf(parseInt(t.spinMeta.fps,10))>=0?parseInt(t.spinMeta.fps,10):240,
+startT:isFinite(parseFloat(t.spinMeta.startT))?Math.max(0,parseFloat(t.spinMeta.startT)):null,
+endT:isFinite(parseFloat(t.spinMeta.endT))?Math.max(0,parseFloat(t.spinMeta.endT)):null}:null};
 }),
 durPre:clamp(num(r.durPre,3),0,30),durPost:clamp(num(r.durPost,5),0,30),
 joints:Array.isArray(r.joints)?r.joints.slice(0,JOINTS.length).map(function(pt){
@@ -6713,7 +6922,13 @@ speedMeta:(t.speedMeta&&typeof t.speedMeta==="object"&&isFinite(parseFloat(t.spe
 ?{dist:clamp(parseFloat(t.speedMeta.dist),0,30),frames:clamp(Math.round(parseFloat(t.speedMeta.frames)),1,2000),
 fps:[240,120,60].indexOf(parseInt(t.speedMeta.fps,10))>=0?parseInt(t.speedMeta.fps,10):240,
 relT:isFinite(parseFloat(t.speedMeta.relT))?Math.max(0,parseFloat(t.speedMeta.relT)):null,
-mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null};
+mittT:isFinite(parseFloat(t.speedMeta.mittT))?Math.max(0,parseFloat(t.speedMeta.mittT)):null}:null,
+spin:isFinite(parseFloat(t.spin))&&parseFloat(t.spin)>0?clamp(parseFloat(t.spin),0,6000):null,
+spinMeta:(t.spinMeta&&typeof t.spinMeta==="object"&&isFinite(parseFloat(t.spinMeta.rotations))&&isFinite(parseFloat(t.spinMeta.frames)))
+?{rotations:clamp(parseFloat(t.spinMeta.rotations),0,30),frames:clamp(Math.round(parseFloat(t.spinMeta.frames)),1,2000),
+fps:[240,120,60].indexOf(parseInt(t.spinMeta.fps,10))>=0?parseInt(t.spinMeta.fps,10):240,
+startT:isFinite(parseFloat(t.spinMeta.startT))?Math.max(0,parseFloat(t.spinMeta.startT)):null,
+endT:isFinite(parseFloat(t.spinMeta.endT))?Math.max(0,parseFloat(t.spinMeta.endT)):null}:null};
 });
 }
 function sanitizeSkelRaw(raw){
@@ -6769,7 +6984,7 @@ b.settings={sport:sport,delaySec:delay.sec,durPre:durPre,durPost:durPost,
 durLoop:durLoop,anaSpeed:ana.speed,shootMode:shootMode,
 memo:$("playerMemo").value,date:$("playerDate").value||todayStr(),
 skelJoint:skelStyle.joint,skelLine:skelStyle.line,
-spdDist:parseFloat($("spdDist").value)||16.9,spdFps:spdFpsVal};
+spdDist:parseFloat($("spdDist").value)||16.9,spdFps:spdFpsVal,spinFps:spinFpsVal};
 if(typeof archiveBestInto==="function") archiveBestInto(b,b.best);
 b.tags=JSON.parse(JSON.stringify(tags));
 if(typeof pitchLog!=="undefined") b.pitchLog=JSON.parse(JSON.stringify(pitchLog));
@@ -6836,6 +7051,14 @@ b.setAttribute("aria-pressed",String(parseInt(b.dataset.spdFps,10)===spdFpsVal))
 });
 if(typeof spdUpdateMarks==="function") spdUpdateMarks();
 if(typeof updateSpeed==="function") updateSpeed();
+}
+if([240,120,60].indexOf(parseInt(st.spinFps,10))>=0){
+spinFpsVal=parseInt(st.spinFps,10);
+document.querySelectorAll("[data-spin-fps]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.spinFps,10)===spinFpsVal));
+});
+if(typeof spinUpdateMarks==="function") spinUpdateMarks();
+if(typeof updateSpin==="function") updateSpin();
 }
 $("skelJointSize").value=skelStyle.joint;
 $("skelLineSize").value=skelStyle.line;
