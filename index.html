@@ -1207,6 +1207,244 @@
     .ss-row .ss-pitch{font-size:14px}
     .ss-row .ss-max{font-size:16px}
   }
+
+  /* ============================================================
+     デザイン強化（見た目のみ・機能は不変）
+     黒基調＋ライム／水色に統一。警告のアンバーと録画の赤だけ意味色として残す。
+     ============================================================ */
+  :root{
+    --bg:#050706; --panel:#11150e; --panel2:#1a2013; --line:#3d4a2c;
+    --text:#ffffff; --sub:#d8e4c4; --lime:#b6f34a; --lime-d:#365314;
+    --cyan:#38bdf8; --radius:20px;
+    --panel-grad:linear-gradient(180deg,#161c10,#10140c);
+    --panel2-grad:linear-gradient(180deg,#1e2615,#171e10);
+    --lime-grad:linear-gradient(180deg,#cdf97e,#a3e635);
+    --cyan-grad:linear-gradient(180deg,#7dd3fc,#38bdf8);
+    --shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
+    --shadow-sm:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  body{
+    background:
+      radial-gradient(1100px 460px at 50% -120px,rgba(182,243,74,.08),transparent 62%),
+      radial-gradient(900px 420px at 100% 0,rgba(56,189,248,.05),transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--lime);color:#1a2e05}
+  h2,h3,.entry-title,.mode-title,.big-entry-title{letter-spacing:-.01em}
+  button{transition:transform .08s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
+  button:active{transform:scale(.98)}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+    outline:3px solid var(--cyan);outline-offset:2px;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(182,243,74,.22)}
+
+  /* ---- 見出し・リード ---- */
+  .lead{color:var(--sub)}
+  .lead strong{color:var(--lime)}
+  .mode-entries-head{color:#ecfccb;letter-spacing:.04em}
+  .mode-entries-head::before{content:"● ";color:var(--lime);font-size:10px;vertical-align:2px}
+  .tab-lead{background:linear-gradient(180deg,#1a2a0e,#141f0a);border-color:#4d7c0f;box-shadow:var(--shadow-sm)}
+  .privacy{background:linear-gradient(180deg,#18260f,#121c0a);border-color:#3f6212}
+
+  /* ---- 選手スイッチ ---- */
+  .player-switch{background:linear-gradient(180deg,#1d2a11,#131a0c);border-color:#4d7c0f;box-shadow:var(--shadow)}
+  .ps-select{background:#0a0e07;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+  .ps-manage{background:var(--lime-grad);border-color:#d9f99d;box-shadow:var(--shadow-sm)}
+  .reg-box{background:linear-gradient(180deg,#14220c,#0f1809);border-color:#4d7c0f}
+  .sole-btn{background:var(--cyan-grad);color:#082f3f;border-color:#bae6fd;box-shadow:var(--shadow-sm)}
+  .reg-card{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  .reg-card.current{background:linear-gradient(180deg,#22331a,#182511);border-color:var(--lime)}
+  .reg-card .rc-num{color:var(--lime)}
+  .cand-grid button{background:var(--panel2-grad)}
+
+  /* ---- 撮影入口（ライブ／ディレイ／映像分析） ---- */
+  .mode-entry{box-shadow:0 6px 0 rgba(0,0,0,.55),var(--shadow)}
+  .mode-entry.live{background:var(--lime-grad);border-color:#ecfccb}
+  .mode-entry.delay{background:var(--cyan-grad);border-color:#e0f2fe}
+  .mode-entry.analysis{background:linear-gradient(180deg,#12242f,#0b171f);color:var(--text);border-color:#155e75}
+  .mode-entry.analysis .mode-title{color:#7dd3fc}
+  .mode-entry.analysis .mode-desc{color:var(--sub);opacity:1}
+  .mode-entry.analysis .mode-kicker{background:#082f3f;color:#7dd3fc}
+  .mode-entry.analysis .mode-go{background:var(--cyan-grad);color:#082f3f}
+  .both-slim{
+    background:var(--panel-grad);border:1px solid var(--line);border-radius:14px;
+    color:#ecfccb;box-shadow:var(--shadow-sm);
+  }
+  .big-entry{background:var(--cyan-grad);border-color:#e0f2fe;box-shadow:0 6px 0 #155e75,var(--shadow)}
+
+  /* ---- 投球／バッティング ---- */
+  .sport-seg{background:var(--panel-grad);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  .sport-seg button{opacity:.5}
+  .sport-seg button[aria-pressed="true"]{background:var(--lime-grad);opacity:1;box-shadow:var(--shadow-sm)}
+  .sport-seg button#sportBat[aria-pressed="true"]{background:var(--cyan-grad);color:#082f3f}
+
+  /* ---- 入口カード ---- */
+  .entry-card{
+    background:var(--panel-grad);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);gap:8px;
+  }
+  .entry-card .entry-num{box-shadow:var(--shadow-sm);background:var(--lime-grad)}
+  .entry-card:nth-child(2) .entry-num{background:var(--cyan-grad);color:#082f3f}
+  .entry-card:nth-child(3) .entry-num{background:var(--lime-grad);color:#1a2e05}
+  .entry-card:nth-child(4) .entry-num{background:var(--cyan-grad);color:#082f3f}
+  .entry-card:nth-child(5) .entry-num{background:var(--cyan-grad);color:#082f3f}
+  .entry-card .entry-desc{color:var(--sub)}
+  .entry-card::after{
+    content:"開く →";margin-top:auto;align-self:flex-start;
+    font-size:13px;font-weight:900;color:var(--lime);
+    border:1px solid #4d7c0f;border-radius:999px;padding:3px 12px;line-height:1.5;
+  }
+  .entry-card:nth-child(even)::after,.entry-card.analysis::after{color:#7dd3fc;border-color:#155e75}
+
+  /* ---- パネル・カード類 ---- */
+  .panel{background:var(--panel-grad);border-color:var(--line);box-shadow:var(--shadow)}
+  .panel h2 .num{background:var(--lime-grad);box-shadow:var(--shadow-sm)}
+  .picker,.yt-panel{background:var(--panel-grad);box-shadow:var(--shadow-sm)}
+  .details-box{background:var(--panel-grad);box-shadow:var(--shadow-sm)}
+  .details-box>summary{color:#ecfccb}
+  .details-box>summary::after{color:var(--lime)}
+  .note{background:#0d120a;border:1px solid #2c3a1e}
+  .chip,.check,.player-card,.trend-latest .tl{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  .chip b{color:var(--lime)}
+  .guide li{background:var(--panel2-grad)}
+  .skel-style,.pose-box,.dur-box{background:linear-gradient(180deg,#1a2410,#121a0b);border-color:#4d5a1e}
+  .delay-box,.speed-box,.ana-speed-box{background:linear-gradient(180deg,#10222f,#0b171f);border-color:#155e75}
+  .phase-box{background:linear-gradient(180deg,#10222f,#0b171f);border-color:#155e75}
+  #phaseStatus{color:#7dd3fc}
+  .phase-cand{background:var(--panel2-grad);border-color:#155e75}
+  .phase-cand.done{border-color:var(--lime)}
+  .trend-box{background:linear-gradient(180deg,#12220f,#0d180b);border-color:#2f5a3a}
+  .trend-chart{background:#070b06}
+  .best-export{background:linear-gradient(180deg,#10222f,#0b171f);border-color:#155e75}
+  .be-controls input[type=date]{border-color:var(--cyan)}
+  .be-scope button[aria-pressed="true"],.be-dates button[aria-pressed="true"]{background:var(--cyan-grad);color:#082f3f;border-color:var(--cyan)}
+  #bestExpPng{background:var(--lime-grad);color:#1a2e05;border-color:#d9f99d}
+  #bestExpShare{background:var(--cyan-grad);border-color:#bae6fd}
+  .be-card{background:var(--panel2-grad);border-color:#155e75}
+  .be-pitch,.be-chip b{color:#7dd3fc}
+  .player-card .pc-date{color:#7dd3fc}
+
+  /* ---- 映像まわり ---- */
+  #stage,.shoot-view,.ana-pane,.delay-view{border-color:var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  .badge.a{background:var(--lime-grad)}
+  .badge.b,.ana-label.delay,.big-label.delay{background:var(--cyan-grad)}
+  .ana-label.live,.big-label.live{background:var(--lime-grad)}
+  .shoot-toggle{background:var(--panel-grad);box-shadow:var(--shadow-sm)}
+  .shoot-toggle #shootLiveBtn[aria-pressed="true"]{background:var(--lime-grad)}
+  .shoot-toggle #shootDelayBtn[aria-pressed="true"]{background:var(--cyan-grad)}
+  .cam-box{background:#0b0f08}
+  .cam-controls .cam-start{background:var(--lime-grad);border-color:#d9f99d}
+  .cam-controls .cam-save{background:var(--cyan-grad);border-color:#bae6fd}
+  .cam-controls .cam-rec{background:linear-gradient(180deg,#ef4444,#dc2626)}
+  .delay-secs button[aria-pressed="true"],.big-secs button[aria-pressed="true"]{background:var(--cyan-grad)}
+  .big-countdown .big-count-num{color:#7dd3fc}
+
+  /* ---- 再生コントロール ---- */
+  #transport{background:linear-gradient(180deg,rgba(22,28,16,.98),rgba(13,17,10,.98));box-shadow:var(--shadow);border-radius:20px}
+  .tbtn,.speeds button,.mini{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  #playBtn{background:var(--lime-grad);border-color:#d9f99d;box-shadow:var(--shadow-sm)}
+  .speeds button[aria-pressed="true"]{background:var(--lime-grad);border-color:#d9f99d}
+  .seg{background:var(--panel-grad);box-shadow:var(--shadow-sm)}
+  .seg button[aria-pressed="true"]{background:var(--lime-grad)}
+  .filebtn.a{background:var(--lime-grad)}
+  .filebtn.b{background:var(--cyan-grad)}
+  #frameInfo{color:#7dd3fc}
+
+  /* ---- ボタン全般 ---- */
+  .btn{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  .btn.primary{background:var(--lime-grad);border-color:#d9f99d}
+  .btn[aria-pressed="true"]{background:linear-gradient(180deg,#42591d,#365314);border-color:var(--lime);color:#ecfccb}
+  .yt-row button{background:var(--panel2-grad)}
+  .yt-row button.primary{background:var(--lime-grad);border-color:#d9f99d;color:#1a2e05}
+  .tag-custom button,.tag-head button,.dur-presets button,.dur-loop button{background:var(--panel2-grad)}
+  .tag-head button.primary{background:var(--lime-grad);border-color:#d9f99d}
+  .dur-loop button[aria-pressed="true"]{background:var(--lime-grad);color:#1a2e05;border-color:#d9f99d}
+  .field input,.field select,.field textarea,.yt-row input,.tag-custom input{
+    background:#0a0e07;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
+  }
+
+  /* ---- タギング ---- */
+  .tag-btns button{background:var(--panel2-grad);border-color:#4a5c33;box-shadow:var(--shadow-sm)}
+  .tag-btns button:active,.tag-btns button.flash{background:var(--lime-grad);border-color:#d9f99d}
+  .pitch-btns button{background:linear-gradient(180deg,#0e2431,#0a1a24);border-color:#155e75}
+  .pitch-btns button[aria-pressed="true"]{background:var(--cyan-grad);color:#082f3f;border-color:#bae6fd}
+  .pitch-btns button[aria-pressed="true"] small{color:#155e75}
+  .big-pitch-btns button[aria-pressed="true"]{background:var(--cyan-grad);color:#082f3f;border-color:#bae6fd}
+  .big-pitch-btns button[aria-pressed="true"] small{color:#155e75}
+  .big-pitch-btns button:active,.big-pitch-btns button.flash{background:var(--lime-grad);border-color:#d9f99d}
+  #tagTrack .tick{background:var(--lime);border-color:#365314}
+  ul.tag-list .jump{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  ul.tag-list .jump .tt{color:var(--lime)}
+  ul.tag-list .jump .pitch-name{color:#7dd3fc}
+  .tag-range-row .range-play{background:var(--lime-grad);border-color:#d9f99d}
+  .tag-range-row .clip-save{background:#0a1a24;color:#7dd3fc}
+  #tagFilter button{background:var(--panel2-grad)}
+  #tagFilter button[aria-pressed="true"]{background:var(--cyan-grad);border-color:#bae6fd}
+  .duo-pitch-btns button{background:linear-gradient(180deg,#0e2431,#0a1a24)}
+  .duo-pitch-btns button:active,.duo-pitch-btns button.flash{background:var(--lime-grad);border-color:#d9f99d}
+  .duo-result-btns button{background:var(--panel2-grad)}
+  .duo-result-btns button:active,.duo-result-btns button.flash{background:var(--lime-grad);color:#1a2e05;border-color:#d9f99d}
+  .duo-result-btns button:active small,.duo-result-btns button.flash small{color:#3f6212}
+  #duoRoleShoot[aria-pressed="true"]{background:var(--cyan-grad)}
+  #duoRoleTag[aria-pressed="true"]{background:var(--lime-grad)}
+  .duo-join button{background:var(--lime-grad)}
+
+  /* ---- 映像分析・ベスト（ピンク→水色／白で区別） ---- */
+  #anaBestMeta .best-pitch,.ana-best-chip b,.ana-best-diff b,#anaBestSelNote{color:#7dd3fc}
+  .ana-best-chip{border-color:#155e75}
+  #anaBestManual{background:var(--cyan-grad);border-color:#bae6fd;color:#082f3f}
+  #anaBestShow[aria-pressed="true"]{background:#082f3f;border-color:var(--cyan);color:#bae6fd}
+  .ana-best-pitches button.has-best{border-color:#155e75}
+  .ana-best-pitches button[aria-pressed="true"]{background:var(--cyan-grad);border-color:#bae6fd;color:#082f3f}
+  .ana-legend .sw.best{background:repeating-linear-gradient(90deg,#ffffff 0 4px,transparent 4px 8px)}
+  .ana-gauge .g-mark.best{background:#ffffff}
+  .ana-guide-legend .sw.best{background:#ffffff}
+  .g-diff{color:#7dd3fc!important}
+  .speed-marks button{background:var(--panel2-grad);box-shadow:var(--shadow-sm)}
+  .speed-fps button{background:var(--panel2-grad)}
+  .speed-fps button[aria-pressed="true"]{background:var(--cyan-grad);border-color:#bae6fd}
+  .trend-mode button[aria-pressed="true"]{background:var(--lime-grad);border-color:#d9f99d}
+  .counter{background:var(--panel2-grad)}
+
+  /* ---- 下タブバー ---- */
+  .tabbar{
+    background:rgba(8,11,6,.94);border-top:1px solid var(--line);
+    box-shadow:0 -10px 30px rgba(0,0,0,.55);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .tabbar button{border-radius:14px;color:var(--sub)}
+  .tabbar button[aria-selected="true"]{
+    background:var(--lime-grad);color:#16280a;border-color:#d9f99d;box-shadow:var(--shadow-sm);
+  }
+
+  /* ---- iPad（広い画面） ---- */
+  @media (min-width:768px){
+    .wrap{max-width:1200px;padding:24px 24px 40px}
+    .entry-grid{gap:14px}
+    .entry-card{min-height:168px;padding:20px 18px}
+    .mode-entries{gap:14px}
+    .mode-entry{min-height:176px;padding:20px}
+    .panel{border-radius:22px}
+    .tabbar{width:min(760px,100%);border-radius:22px 22px 0 0}
+    .tabbar button{font-size:13px;min-height:70px}
+    .tabbar button .ticon{font-size:24px}
+  }
+  /* ---- iPhone（狭い画面）：既存の小さい文字・余白を維持 ---- */
+  @media (max-width:640px){
+    .tabbar button{font-size:11px}
+    .tabbar button .ticon{font-size:19px}
+    .panel{padding:20px 16px}
+    .entry-card{min-height:132px}
+    .entry-card::after{font-size:12px;padding:2px 10px}
+    .mode-entry .mode-title{font-size:17px}
+    .both-slim{font-size:14px}
+    .lead{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    button{transition:none}
+    button:active{transform:none}
+  }
 </style>
 </head>
 <body class="is-single">
