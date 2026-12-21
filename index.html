@@ -85,11 +85,14 @@
   }
   .pane.has-video .sample-note{display:none}
   #drawCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
-  #skelSvg{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+  #skelSvg{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;--skel-line:1.8px}
   #stage.tool-draw #drawCanvas,#stage.tool-skel #skelSvg{pointer-events:auto}
-  #skelSvg .bone{stroke:#fde047;stroke-width:3;stroke-linecap:round}
-  #skelSvg .joint{fill:#111;stroke:#fde047;stroke-width:3;cursor:grab;pointer-events:auto}
-  #skelSvg .jlabel{fill:#fef9c3;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.85);stroke-width:3px;pointer-events:none}
+  #skelSvg .bone{stroke:rgba(253,224,71,.62);stroke-width:var(--skel-line);stroke-linecap:round}
+  #skelSvg .joint{fill:rgba(17,17,17,.35);stroke:rgba(253,224,71,.92);stroke-width:calc(var(--skel-line)*.8);cursor:grab;pointer-events:auto}
+  #skelSvg .jlabel{fill:rgba(254,249,195,.88);font-size:10px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:2.5px;pointer-events:none}
+  .skel-style{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+  .skel-style h3{margin:0 0 4px;font-size:16px}
+  .skel-style .desc{margin-bottom:8px}
   /* ---- transport ---- */
   #transport{
     position:relative;z-index:20;background:rgba(13,16,11,.96);
@@ -475,13 +478,35 @@
   .sport-seg button small{font-size:12px}
   .sport-seg button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
   .sport-seg button[aria-pressed="true"]::before{content:"✓ "}
-  /* ---- デカくディレイ＋ライブ（全画面に近い表示） ---- */
+  /* ---- ライブ＋ディレイ：入口カード＋専用画面（全画面に近い表示） ---- */
   .big-entry{
-    width:100%;text-align:left;background:var(--cyan);color:#082f3f;border:0;border-radius:20px;
-    padding:20px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:4px;min-height:104px;
+    width:100%;text-align:left;background:var(--cyan);color:#082f3f;border:3px solid #bae6fd;border-radius:22px;
+    padding:20px 18px 18px;margin:0 0 14px;display:flex;flex-direction:column;gap:7px;min-height:148px;
+    box-shadow:0 6px 0 #155e75;
   }
-  .big-entry .big-entry-title{font-size:26px;font-weight:900;line-height:1.3}
-  .big-entry .big-entry-desc{font-size:15px;font-weight:700;opacity:.85;line-height:1.55}
+  .big-entry:active{transform:translateY(3px);box-shadow:0 3px 0 #155e75}
+  .big-entry .big-entry-kicker{
+    align-self:flex-start;background:#082f3f;color:#bae6fd;border-radius:999px;
+    padding:4px 14px;font-size:13px;font-weight:900;line-height:1.5;
+  }
+  .big-entry .big-entry-title{font-size:32px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+  .big-entry .big-entry-desc{font-size:16px;font-weight:700;opacity:.9;line-height:1.6}
+  .big-entry .big-entry-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+  .big-entry .big-entry-chip{
+    background:rgba(255,255,255,.55);border:2px solid rgba(8,47,63,.35);border-radius:999px;
+    padding:5px 14px;font-size:14px;font-weight:900;line-height:1.5;white-space:nowrap;
+  }
+  .big-entry .big-entry-go{
+    margin-left:auto;background:#082f3f;color:#fff;border-radius:999px;
+    padding:9px 20px;font-size:17px;font-weight:900;line-height:1.4;white-space:nowrap;
+  }
+  @media (max-width:560px){
+    .big-entry .big-entry-go{margin-left:0}
+  }
+  /* 撮影する（撮ってタギング）の中の専用項目：ライブ＋ディレイ */
+  .live-delay-entry{min-height:0;margin:14px 0 16px}
+  .live-delay-entry .big-entry-title{font-size:27px}
+  @media (max-width:560px){.live-delay-entry .big-entry-title{font-size:23px}}
   #bigMode{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column}
   #bigMode[hidden]{display:none!important}
   body.big-open{overflow:hidden}
@@ -502,6 +527,14 @@
     text-align:center;padding:24px;color:var(--sub);font-size:18px;font-weight:700;line-height:1.7;
   }
   .big-empty[hidden]{display:none}
+  .big-countdown{
+    position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:2px;
+    align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;
+  }
+  .big-countdown[hidden]{display:none}
+  .big-countdown .big-count-num{font-size:clamp(72px,18vw,150px);font-weight:900;line-height:1;color:var(--cyan);font-variant-numeric:tabular-nums}
+  .big-countdown .big-count-text{font-size:19px;font-weight:800;color:var(--sub);line-height:1.6}
+  #bigMode:focus{outline:none}
   .big-bar{
     display:flex;gap:8px;align-items:stretch;background:rgba(10,12,8,.98);border-top:2px solid var(--line);
     padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -522,13 +555,19 @@
     font-size:20px;min-height:72px;padding:4px 22px;white-space:nowrap;
   }
   @media (max-width:560px){
-    .big-entry .big-entry-title{font-size:22px}
+    .big-entry .big-entry-title{font-size:24px;white-space:nowrap;letter-spacing:-.03em}
+    .big-entry{min-height:0;padding:16px 15px 14px;gap:5px}
+    .big-entry .big-entry-desc{font-size:15px;line-height:1.55}
+    .big-entry .big-entry-chip{font-size:13px;padding:4px 11px}
+    .big-entry .big-entry-go{font-size:15px;padding:7px 16px}
     .big-bar{gap:6px;padding-left:6px;padding-right:6px}
     .big-secs{gap:6px}
     .big-secs button{font-size:18px;min-height:64px}
     #bigLayoutToggle{font-size:14px;padding:4px 10px;min-height:64px}
     #bigExit{font-size:17px;padding:4px 14px;min-height:64px}
     .big-label{font-size:16px;top:8px;left:8px;padding:5px 14px}
+    #bigMode:not(.layout-stack) .big-label{font-size:13px;left:6px;padding:5px 9px}
+    #bigMode:not(.layout-stack) .big-empty{font-size:14px;padding:12px}
     .big-empty{font-size:16px;padding:16px}
   }
   @media (max-width:560px) and (orientation:portrait){
@@ -541,27 +580,471 @@
     .big-secs button,#bigLayoutToggle,#bigExit{min-height:60px}
     .big-bar{padding-top:8px}
   }
+  /* ---- 専用画面の入口：ライブだけ／ディレイだけ／ライブ＋ディレイ ---- */
+  .mode-entries-head{font-size:15px;font-weight:900;color:var(--sub);margin:2px 2px 8px}
+  .mode-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+  .mode-entries.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 16px}
+  .mode-entry{
+    text-align:left;border-radius:20px;padding:16px;min-height:156px;
+    display:flex;flex-direction:column;gap:6px;border:3px solid;min-width:0;
+  }
+  .mode-entry:active{transform:translateY(3px)}
+  .mode-entry.live{background:var(--lime);color:#1a2e05;border-color:#d9f99d;box-shadow:0 6px 0 #365314}
+  .mode-entry.delay{background:var(--cyan);color:#082f3f;border-color:#bae6fd;box-shadow:0 6px 0 #155e75}
+  .mode-entry.both{background:var(--panel2);color:var(--text);border-color:var(--line);box-shadow:0 6px 0 #000}
+  .mode-entry .mode-kicker{
+    align-self:flex-start;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;
+    padding:3px 12px;font-size:12px;font-weight:900;line-height:1.5;white-space:nowrap;
+  }
+  .mode-entry .mode-title{font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.02em}
+  .mode-entry .mode-desc{font-size:14px;font-weight:700;line-height:1.6;opacity:.92}
+  .mode-entry .mode-go{
+    margin-top:auto;align-self:flex-start;background:rgba(0,0,0,.78);color:#fff;border-radius:999px;
+    padding:7px 16px;font-size:15px;font-weight:900;line-height:1.4;white-space:nowrap;
+  }
+  @media (max-width:640px){
+    .mode-entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mode-entry{min-height:150px;padding:14px 13px}
+    .mode-entry .mode-title{font-size:17px;white-space:nowrap;letter-spacing:-.04em}
+    .mode-entry .mode-desc{font-size:13px}
+    .mode-entry.both{grid-column:1/-1;min-height:0}
+    .mode-entries.two .mode-entry{min-height:150px}
+  }
+  /* ---- 専用画面：ライブだけ／ディレイだけは1画面だけ ---- */
+  #bigMode.kind-live .big-panes,#bigMode.kind-delay .big-panes{grid-template-columns:1fr;grid-template-rows:1fr}
+  #bigMode.kind-live #bigDelayPane,#bigMode.kind-delay #bigLivePane{display:none}
+  #bigMode.kind-live .big-secs,#bigMode.kind-live #bigLayoutToggle,
+  #bigMode.kind-delay #bigLayoutToggle{display:none}
+  #bigMode.kind-live #bigExit{flex:1}
+  #bigMode.kind-live .big-label,#bigMode.kind-delay .big-label{font-size:20px}
+  @media (max-width:560px){
+    #bigMode.kind-live .big-label,#bigMode.kind-delay .big-label{font-size:17px}
+  }
+  /* ---- 撮影画面：映像は常に1画面。「ライブ／ディレイ」切替で中身が変わる ---- */
+  .shoot-toggle{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);
+    border:2px solid var(--line);border-radius:16px;padding:6px;margin:10px 0;
+  }
+  .shoot-toggle button{
+    background:transparent;border:0;border-radius:12px;font-weight:900;font-size:21px;
+    color:var(--sub);min-height:66px;padding:6px 2px;line-height:1.3;white-space:nowrap;
+  }
+  .shoot-toggle button small{display:block;font-size:12px;font-weight:700;opacity:.8}
+  .shoot-toggle #shootLiveBtn[aria-pressed="true"]{background:var(--lime);color:#1a2e05}
+  .shoot-toggle #shootDelayBtn[aria-pressed="true"]{background:var(--cyan);color:#082f3f}
+  .shoot-note{font-size:13px;color:var(--sub);margin:0 2px 10px}
+  .shoot-view{
+    position:relative;background:#000;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;height:min(56vw,420px);min-height:220px;
+  }
+  .shoot-view.sticky-on{position:sticky;top:6px;z-index:30;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+  .shoot-view .shoot-layer{
+    position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;
+    aspect-ratio:auto;margin:0;border:0;border-radius:0;
+  }
+  /* 非表示側は見せないだけ（映像自体は止めないので、切り替えてもすぐ出る） */
+  #shootView[data-shoot="live"] #delayView,
+  #shootView[data-shoot="delay"] #camView{opacity:0;visibility:hidden;pointer-events:none}
+  /* ライブ表示中はディレイの設定も出さない（映像も操作も1つに絞る） */
+  #shootView[data-shoot="live"] ~ .delay-box{display:none}
+  .cam-box{border-radius:14px;margin-top:10px}
+  @media (max-width:560px){
+    .shoot-view{height:min(62vw,340px)}
+    .shoot-toggle button{font-size:19px;min-height:62px}
+  }
+  /* ---- ディレイ見返し中の球種タギング（専用画面） ---- */
+  #bigMode.kind-live .big-tag{display:none}
+  .big-tag{background:rgba(10,12,8,.98);border-top:2px solid #155e75;padding:10px 10px 4px}
+  .big-tag-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .big-tag-head .big-tag-title{font-size:18px;font-weight:900;white-space:nowrap}
+  #bigTagStatus{flex:1;min-width:200px;font-size:14px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.5}
+  #bigTagStatus b{color:var(--cyan)}
+  #bigTagStatus .rec-on{color:#fda4af}
+  #bigStopTag{
+    background:#dc2626;color:#fff;border:2px solid #fda4af;border-radius:14px;font-weight:900;
+    font-size:17px;min-height:60px;padding:6px 18px;white-space:nowrap;
+  }
+  #bigStopTag:disabled{opacity:.45}
+  .big-pitch-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .big-pitch-btns button{
+    min-height:68px;border-radius:16px;font-size:20px;font-weight:900;padding:6px 2px;
+    background:#0c1a20;border:2px solid #155e75;color:var(--text);white-space:nowrap;
+  }
+  .big-pitch-btns button small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+  .big-pitch-btns button:active,.big-pitch-btns button.flash{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .big-pitch-btns button:active small,.big-pitch-btns button.flash small{color:#3f6212}
+  .big-pitch-btns button[aria-pressed="true"]{background:var(--amber);color:#451a03;border-color:var(--amber)}
+  .big-pitch-btns button[aria-pressed="true"] small{color:#78350f}
+  .big-pitch-btns button.not-ready{opacity:.45}
+  #bigTagConfirm{
+    margin-top:10px;background:#16200f;border:1px solid #4d7c0f;border-radius:12px;
+    padding:10px 14px;font-size:16px;font-weight:800;color:#d9f99d;line-height:1.55;
+  }
+  #bigTagConfirm[hidden],.big-result-wrap[hidden]{display:none!important}
+  .big-result-wrap{margin-top:10px}
+  .big-result-head{font-size:15px;font-weight:900;color:var(--amber);margin:0 0 8px}
+  .big-result-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .big-result-btns button{
+    min-height:56px;border-radius:14px;font-size:18px;font-weight:900;padding:6px 2px;
+    background:var(--panel2);border:2px solid #55663f;color:var(--text);white-space:nowrap;
+  }
+  .big-result-btns button:active,.big-result-btns button.flash{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .big-result-btns button.big-result-sub{background:transparent;border-color:var(--line);color:var(--sub);font-size:15px}
+  @media (max-width:560px){
+    .big-tag{padding:8px 8px 2px}
+    .big-tag-head .big-tag-title{font-size:16px}
+    #bigTagStatus{flex:1 1 100%;order:2;min-width:0;font-size:13px}
+    #bigStopTag{order:3}
+    #bigStopTag{font-size:15px;min-height:56px;padding:6px 12px;flex:1}
+    .big-pitch-btns{gap:6px;margin-top:8px}
+    .big-pitch-btns button{min-height:60px;font-size:13px;letter-spacing:-.07em}
+    .big-pitch-btns button small{font-size:9px;letter-spacing:-.04em}
+    #bigTagConfirm{font-size:15px;padding:8px 12px}
+    .big-result-btns{gap:6px}
+    .big-result-btns button{min-height:52px;font-size:16px}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .big-pitch-btns{grid-template-columns:repeat(8,minmax(0,1fr))}
+    .big-pitch-btns button{min-height:54px;font-size:15px}
+    .big-pitch-btns button small{display:none}
+    .big-result-btns{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .big-result-btns button{min-height:48px;font-size:15px}
+    #bigStopTag{min-height:50px}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .shoot-view{height:min(56vh,300px);min-height:160px}
+    .shoot-toggle button{min-height:52px;font-size:17px}
+    .shoot-toggle button small{display:none}
+  }
+  /* ---- 映像分析タブ：直前の球 vs 今の球（瞬時比較） ---- */
+  .tabbar{grid-template-columns:repeat(6,1fr)}
+  .tabbar button{font-size:12px;padding:4px 0}
+  .entry-card:nth-child(5) .entry-num{background:#f472b6;color:#500724}
+  @media (min-width:768px){.entry-grid{grid-template-columns:repeat(5,1fr)}.entry-card .entry-title{font-size:19px}}
+  @media (max-width:767px){.entry-card.analysis{grid-column:1/-1;min-height:0}}
+  body[data-tab="analysis"] #stage,body[data-tab="analysis"] #transport,body[data-tab="analysis"] #singlePicker{display:none}
+  body[data-tab="analysis"] .wrap>.mode-entries-head,body[data-tab="analysis"] .wrap>.mode-entries,
+  body[data-tab="analysis"] .wrap>.both-slim,body[data-tab="analysis"] .wrap>.lead,
+  body[data-tab="analysis"] .wrap>.sport-seg,body[data-tab="analysis"] .wrap>.entry-grid{display:none}
+  .ana-panes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ana-pane{position:relative;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:16/10;min-height:180px}
+  .ana-pane video,.ana-pane canvas.ana-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .ana-pane video.mirror{transform:scaleX(-1)}
+  .ana-pane canvas.ana-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+  .ana-label{position:absolute;top:10px;left:10px;z-index:7;font-weight:900;font-size:16px;padding:5px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+  .ana-label.live{background:var(--lime);color:#1a2e05}
+  .ana-label.delay{background:var(--cyan);color:#082f3f}
+  .ana-empty{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--sub);font-size:15px;font-weight:700;line-height:1.7}
+  .ana-empty[hidden]{display:none}
+  .ana-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;font-weight:800}
+  .ana-legend .sw{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:7px}
+  .ana-legend .sw.now{background:var(--lime)}
+  .ana-legend .sw.prev{background:repeating-linear-gradient(90deg,var(--cyan) 0 7px,transparent 7px 12px)}
+  .ana-legend .sw.best{background:repeating-linear-gradient(90deg,#f472b6 0 4px,transparent 4px 8px)}
+  #anaStatus{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}
+  #anaStatus strong{color:var(--amber)} #anaStatus .ok{color:var(--lime);font-weight:800}
+  .ana-diff-head{font-size:17px;font-weight:900;margin:16px 0 4px}
+  .ana-diff-head span{font-size:12px;color:var(--sub);font-weight:700}
+  #anaDiffs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .ana-diff{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .ana-diff b{font-size:21px;color:var(--lime)}
+  .ana-diff b.neg{color:var(--cyan)} .ana-diff b.zero{color:var(--sub)}
+  .ana-diff small{display:block;font-size:11px;color:var(--sub);font-weight:600}
+  #anaPrevInfo{font-size:14px;font-weight:800;color:#bae6fd;background:#0c1a20;border:1px solid #155e75;border-radius:12px;padding:10px 14px;margin-top:12px;line-height:1.6}
+  #anaConfirm{margin-top:10px;background:#16200f;border:1px solid #4d7c0f;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;color:#d9f99d;line-height:1.6}
+  #anaConfirm[hidden],#anaResultWrap[hidden]{display:none!important}
+  /* 目安の角度との比較 */
+  .ana-guide-box{background:#101408;border:1px solid #4d5a1e;border-radius:16px;padding:16px;margin-top:16px}
+  .ana-guide-box h3{margin:0;font-size:19px}
+  .ana-guide-box .guide-lead{font-size:14px;color:var(--sub);margin:6px 0 4px;line-height:1.7}
+  .ana-guide-box .guide-lead b{color:var(--amber)}
+  #anaGuideMode{font-size:14px;font-weight:900;color:var(--lime);margin:8px 0 0}
+  .ana-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .ana-guide-card{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .ana-guide-card.in{border-color:#65a30d}
+  .ana-guide-card.out{border-color:#d97706}
+  .ana-guide-card .g-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .ana-guide-card .g-name{font-size:17px;font-weight:900}
+  .ana-guide-card .g-now{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+  .ana-guide-card .g-now small{font-size:12px;color:var(--sub);font-weight:700}
+  .ana-guide-card.in .g-now{color:var(--lime)}
+  .ana-guide-card.out .g-now{color:var(--amber)}
+  .ana-guide-card .g-pill{margin-left:auto;font-size:13px;font-weight:900;border-radius:999px;padding:4px 12px;background:#0f120d;color:var(--sub);white-space:nowrap}
+  .ana-guide-card.in .g-pill{background:var(--lime);color:#1a2e05}
+  .ana-guide-card.out .g-pill{background:var(--amber);color:#451a03}
+  .ana-guide-card .g-range{font-size:14px;font-weight:800;color:#d9f99d;margin-top:2px;font-variant-numeric:tabular-nums}
+  .ana-guide-card .g-diff{font-size:14px;font-weight:800;color:#7dd3fc;margin-top:2px;font-variant-numeric:tabular-nums}
+  .ana-gauge{position:relative;height:16px;background:#0a0c08;border:1px solid var(--line);border-radius:999px;margin:12px 2px 4px}
+  .ana-gauge .g-band{position:absolute;top:0;bottom:0;background:rgba(182,243,74,.45);border-radius:999px}
+  .ana-gauge .g-mark{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;border:1px solid #000}
+  .ana-gauge .g-mark.prev{background:var(--cyan);width:5px;margin-left:-2px}
+  .ana-guide-card.out .ana-gauge .g-mark.now{background:var(--amber)}
+  .ana-guide-card.in .ana-gauge .g-mark.now{background:var(--lime)}
+  .ana-gauge-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .ana-guide-card .g-note{font-size:13px;color:var(--sub);line-height:1.65;margin:8px 0 0}
+  .ana-guide-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:700;color:var(--sub);margin-top:12px}
+  .ana-guide-legend .sw{display:inline-block;width:22px;height:10px;border-radius:5px;vertical-align:middle;margin-right:6px}
+  .ana-guide-legend .sw.band{background:rgba(182,243,74,.55)}
+  .ana-guide-legend .sw.now{background:var(--lime);width:6px;height:16px;border-radius:3px}
+  .ana-guide-legend .sw.prev{background:var(--cyan);width:6px;height:16px;border-radius:3px}
+  .ana-diff.in{border-color:#65a30d}.ana-diff.out{border-color:#d97706}
+  .ana-diff .g-mini{font-size:12px;font-weight:900}
+  .ana-diff.in .g-mini{color:var(--lime)}.ana-diff.out .g-mini{color:var(--amber)}
+  @media (max-width:640px){.ana-guide-grid{grid-template-columns:1fr}.ana-guide-card .g-now{font-size:27px}}
+  /* 今日のベスト角度：映像分析の上部に固定表示 */
+  .ana-best{
+    position:sticky;top:6px;z-index:35;background:#1a1408;border:2px solid var(--amber);
+    border-radius:18px;padding:14px 16px;margin:12px 0 16px;box-shadow:0 10px 28px rgba(0,0,0,.55);
+  }
+  .ana-best-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ana-best-head h3{margin:0;font-size:21px;line-height:1.3}
+  .ana-best-date{font-size:13px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+  .ana-best-badge{
+    background:var(--amber);color:#451a03;border-radius:999px;padding:4px 12px;
+    font-size:13px;font-weight:900;line-height:1.5;white-space:nowrap;
+  }
+  .ana-best-badge[hidden]{display:none}
+  #anaBestCompact{
+    margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:999px;
+    color:var(--sub);font-size:13px;font-weight:800;min-height:44px;padding:6px 14px;white-space:nowrap;
+  }
+  #anaBestMeta{font-size:15px;font-weight:800;line-height:1.65;margin-top:6px;font-variant-numeric:tabular-nums}
+  #anaBestMeta .best-pitch{color:#f9a8d4;font-size:18px}
+  #anaBestMeta .best-sub{color:var(--sub);font-size:13px;font-weight:700}
+  #anaBestLast{font-size:14px;font-weight:700;color:#bae6fd;line-height:1.6;margin-top:4px;font-variant-numeric:tabular-nums}
+  #anaBestLast:empty{display:none}
+  #anaBestLast .updated{color:var(--lime);font-weight:900}
+  .ana-best-label{font-size:13px;font-weight:900;color:var(--sub);margin:12px 0 6px}
+  .ana-best-angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+  .ana-best-chip{
+    background:#0f120d;border:1px solid var(--line);border-radius:11px;padding:7px 9px;
+    font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.45;min-width:0;
+  }
+  .ana-best-chip b{display:block;font-size:20px;color:#f9a8d4;line-height:1.25}
+  .ana-best-chip.out{border-color:#d97706}
+  .ana-best-chip.out b{color:var(--amber)}
+  .ana-best-diffs{display:flex;flex-wrap:wrap;gap:6px}
+  .ana-best-diff{
+    background:#0f120d;border:1px solid #9d174d;border-radius:999px;padding:6px 12px;
+    font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .ana-best-diff b{color:#f9a8d4;font-size:16px}
+  .ana-best-diff small{color:var(--sub);font-weight:700}
+  .ana-best-empty{font-size:15px;color:var(--sub);line-height:1.7;margin-top:6px}
+  .ana-best-empty b{color:var(--text)}
+  .ana-best-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ana-best-btns button{
+    flex:1;min-width:150px;min-height:56px;border-radius:13px;font-weight:900;font-size:16px;
+    padding:8px 12px;background:var(--panel2);border:2px solid var(--line);color:var(--text);line-height:1.35;
+  }
+  .ana-best-btns button small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+  #anaBestManual{background:#f472b6;border-color:#fbcfe8;color:#500724}
+  #anaBestManual small{color:#831843}
+  #anaBestManual:disabled{opacity:.5}
+  #anaBestShow[aria-pressed="true"]{background:#500724;border-color:#f472b6;color:#fbcfe8}
+  #anaBestReset{flex:0 1 auto;min-width:120px;color:var(--red);font-size:14px}
+  .ana-best-note{font-size:12px;color:var(--sub);line-height:1.65;margin:10px 0 0}
+  .ana-best-pitches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .ana-best-pitches button{
+    min-height:50px;border-radius:14px;padding:5px 4px;font-weight:900;font-size:14px;
+    background:#0f120d;border:2px solid var(--line);color:var(--sub);line-height:1.35;min-width:0;
+  }
+  .ana-best-pitches button small{display:block;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (min-width:768px){.ana-best-pitches{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  @media (max-width:640px){.ana-best-pitches button{font-size:13px;letter-spacing:-.03em}}
+  .ana-best.compact #anaBestShow,.ana-best.compact #anaBestReset{display:none}
+  .ana-best.compact .ana-best-btns{margin-top:8px}
+  .ana-best.compact .ana-best-btns button{min-height:50px}
+  .ana-best-note-details{margin-top:10px}
+  .ana-best-note-details summary{cursor:pointer;font-size:13px;font-weight:900;color:var(--sub);min-height:44px;display:flex;align-items:center}
+  .ana-best-note-details .ana-best-note{margin-top:2px}
+  .ana-best-pitches button.has-best{color:var(--text);border-color:#9d174d}
+  .ana-best-pitches button[aria-pressed="true"]{background:#f472b6;border-color:#fbcfe8;color:#500724}
+  .ana-best-pitches button.link-btn[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#1a2e05}
+  #anaBestSelNote{font-size:13px;font-weight:700;color:#f9a8d4;line-height:1.6;margin-top:8px}
+  #anaBestSelNote:empty{display:none}
+  .ana-best.compact .ana-best-detail{display:none}
+  .ana-speed-secs{grid-template-columns:repeat(3,1fr);margin-top:8px}
+  .ana-speed-label{font-size:14px;font-weight:900;color:var(--sub);margin:14px 0 0}
+  #anaSpeedNote{font-size:13px;color:var(--sub);line-height:1.65;margin:8px 0 0}
+  #anaSpeedNote b{color:#7dd3fc}
+  .ana-gauge .g-mark.best{background:#f472b6;width:5px;margin-left:-2px}
+  .ana-guide-legend .sw.best{background:#f472b6;width:6px;height:16px;border-radius:3px}
+  @media (max-width:640px){
+    .ana-best{padding:12px 13px;top:4px}
+    .ana-best-head h3{font-size:19px}
+    .ana-best-angles{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .ana-best-chip{font-size:11px;padding:6px 5px;text-align:center}
+    .ana-best-chip b{font-size:17px}
+    .ana-best-btns button{min-width:calc(50% - 4px);font-size:15px}
+    #anaBestReset{flex:1}
+  }
+  .ana-manual{background:#171a10;border:1px solid #4d5a1e;border-radius:14px;padding:14px;margin-top:16px}
+  .ana-manual h3{margin:0 0 4px;font-size:16px}
+  .ana-manual p{font-size:13px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .mode-entry.analysis{background:#f472b6;color:#500724;border-color:#fbcfe8;box-shadow:0 6px 0 #9d174d}
+  .mode-entries.three{margin-bottom:8px}
+  .both-slim{
+    width:100%;background:transparent;border:1px dashed var(--line);border-radius:12px;color:var(--sub);
+    font-weight:800;font-size:14px;min-height:52px;padding:8px 14px;margin:0 0 14px;
+  }
+  @media (max-width:640px){
+    .mode-entry.analysis{grid-column:1/-1;min-height:0}
+    .ana-panes{grid-template-columns:1fr}
+    .ana-pane{aspect-ratio:16/9}
+    .ana-label{font-size:14px}
+    .tabbar button{font-size:11px}
+    .tabbar button .ticon{font-size:19px}
+  }
+
+  /* ---- 選手登録・切替（選手ごとにベスト／タグ／設定を分けて保存） ---- */
+  .player-switch{
+    background:linear-gradient(180deg,#1c2612,#151812);border:2px solid #4d7c0f;border-radius:18px;
+    padding:12px 14px;margin:0 0 14px;
+  }
+  .player-switch.in-panel{margin:0 0 16px}
+  .ps-main{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .ps-label{font-weight:900;font-size:17px;display:flex;align-items:center;white-space:nowrap}
+  .ps-select{
+    flex:1;min-width:170px;background:#0f120d;border:2px solid var(--lime);border-radius:12px;
+    padding:10px 12px;font-size:18px;font-weight:900;min-height:58px;color:var(--text);
+  }
+  .ps-manage{
+    background:var(--lime);color:#1a2e05;border:2px solid var(--lime);border-radius:12px;
+    font-weight:900;font-size:16px;min-height:58px;padding:8px 16px;white-space:nowrap;
+  }
+  .ps-summary{font-size:14px;color:var(--sub);margin-top:8px;line-height:1.65}
+  .ps-summary b{color:#d9f99d}
+  .ps-summary .ps-loaded{color:var(--lime);font-weight:800}
+  .ps-summary .ps-warn{color:var(--amber);font-weight:800}
+  body[data-tab="analysis"] .wrap>.player-switch-top{display:none}
+  .reg-box{scroll-margin-top:16px;background:#101a0c;border:1px solid #4d7c0f;border-radius:16px;padding:16px;margin-bottom:18px}
+  .reg-box h3{margin:0 0 4px;font-size:19px}
+  .reg-box .desc{margin-bottom:12px}
+  .sole-btn{
+    width:100%;background:var(--amber);color:#451a03;border:2px solid #fde68a;border-radius:14px;
+    font-weight:900;font-size:18px;min-height:62px;padding:10px 14px;margin-top:14px;line-height:1.4;
+  }
+  .sole-btn small{display:block;font-size:13px;font-weight:700}
+  .cand-head{font-size:14px;font-weight:900;color:var(--sub);margin:14px 0 8px}
+  .cand-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .cand-grid button{
+    background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-weight:800;
+    min-height:50px;padding:7px 15px;font-size:15px;color:var(--text);
+  }
+  .cand-grid button:active{background:var(--lime);color:#1a2e05}
+  .reg-list{display:grid;gap:10px;margin-top:12px}
+  @media (min-width:768px){.reg-list{grid-template-columns:1fr 1fr}}
+  .reg-card{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:12px}
+  .reg-card.current{border-color:var(--lime);background:#1c2612}
+  .reg-card .rc-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+  .reg-card .rc-name{font-size:19px;font-weight:900}
+  .reg-card .rc-num{color:var(--amber);font-weight:900;font-size:16px}
+  .reg-card .rc-meta{font-size:13px;color:var(--sub)}
+  .reg-card .rc-counts{font-size:13px;color:#d9f99d;margin-top:4px;line-height:1.6}
+  .reg-card .rc-badge{background:var(--lime);color:#1a2e05;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:900}
+  #regStatus{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}
+  #regStatus strong{color:var(--amber)}
+  #regStatus .ok{color:var(--lime);font-weight:800}
+  @media (max-width:560px){
+    .ps-select{min-width:150px;font-size:17px}
+    .ps-manage{flex:1}
+    .player-switch{padding:11px 12px}
+  }
+
+  /* ---- その日のベストを出す（一覧・PNG・テキスト書き出し） ---- */
+  .best-export{scroll-margin-top:300px;background:#1a1024;border:2px solid #9d174d;border-radius:16px;padding:16px;margin-top:14px}
+  .best-export h3{margin:0 0 4px;font-size:20px}
+  .best-export .desc{margin-bottom:12px}
+  .be-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .be-controls .be-date{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+  .be-controls input[type=date]{
+    background:#0f120d;border:2px solid #f472b6;border-radius:12px;padding:10px 12px;
+    font-size:17px;font-weight:800;min-height:56px;color:var(--text);color-scheme:dark;
+  }
+  .be-scope{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px}
+  .be-scope button{background:transparent;border:0;border-radius:10px;font-weight:900;font-size:16px;color:var(--sub);min-height:50px;padding:6px 18px}
+  .be-scope button[aria-pressed="true"]{background:#f472b6;color:#500724}
+  .be-dates{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .be-dates .be-dates-label{font-size:13px;font-weight:900;color:var(--sub)}
+  .be-dates button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-weight:800;min-height:48px;padding:6px 16px;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+  .be-dates button[aria-pressed="true"]{background:#f472b6;color:#500724;border-color:#f472b6}
+  .be-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .be-actions button{flex:1;min-width:150px;min-height:58px;border-radius:14px;font-weight:900;font-size:16px;padding:8px 12px}
+  #bestExpPng{background:#f472b6;color:#500724;border:2px solid #fbcfe8}
+  #bestExpShare{background:var(--cyan);color:#082f3f;border:2px solid var(--cyan)}
+  #bestExpCopy{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  #bestExpStatus{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}
+  #bestExpStatus .ok{color:var(--lime);font-weight:800}
+  #bestExpStatus strong{color:var(--amber)}
+  .be-player{margin-top:16px}
+  .be-player-head{font-size:19px;font-weight:900;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+  .be-player-head .be-sub{font-size:13px;color:var(--sub);font-weight:700}
+  .be-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+  @media (min-width:768px){.be-grid{grid-template-columns:1fr 1fr}}
+  .be-card{background:var(--panel2);border:1px solid #9d174d;border-radius:14px;padding:12px;display:flex;gap:12px}
+  .be-skel{flex:none;width:92px;height:118px;background:#000;border:1px solid var(--line);border-radius:10px}
+  .be-skel svg{width:100%;height:100%;display:block}
+  .be-main{flex:1;min-width:0}
+  .be-pitch{font-size:19px;font-weight:900;color:#f9a8d4;line-height:1.3}
+  .be-meta{font-size:13px;color:var(--sub);line-height:1.65;font-variant-numeric:tabular-nums}
+  .be-angles{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .be-chip{background:#0f120d;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+  .be-chip b{color:#f9a8d4;font-size:14px}
+  .be-chip.out{border-color:#d97706}
+  .be-chip.out b{color:var(--amber)}
+  .be-missing{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
+  .be-empty{font-size:15px;color:var(--sub);line-height:1.75;margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .be-empty b{color:var(--text)}
+  #bestExpText{width:100%;background:#0f120d;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;margin-top:12px;min-height:110px;color:var(--text)}
+  @media (max-width:560px){.be-skel{width:76px;height:100px}.be-actions button{min-width:calc(50% - 4px);font-size:15px}}
 </style>
 </head>
 <body class="is-single">
 <div class="wrap">
-  <p class="lead" id="leadText"><strong>フォームを動画で見るアプリ</strong>です。まず投球かバッティングかを選び、やりたいことをカードから選んでください。動画がなくても見本アニメーションで試せます。</p>
+<div class="player-switch player-switch-top" data-player-switch aria-label="選手の切り替え">
+    <div class="ps-main">
+      <span class="ps-label">👤 今の選手</span>
+      <select class="ps-select" aria-label="選手を選ぶ（選ぶとその選手のベスト・タグ・設定がすぐ読み込まれます）"></select>
+      <button type="button" class="ps-manage">＋ 選手を登録・編集</button>
+    </div>
+    <div class="ps-summary" aria-live="polite"></div>
+  </div>
+  <!-- 撮影する入口（トップ）：①ライブ用 ②ディレイ用 ③直前の分析用の3つ -->
+  <p class="mode-entries-head">撮影する（タップですぐ開始）</p>
+  <div class="mode-entries three" role="group" aria-label="撮影する入口">
+    <button type="button" class="mode-entry live" data-big-kind="live">
+      <span class="mode-kicker">① ライブ用</span>
+      <span class="mode-title">● ライブだけ</span>
+      <span class="mode-desc">今のライブ映像1画面だけを画面いっぱいに表示します。操作は終了だけです。</span>
+      <span class="mode-go">すぐ始める →</span>
+    </button>
+    <button type="button" class="mode-entry delay" data-big-kind="delay">
+      <span class="mode-kicker">② ディレイ用</span>
+      <span class="mode-title">⏪ ディレイだけ</span>
+      <span class="mode-desc">遅れた映像1画面だけを表示します。見返しながら球種ボタンを押すと、遅延分を引いた時刻でタグが付きます（録画は自動で始まります）。</span>
+      <span class="mode-go">すぐ始める →</span>
+    </button>
+    <button type="button" class="mode-entry analysis" data-ana-entry>
+      <span class="mode-kicker">③ 直前の分析用</span>
+      <span class="mode-title">⚖ 映像分析</span>
+      <span class="mode-desc">直前の球と今の球をAI骨格で重ねて、肘・肩・膝・体幹の角度差をその場で比べます。</span>
+      <span class="mode-go">すぐ始める →</span>
+    </button>
+  </div>
+  <button type="button" class="both-slim" data-big-kind="both">● ライブ＋⏪ ディレイ（2画面並べて表示）も開く →</button>
+  <p class="lead" id="leadText"><strong>フォームを動画で見るアプリ</strong>です。タギングや比較をしたいときは、投球かバッティングかを選んで、下のカードから進んでください。動画がなくても見本アニメーションで試せます。</p>
   <!-- 投球／バッティング切替：上部にこれ一つだけ。画面は共通で、タグ・局面・見本だけが変わる -->
   <div class="sport-seg" role="group" aria-label="投球・バッティングの切り替え">
     <button id="sportPitch" aria-pressed="true">⚾ 投球<small>タグ・見本が投球用に</small></button>
     <button id="sportBat" aria-pressed="false">🏏 バッティング<small>タグ・見本が打撃用に</small></button>
   </div>
-  <!-- デカくディレイ＋ライブ：ワンタップで全画面に近い表示へ -->
-  <button type="button" class="big-entry" id="bigEntryBtn">
-    <span class="big-entry-title">⏪ デカくディレイ＋ライブ</span>
-    <span class="big-entry-desc">ライブ映像と、少し遅れて流れる自分のフォームだけを画面いっぱいに表示します。横向きにすると特に大きく見えます。</span>
-  </button>
   <!-- 入口カード：やりたいことから選ぶ -->
   <div class="entry-grid" role="group" aria-label="やりたいことから選ぶ">
-    <button type="button" class="entry-card" data-entry-tab="tagging" data-entry-target="camBox">
+    <button type="button" class="entry-card" data-entry-tab="tagging" data-entry-target="shootToggle">
       <span class="entry-num" aria-hidden="true">1</span>
-      <span class="entry-title">撮ってタギング</span>
-      <span class="entry-desc">カメラで撮りながら、良い球に印（タグ）を付ける</span>
+      <span class="entry-title">撮影する</span>
+      <span class="entry-desc">映像は1画面だけ。「ライブ／ディレイ」切替で中身が変わる／撮りながらタグも付けられる</span>
     </button>
     <button type="button" class="entry-card" data-entry-tab="compare" data-entry-target="stage">
       <span class="entry-num" aria-hidden="true">2</span>
@@ -576,7 +1059,12 @@
     <button type="button" class="entry-card" data-entry-tab="save" data-entry-target="savePanel">
       <span class="entry-num" aria-hidden="true">4</span>
       <span class="entry-title">保存した記録</span>
-      <span class="entry-desc">選手ごとに保存したタグやメモを呼び出す</span>
+      <span class="entry-desc">選手を登録して、ベスト・タグ・記録をすぐ読み込む</span>
+    </button>
+    <button type="button" class="entry-card analysis" data-entry-tab="analysis" data-entry-target="anaPanel">
+      <span class="entry-num" aria-hidden="true">5</span>
+      <span class="entry-title">映像分析</span>
+      <span class="entry-desc">直前の球と今の球をAI骨格で重ねて、肘・肩・膝・体幹の角度差をその場で見る</span>
     </button>
   </div>
   <!-- ステージ：単体モードでは動画1本を大きく、比較タブでのみ2本表示 -->
@@ -635,7 +1123,7 @@
 
   <div class="tab-panel" data-panel="compare" role="tabpanel" aria-label="比較" hidden>
   <p class="tab-lead">比較：2本の動画を並べて、フォームの違いを見比べる画面です。<small>まず動画A（お手本）と動画B（比べる方）を選んでください。</small></p>
-  <div class="privacy"><span aria-hidden="true">🔒</span><span>選んだ動画は<strong>この端末の中だけで</strong>再生され、どこにもアップロードされません。ページを閉じると動画の選択は消えますが、「保存」タブで選手ごとに保存したタグ・メモはこの端末の中に残ります（動画ファイル自体は保存されません）。</span></div>
+  <div class="privacy"><span aria-hidden="true">🔒</span><span>選んだ動画は<strong>この端末の中だけで</strong>再生され、どこにもアップロードされません。ページを閉じると動画の選択は消えますが、選手ごとに分けた今日のベスト・タグ・設定と、「保存」タブの記録はこの端末の中に残ります（動画ファイル自体は保存されません）。</span></div>
 
   <!-- 動画選択 -->
   <div class="pickers">
@@ -734,7 +1222,7 @@
   </details>
   </div>
   <div class="tab-panel" data-panel="tagging" role="tabpanel" aria-label="タギング">
-  <p class="tab-lead">タギング：撮りながら／見ながら、良い場面に印（タグ）を付ける画面です。<small>タグ＝あとでその場面へすぐ戻れる「しおり」です。</small></p>
+  <p class="tab-lead">撮影する：映像は1画面だけです。「ライブ／ディレイ」切替で、その1画面の中身が切り替わります。<small>タグ＝あとでその場面へすぐ戻れる「しおり」です。大きく見たいときは「ライブだけ」「ディレイだけ」の専用画面からどうぞ。</small></p>
   <section class="yt-panel" id="ytPanel" aria-label="YouTube動画">
     <div class="yt-head"><strong>▶ YouTubeの試合映像</strong><span>URLを貼るとここで再生して、ライブタギングできます</span></div>
     <div class="yt-row">
@@ -748,16 +1236,73 @@
   <section class="panel" id="tagPanel">
     <h2>ライブタギング</h2>
     <p class="desc" id="tagDesc">再生しながら大きなボタンを押すと、その時刻にタグが付きます。試合映像を見ながら「良い球／良い打球」「要確認」を残すのに使えます。</p>
+<div class="player-switch in-panel" data-player-switch aria-label="選手の切り替え（撮影）">
+    <div class="ps-main">
+      <span class="ps-label">👤 今の選手</span>
+      <select class="ps-select" aria-label="選手を選ぶ（選ぶとその選手のベスト・タグ・設定がすぐ読み込まれます）"></select>
+      <button type="button" class="ps-manage">＋ 選手を登録・編集</button>
+    </div>
+    <div class="ps-summary" aria-live="polite"></div>
+  </div>
+  <!-- 撮影するの中は3つ：①ライブ用 ②ディレイ用 ③直前の分析用 -->
+    <div class="mode-entries three" role="group" aria-label="撮影するの中の3つの画面">
+      <button type="button" class="mode-entry live" data-big-kind="live">
+        <span class="mode-kicker">① ライブ用</span>
+        <span class="mode-title">● ライブだけ</span>
+        <span class="mode-desc">ライブ映像1画面だけを大きく表示します。操作は終了だけです。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+      <button type="button" class="mode-entry delay" data-big-kind="delay">
+        <span class="mode-kicker">② ディレイ用</span>
+        <span class="mode-title">⏪ ディレイだけ</span>
+        <span class="mode-desc">遅れた映像1画面だけを大きく表示します。見返しながら球種タグも付けられます（録画は自動で始まります）。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+      <button type="button" class="mode-entry analysis" data-ana-entry>
+        <span class="mode-kicker">③ 直前の分析用</span>
+        <span class="mode-title">⚖ 映像分析</span>
+        <span class="mode-desc">直前の球と今の球をAI骨格で重ねて、角度差をその場で比べます。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+    </div>
+    <button type="button" class="both-slim" data-big-kind="both">● ライブ＋⏪ ディレイ（2画面並べて表示）も開く →</button>
     <div class="cam-head"><strong>🎥 その場で撮影しながらタギング</strong><span>録画開始からの時刻でタグが付きます</span></div>
-    <div class="cam-view" id="camView">
+    <!-- 映像は常に1画面だけ。「ライブ／ディレイ」切替で中身が切り替わる -->
+    <div class="shoot-toggle" id="shootToggle" role="group" aria-label="表示する映像の切り替え">
+      <button type="button" id="shootLiveBtn" aria-pressed="true">● ライブ<small>今の映像を見る</small></button>
+      <button type="button" id="shootDelayBtn" aria-pressed="false">⏪ ディレイ<small>遅れた映像を見る</small></button>
+    </div>
+    <p class="shoot-note" id="shootNote">今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。</p>
+    <div class="shoot-view" id="shootView" data-shoot="live">
+      <div class="cam-view shoot-layer" id="camView">
         <video id="camVideo" playsinline webkit-playsinline muted autoplay></video>
         <div class="cam-empty" id="camEmpty">
           <span class="big" aria-hidden="true">📷</span>
-          <b>カメラを起動すると、ここに映像が出ます</b>
+          <b>カメラを起動すると、ここにライブ映像が出ます</b>
           <span>録画しながら下の球種・結果・局面ボタンを押すだけです</span>
         </div>
         <span class="cam-badge" id="camBadge"><span class="rec-dot"></span>REC <span id="camTimer">00:00.0</span></span>
-        <span class="cam-live-badge" id="camLiveBadge">カメラ映像（録画前）</span>
+        <span class="cam-live-badge" id="camLiveBadge">● ライブ（録画前）</span>
+      </div>
+      <div class="delay-view shoot-layer" id="delayView">
+        <canvas id="delayCanvas" width="960" height="540" aria-label="遅延再生の映像"></canvas>
+        <div class="delay-empty" id="delayEmpty"><b>ディレイ準備中…</b><span>カメラが起動してから、選んだ秒数だけ待つと遅れた映像が流れます。録画しながらでも使えます。</span></div>
+        <span class="delay-badge" id="delayBadge"></span>
+      </div>
+    </div>
+    <div class="delay-box" id="delayBox">
+      <div class="delay-head"><strong>⏪ ディレイ（遅延再生）の設定</strong><span>投げた直後に、少し遅れて自分のフォームを確認できます</span></div>
+      <div class="delay-secs" role="group" aria-label="遅らせる秒数">
+        <button type="button" data-delay-sec="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
+        <button type="button" data-delay-sec="10" aria-pressed="true">10秒<small>おすすめ</small></button>
+        <button type="button" data-delay-sec="15" aria-pressed="false">15秒<small>ゆっくり戻る</small></button>
+        <button type="button" data-delay-sec="30" aria-pressed="false">30秒<small>連続投球向け</small></button>
+      </div>
+      <div class="cam-controls">
+        <button type="button" class="cam-start" id="delayToggle">⏪ 遅延再生を始める</button>
+        <button type="button" class="cam-start" data-big-kind="delay">⛶ ディレイだけ（大きく表示）</button>
+      </div>
+      <div id="delayStatus" aria-live="polite">使い方：三脚などでカメラを固定し、「ディレイ」に切り替えて投げ終わったらこの1画面を見るだけです。選んだ秒数だけ遅れて、投球が自動で再生されます。映像はこの端末の中だけで処理されます。</div>
     </div>
     <div class="cam-box" id="camBox">
       <div class="cam-controls">
@@ -772,26 +1317,6 @@
         <label id="camCaptureLabel">📱 カメラアプリで撮って読み込む<input type="file" id="camCapture" accept="video/*" capture="environment"></label>
       </div>
       <div id="camStatus" aria-live="polite">「カメラを起動」を押すと、ブラウザから<strong>カメラの許可</strong>を求められます（背面カメラ優先・音声は録りません）。映像はこの端末の中だけで扱われ、どこにも送られません。許可できない環境では、下の「カメラアプリで撮って読み込む」でも同じようにタグ付けできます。</div>
-    </div>
-    <div class="delay-box" id="delayBox">
-      <div class="delay-head"><strong>⏪ 遅延再生（ディレイ再生）</strong><span>投げた直後に、少し遅れて自分のフォームを確認できます</span></div>
-      <div class="delay-view" id="delayView">
-        <canvas id="delayCanvas" width="960" height="540" aria-label="遅延再生の映像"></canvas>
-        <div class="delay-empty" id="delayEmpty"><b>遅延再生はまだ始まっていません</b><span>カメラを起動して、遅らせる秒数を選んで「遅延再生を始める」を押してください。録画しながらでも使えます。</span></div>
-        <span class="delay-badge" id="delayBadge"></span>
-      </div>
-      <div class="delay-secs" role="group" aria-label="遅らせる秒数">
-        <button type="button" data-delay-sec="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
-        <button type="button" data-delay-sec="10" aria-pressed="true">10秒<small>おすすめ</small></button>
-        <button type="button" data-delay-sec="15" aria-pressed="false">15秒<small>ゆっくり戻る</small></button>
-        <button type="button" data-delay-sec="30" aria-pressed="false">30秒<small>連続投球向け</small></button>
-      </div>
-      <div class="cam-controls">
-        <button type="button" class="cam-start" id="delayToggle">⏪ 遅延再生を始める</button>
-        <button type="button" class="cam-start" id="delayBigBtn">⛶ デカくディレイ＋ライブ</button>
-        <button type="button" id="delayFull" hidden>⛶ 大きく表示</button>
-      </div>
-      <div id="delayStatus" aria-live="polite">使い方：三脚などでカメラを固定し、投げ終わったらこの画面を見るだけです。選んだ秒数だけ遅れて、投球が自動で再生されます。映像はこの端末の中だけで処理されます。</div>
     </div>
     <div id="pitchWrap">
       <h3 class="tag-subhead">⚾ 球種で付ける <span>投げた瞬間に押すと、その時刻にタグが付きます</span></h3>
@@ -861,6 +1386,143 @@
   </section>
 
   </div>
+  <div class="tab-panel" data-panel="analysis" role="tabpanel" aria-label="映像分析" hidden>
+  <p class="tab-lead">③ 直前の分析用・映像分析：直前の球と今の球を、AI骨格で重ねて瞬時に比べる画面です。<small>①ライブ用・②ディレイ用は今までどおりシンプルなまま。比較はこの画面だけで行います。</small></p>
+  <section class="panel" id="anaPanel">
+    <h2>⚖ 直前の球 vs 今の球</h2>
+<div class="player-switch in-panel" data-player-switch aria-label="選手の切り替え（映像分析）">
+    <div class="ps-main">
+      <span class="ps-label">👤 今の選手</span>
+      <select class="ps-select" aria-label="選手を選ぶ（選ぶとその選手のベスト・タグ・設定がすぐ読み込まれます）"></select>
+      <button type="button" class="ps-manage">＋ 選手を登録・編集</button>
+    </div>
+    <div class="ps-summary" aria-live="polite"></div>
+  </div>
+  <div id="anaBestSentinel" aria-hidden="true" style="height:1px"></div>
+    <div class="ana-best" id="anaBestCard" aria-label="今日のベスト角度">
+      <div class="ana-best-head">
+        <h3>🏆 今日のベスト角度</h3>
+        <span class="ana-best-date" id="anaBestDate"></span>
+        <span class="ana-best-badge" id="anaBestBadge" hidden>ベスト更新！</span>
+        <button type="button" id="anaBestCompact" aria-pressed="false">小さくする</button>
+      </div>
+      <div id="anaBestMeta" aria-live="polite"></div>
+      <div id="anaBestLast" aria-live="polite"></div>
+      <div class="ana-best-detail" id="anaBestPitchWrap">
+        <p class="ana-best-label">比べるベストを選ぶ（球種ごとに保存されます）</p>
+        <div class="ana-best-pitches" id="anaBestPitchChips" role="group" aria-label="比べるベストの球種を選ぶ"></div>
+        <div id="anaBestSelNote" aria-live="polite"></div>
+      </div>
+      <div class="ana-best-detail" id="anaBestDetail"></div>
+      <div class="ana-best-btns">
+        <button type="button" id="anaBestManual">⭐ この球をベストにする<small id="anaBestManualSub">対象：まだありません</small></button>
+        <button type="button" id="anaBestShow" aria-pressed="true">🦴 ベスト骨格を重ねる<small>ピンクの点線で表示</small></button>
+        <button type="button" id="anaBestReset">今日のベストをリセット</button>
+        <button type="button" id="anaBestExportGo">📤 その日のベストを出す<small>一覧・画像・テキストで共有</small></button>
+      </div>
+      <details class="ana-best-note-details ana-best-detail"><summary>ベストの決まり方・球種の比べ方</summary><p class="ana-best-note">球種ボタンを押すたびに、その球の角度を評価します。同じ球種の中で、目安の範囲から外れたずれが一番小さい球（同点なら目安の中心に近い球）が、自動でその球種の「今日のベスト」になります（ストレートのベスト／スライダーのベスト…と球種ごとに保存）。上のチップで比べるベストを選ぶと、例えばスライダーを投げながら「ストレートのベスト」と比べて、腕の振りが緩んでいないかも角度差で見られます。「連動」にすると、直近に押した球種のベストに自動で切り替わります。ベストはこの端末に日付ごとに保存され、日が変わるとリセットされます。目安・個人差ありなので、結果が良かった球は「この球をベストにする」で手動でも決められます。</p></details>
+    </div>
+
+    <div class="best-export" id="bestExportBox" aria-label="その日のベストを出す">
+      <h3>🏆📤 その日のベストを出す</h3>
+      <p class="desc">選手×球種ごとに、その日のベスト角度・骨格・タグ時刻を一覧表示します。画像（PNG）やテキストで書き出して、チームのみんなに共有できます。日付を選ぶと、過去の日のベストも表示できます（ベストは日ごとに自動で残ります）。</p>
+      <div class="be-controls">
+        <label class="be-date">📅 日付 <input type="date" id="bestExpDate" aria-label="ベストを表示する日付"></label>
+        <div class="be-scope" role="group" aria-label="表示する選手の範囲">
+          <button type="button" id="bestExpScopeCurrent" aria-pressed="true">今の選手</button>
+          <button type="button" id="bestExpScopeAll" aria-pressed="false">全選手</button>
+        </div>
+      </div>
+      <div class="be-dates" id="bestExpDates"></div>
+      <div id="bestExpList" aria-live="polite"></div>
+      <div class="be-actions">
+        <button type="button" id="bestExpPng">🖼 PNG画像を作る</button>
+        <button type="button" id="bestExpShare">📤 共有する</button>
+        <button type="button" id="bestExpCopy">📋 テキストをコピー</button>
+      </div>
+      <div id="bestExpStatus" aria-live="polite"></div>
+      <div class="result-links" id="bestExpResult"></div>
+      <textarea id="bestExpText" readonly aria-label="ベストの書き出しテキスト" placeholder="ベストがある日を選ぶと、共有用テキストがここに出ます"></textarea>
+    </div>
+    <p class="desc">使い方は3ステップ。<b>1.</b> 下のボタンで開始（カメラ＋ディレイ＋録画＋AI骨格が自動で始まります）。<b>2.</b> ディレイ映像で投球を見返しながら球種ボタンを押すと、その瞬間の骨格が「直前の球」として保存され（タグも付きます）、目安に一番近い球なら上の「今日のベスト角度」も自動で更新されます。<b>3.</b> 次の投球では、ライブ映像に直前の骨格と今日のベストの骨格が色違いで重なり、角度差が数字で出ます。今の角度が一般的な目安の範囲に入っているかも、色とバーで分かります（目安・個人差あり）。位置合わせは腰の中心と身長の大きさで自動調整します。再生速度を0.5倍・0.25倍にすると、ディレイ映像をフレームキュー（溜めた映像）からスロー再生し、骨格比較・角度表示もスロー映像に追随します（ライブ映像は実時間のままです）。球種ボタンを押した瞬間の骨格は、ライブ映像ではなく、画面に出ている<b>遅延補正済みのフレーム</b>（遅れた映像そのもの）から取ります。タグの時刻も、実際の遅れ分を引いて記録します。</p>
+    <div class="btnrow">
+      <button type="button" class="btn primary" id="anaStart">▶ 映像分析を始める</button>
+      <button type="button" class="btn" id="anaAiToggle" aria-pressed="true">🤖 AI骨格：ON</button>
+      <button type="button" class="btn" id="anaStopTag">■ 停止してタギングへ</button>
+    </div>
+    <div class="delay-secs" role="group" aria-label="遅らせる秒数（映像分析）">
+      <button type="button" data-ana-delay-sec="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
+      <button type="button" data-ana-delay-sec="10" aria-pressed="true">10秒<small>おすすめ</small></button>
+      <button type="button" data-ana-delay-sec="15" aria-pressed="false">15秒<small>ゆっくり戻る</small></button>
+      <button type="button" data-ana-delay-sec="30" aria-pressed="false">30秒<small>連続投球向け</small></button>
+    </div>
+    <p class="ana-speed-label">再生速度（ディレイ見返し）</p>
+    <div class="delay-secs ana-speed-secs" role="group" aria-label="再生速度（映像分析）">
+      <button type="button" data-ana-speed="1" aria-pressed="true">1倍<small>通常</small></button>
+      <button type="button" data-ana-speed="0.5" aria-pressed="false">0.5倍<small>スロー</small></button>
+      <button type="button" data-ana-speed="0.25" aria-pressed="false">0.25倍<small>ゆっくりスロー</small></button>
+    </div>
+    <p id="anaSpeedNote" aria-live="polite"></p>
+    <div class="ana-panes">
+      <div class="ana-pane" id="anaLivePane">
+        <video id="anaLiveVideo" playsinline webkit-playsinline muted autoplay></video>
+        <canvas class="ana-overlay" id="anaLiveOverlay" aria-hidden="true"></canvas>
+        <span class="ana-label live">● ライブ（今の球）</span>
+        <div class="ana-empty" id="anaLiveEmpty">「映像分析を始める」を押すと、ここにライブ映像が出ます</div>
+      </div>
+      <div class="ana-pane" id="anaDelayPane">
+        <canvas class="ana-video" id="anaDelayCanvas" width="960" height="540" aria-label="遅延再生の映像（映像分析）"></canvas>
+        <canvas class="ana-overlay" id="anaDelayOverlay" aria-hidden="true"></canvas>
+        <span class="ana-label delay" id="anaDelayLabel">⏪ ディレイ（見返し）</span>
+        <div class="ana-empty" id="anaDelayEmpty">開始してから選んだ秒数だけ待つと、遅れた映像が流れます</div>
+      </div>
+    </div>
+    <div class="ana-legend" aria-label="骨格の色の説明">
+      <span><span class="sw now"></span>今の球（実線）</span>
+      <span><span class="sw prev"></span>直前の球（水色の点線・腰中心で重ねています）</span>
+      <span><span class="sw best"></span>今日のベスト（ピンクの点線）</span>
+    </div>
+    <div id="anaPrevInfo" aria-live="polite">直前の球：まだ保存されていません。ディレイで見返しながら球種ボタンを押すと保存されます。</div>
+    <p class="ana-diff-head">角度の差（今 − 直前）<span>　例：肘 +8° は「今の方が肘が8°開いている」という意味です</span></p>
+    <div id="anaDiffs" aria-live="polite"><span class="ana-diff">直前の球を保存すると、ここに肘・肩・膝・体幹の角度差が出ます</span></div>
+    <div class="ana-guide-box" id="anaGuideBox">
+      <h3>🎯 目安の角度と比べる</h3>
+      <p class="guide-lead">AIが測った今の角度を、よく言われる<b>一般的な目安の範囲</b>と比べます。<b>目安・個人差あり</b>で、「これが正解」「ここから外れたら悪い」という意味ではありません。骨格や投げ方・打ち方で合う角度は変わります。比べるのは、投球なら<b>リリース付近（ボールが手から離れる頃）</b>、打撃なら<b>インパクト付近（バットがボールに当たる頃）</b>の瞬間です。動作の途中の角度が目安の外にあるのは普通のことです。</p>
+      <p id="anaGuideMode" aria-live="polite"></p>
+      <div class="ana-guide-grid" id="anaGuide" aria-live="polite"></div>
+      <div class="ana-guide-legend" aria-label="目安バーの色の説明">
+        <span><span class="sw band"></span>緑の帯＝目安の範囲</span>
+        <span><span class="sw now"></span>今の角度</span>
+        <span><span class="sw prev"></span>直前の角度</span>
+        <span><span class="sw best"></span>今日のベストの角度</span>
+        <span>緑＝目安内 ／ 黄色＝目安の外</span>
+      </div>
+      <p class="guide-lead">角度は画面上の2次元（平らな映像）で測っているので、カメラの位置や体の向きで数字はずれます。毎回同じ場所・同じ高さから撮って、<b>直前の球との差</b>と合わせて見るのがおすすめです。痛みがあるときは、この数字で無理に直そうとせず、休む・専門家に相談してください。</p>
+    </div>
+    <div id="anaStatus" aria-live="polite">AI骨格はMediaPipe Pose（Googleの姿勢推定）を使い、処理はこの端末の中で行われます。全身が画面に入る画角だと検出しやすくなります。</div>
+    <h3 class="tag-subhead">⚾ 球種で付ける <span>ディレイで見返している瞬間に押すと、タグ＋「直前の球」保存が同時にできます。骨格は遅延補正済みフレーム（画面に出ている遅れた映像）から取ります</span></h3>
+    <div class="tag-btns pitch-btns" id="anaPitchBtns" role="group" aria-label="球種でタグを付けて直前の球を保存する"></div>
+    <div id="anaConfirm" aria-live="polite" hidden></div>
+    <div id="anaResultWrap" hidden>
+      <p class="big-result-head" id="anaResultHead">続けて結果を押すと「球種・結果」に合体します</p>
+      <div class="big-result-btns" id="anaResultBtns" role="group" aria-label="結果でタグを合体させる（映像分析）"></div>
+    </div>
+    <div class="btnrow" style="margin-top:14px">
+      <button type="button" class="btn" id="anaSavePrev">📌 今の骨組みを直前に保存</button>
+      <button type="button" class="btn" id="anaMemoTag">📝 比較結果を直近のタグにメモ</button>
+      <button type="button" class="btn danger" id="anaClearPrev">直前の球をクリア</button>
+    </div>
+    <div class="ana-manual">
+      <h3>🦴 AIが使えないとき（手動骨組みで比較）</h3>
+      <p>AI骨格を読み込めない環境や、人が検出できない画角では、手動骨組みで同じ比較ができます。「描画」タブで骨組みを置いてから、下のボタンで「直前の球」「今の球」として取り込んでください。</p>
+      <div class="btnrow">
+        <button type="button" class="btn" id="anaManualPrev">手動骨組みを直前の球に</button>
+        <button type="button" class="btn" id="anaManualCurrent">手動骨組みを今の球に</button>
+        <button type="button" class="btn" id="anaGotoDraw">描画タブで骨組みを置く →</button>
+      </div>
+    </div>
+  </section>
+  </div>
   <div class="tab-panel" data-panel="draw" role="tabpanel" aria-label="描画・骨組み" hidden>
   <p class="tab-lead">描画：止めた画面に線や骨組みを描いて、角度を確認する画面です。<small>骨組み＝頭・肩・肘などの関節をつないだ線のことです。</small></p>
   <!-- 描画・骨組み -->
@@ -887,6 +1549,20 @@
       <button class="btn" id="presetSkel">見本の骨組みを出す</button>
       <button class="btn" id="undoDraw">1つ戻す</button>
       <button class="btn danger" id="clearDraw">線・骨組みを全部消す</button>
+    </div>
+    <div class="skel-style">
+      <h3>骨組みの見た目（丸と線の大きさ）</h3>
+      <p class="desc">映像を隠さないよう、初期値は小さめ・細め・半透明にしています。見えにくいときだけ大きくしてください。AI骨組みと手動骨組みの両方に効きます。丸が小さくても、近くをタップすればドラッグできます。</p>
+      <div class="slider-row">
+        <label for="skelJointSize">丸の大きさ</label>
+        <input type="range" id="skelJointSize" min="2" max="12" step="0.5" value="4.5" aria-label="関節の丸の大きさ">
+        <output id="skelJointOut">小さめ</output>
+      </div>
+      <div class="slider-row">
+        <label for="skelLineSize">線の太さ</label>
+        <input type="range" id="skelLineSize" min="1" max="5" step="0.2" value="1.8" aria-label="骨組みの線の太さ">
+        <output id="skelLineOut">細め</output>
+      </div>
     </div>
     <div class="pose-box" id="poseBox">
       <h3>🤖 AI骨組み（自動検出を試す）</h3>
@@ -1008,10 +1684,48 @@
 
   </div>
   <div class="tab-panel" data-panel="save" role="tabpanel" aria-label="保存" hidden>
-  <p class="tab-lead">保存：選手ごとにタグやメモを保存して、あとで呼び出す画面です。<small>保存先はこの端末の中だけです（動画ファイル自体は保存されません）。</small></p>
+  <p class="tab-lead">保存：選手を登録・切り替えて、ベスト・タグ・記録をすぐ読み込む画面です。<small>保存先はこの端末の中だけです（動画ファイル自体は保存されません）。</small></p>
   <section class="panel" id="savePanel">
     <h2>選手ごとに保存する</h2>
     <p class="desc">選手名・日付・メモと、今のタグ（球種・結果・時刻）や切り出し範囲の設定、線・骨組みを、この端末の中に保存します。次に開いたときも一覧から呼び出せます。</p>
+
+    <div class="reg-box" id="regBox">
+      <h3>👤 選手を登録して、すぐ読み込む</h3>
+      <p class="desc">選手を選ぶと、その選手の<b>今日のベスト（球種別）・タグ・保存記録・設定</b>（投球／打撃、ディレイ秒数、切り出し範囲、スロー速度など）がすぐ読み込まれます。選手ごとに分けて、この端末の中に自動保存されます。入口・撮影・映像分析の画面からいつでも切り替えられます。</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="regName">選手名（必須）</label>
+          <input id="regName" type="text" placeholder="例：りょう" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="regNum">背番号（任意）</label>
+          <input id="regNum" type="text" inputmode="numeric" placeholder="例：22" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="regThrows">投げる手（任意）</label>
+          <select id="regThrows"><option value="">未設定</option><option value="右">右投げ</option><option value="左">左投げ</option></select>
+        </div>
+        <div class="field">
+          <label for="regBats">打つ手（任意）</label>
+          <select id="regBats"><option value="">未設定</option><option value="右">右打ち</option><option value="左">左打ち</option><option value="両">両打ち</option></select>
+        </div>
+        <div class="field wide">
+          <label for="regPos">守備位置（任意）</label>
+          <input id="regPos" type="text" placeholder="例：投手" autocomplete="off">
+        </div>
+      </div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn primary" id="regSave" type="button">＋ この選手を登録して選ぶ</button>
+        <button class="btn hidden" id="regCancel" type="button">編集をやめる</button>
+      </div>
+      <button class="sole-btn" id="soleImport" type="button">⚾ ソールフレンズ20名をワンタップで一括登録<small>背番号・投打・守備位置つき。登録済みの選手は重複しません</small></button>
+      <p class="cand-head" id="candHead">ソールフレンズの候補（タップで1人だけ登録して選ぶ）</p>
+      <div class="cand-grid" id="candGrid"></div>
+      <div id="regStatus" aria-live="polite"></div>
+      <div class="tag-head"><strong>登録済みの選手 <span id="regCount"></span></strong></div>
+      <div class="reg-list" id="regList"></div>
+      <p class="note" id="regEmpty">まだ選手が登録されていません。上のフォームか、ソールフレンズの一括登録から始めてください。登録しなくても今までどおり使えます（その場合は「選手未選択（共通）」として保存されます）。</p>
+    </div>
     <p class="note"><strong>正直な注意：</strong>動画ファイル自体は保存されません（ブラウザの制限です）。呼び出したあと、同じ動画を選び直してください。YouTubeのタグは、呼び出し時に自動で読み込み直します。端末を変えると保存は引き継がれないので、大事な記録は下のJSON書き出しでバックアップしてください。</p>
     <div class="form-grid" style="margin-top:12px">
       <div class="field">
@@ -1083,23 +1797,41 @@
 <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
   <button type="button" role="tab" data-tab="compare" aria-selected="false"><span class="ticon" aria-hidden="true">⚖️</span>比較</button>
   <button type="button" role="tab" data-tab="tagging" aria-selected="true"><span class="ticon" aria-hidden="true">🏷️</span>タギング</button>
+  <button type="button" role="tab" data-tab="analysis" aria-selected="false"><span class="ticon" aria-hidden="true">📊</span>映像分析</button>
   <button type="button" role="tab" data-tab="draw" aria-selected="false"><span class="ticon" aria-hidden="true">✏️</span>描画</button>
   <button type="button" role="tab" data-tab="measure" aria-selected="false"><span class="ticon" aria-hidden="true">📐</span>計測</button>
   <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">💾</span>保存</button>
 </nav>
 
-<!-- デカくディレイ＋ライブ：ライブとディレイだけを大きく。操作は遅延秒数・並び方・終了だけ -->
-<div id="bigMode" hidden role="dialog" aria-label="デカくディレイとライブ">
+<!-- 専用画面：ライブだけ（1画面）／ディレイだけ（1画面）／ライブ＋ディレイ（2画面） -->
+<div id="bigMode" hidden role="dialog" aria-label="専用画面" tabindex="-1">
   <div class="big-panes">
-    <div class="big-pane">
+    <div class="big-pane" id="bigLivePane">
       <video id="bigLiveVideo" playsinline webkit-playsinline muted autoplay></video>
-      <span class="big-label live">● ライブ</span>
+      <span class="big-label live" id="bigLiveLabel">● ライブ</span>
       <div class="big-empty" id="bigLiveEmpty">カメラを起動しています…</div>
     </div>
-    <div class="big-pane">
+    <div class="big-pane" id="bigDelayPane">
       <canvas id="bigDelayCanvas" width="960" height="540" aria-label="遅延再生の映像（大きく表示）"></canvas>
       <span class="big-label delay" id="bigDelayLabel">⏪ ディレイ</span>
       <div class="big-empty" id="bigDelayEmpty">ディレイ準備中…</div>
+      <div class="big-countdown" id="bigCountdown" hidden aria-live="polite">
+        <span class="big-count-num" id="bigCountNum"></span>
+        <span class="big-count-text" id="bigCountText"></span>
+      </div>
+    </div>
+  </div>
+  <div class="big-tag" id="bigTagPanel">
+    <div class="big-tag-head">
+      <span class="big-tag-title">⚾ 球種タグ</span>
+      <span id="bigTagStatus" aria-live="polite"></span>
+      <button type="button" id="bigStopTag">■ 停止してタギングへ</button>
+    </div>
+    <div class="big-pitch-btns" id="bigPitchBtns" role="group" aria-label="球種でタグを付ける"></div>
+    <div id="bigTagConfirm" aria-live="polite" hidden></div>
+    <div class="big-result-wrap" id="bigResultWrap" hidden>
+      <p class="big-result-head" id="bigResultHead">続けて結果を押すと「球種・結果」に合体します</p>
+      <div class="big-result-btns" id="bigResultBtns" role="group" aria-label="結果でタグを合体させる"></div>
     </div>
   </div>
   <div class="big-bar">
@@ -1507,11 +2239,17 @@ if(parseFloat(secStr)<10) secStr="0"+secStr;
 return (m<10?"0":"")+m+":"+secStr;
 }
 function fmtSec(v){ return (v%1===0?String(v):v.toFixed(1))+"秒";}
+/* タグごとにデュレーションを持てる（ディレイタグは遅延秒数と同じ長さ）。
+   持っていないタグは今の設定（durPre/durPost）を使う */
+function tagPre(tag){ return typeof tag.durPre==="number"?tag.durPre:durPre;}
+function tagPost(tag){ return typeof tag.durPost==="number"?tag.durPost:durPost;}
 function rangeFor(tag){
-var start=Math.max(0,tag.time-durPre);
-var end=tag.time+durPost;
+/* 動画の先頭・末尾でも合計の長さ（デュレーション）を保つよう、前後にずらす */
+var len=tagPre(tag)+tagPost(tag);
+var start=Math.max(0,tag.time-tagPre(tag));
+var end=start+len;
 var dur=loaded("A")?getDur("A"):(cam.duration>0?cam.duration:SAMPLE_LEN);
-if(dur>0) end=Math.min(end,dur);
+if(dur>0&&end>dur){ end=dur; start=Math.max(0,end-len);}
 // 見本アニメーションは末尾で0に戻るので、終了時刻に届くよう少し手前で止める
 if(!loaded("A")&&cam.duration<=0&&end>=SAMPLE_LEN) end=SAMPLE_LEN-0.01;
 if(end<=start) end=start+0.1;
@@ -1588,6 +2326,7 @@ function setDur(pre,post){
 durPre=clamp(Math.round(pre*2)/2,0,30);
 durPost=clamp(Math.round(post*2)/2,0,30);
 updateDurUI();
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 lastTrackDur=-1; /* タグの範囲バーも置き直す */
 requestFrame();
 }
@@ -1782,7 +2521,7 @@ $("pendingText").textContent="「"+tag.pitch+"」（"+fmtClock(tag.time)+"）を
 function tagLink(tag){
 if(!tag.ytId||!/^[A-Za-z0-9_-]{11}$/.test(tag.ytId)) return "";
 // リンクは切り出し範囲の開始時刻（タグのdurPre秒前）から始まる
-return "https://youtu.be/"+tag.ytId+"?t="+Math.floor(Math.max(0,tag.ytTime-durPre));
+return "https://youtu.be/"+tag.ytId+"?t="+Math.floor(Math.max(0,tag.ytTime-tagPre(tag)));
 }
 function makeTagButton(def,onClick){
 var b=document.createElement("button");
@@ -1820,6 +2559,7 @@ renderPending();
 }
 function addPitchTag(pitch){
 var tag=addTag(pitch,{pitch:pitch});
+if(!tag) return;
 pendingTagId=tag.id;
 $("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました。続けて結果を押すと合体します。";
 renderTags();
@@ -1842,8 +2582,27 @@ label=(label||"").trim();
 if(!label) return null;
 opts=opts||{};
 var recordingNow=cam.mode==="recording";
-var timeA=recordingNow?camElapsed():(loaded("A")?getT("A"):sampleT);
-var tag={id:tagSeq++,label:label,pitch:opts.pitch||null,result:opts.result||null,time:timeA,mode:sport,ytId:null,ytTime:timeA,src:recordingNow?"camera":null};
+var timeA;
+if(typeof opts.time==="number"){
+timeA=Math.max(0,opts.time);
+}else if(recordingNow&&typeof shootMode!=="undefined"&&shootMode==="delay"&&typeof delay!=="undefined"&&delay.on){
+/* 撮影画面でディレイ表示中：見えているのは遅延秒数前の映像なので、その分を引く */
+timeA=camElapsed()-delay.sec;
+if(timeA<0){
+$("tagStatus").textContent="今見えている映像は録画開始前のものなので、まだタグを付けられません。あと約"+Math.ceil(-timeA)+"秒待ってから押してください。";
+return null;
+}
+if(opts.pitch&&typeof opts.durPre!=="number"){
+opts.durPre=delay.sec/2; opts.durPost=delay.sec/2; opts.delaySec=delay.sec;
+setDur(delay.sec/2,delay.sec/2);
+}
+}else{
+timeA=recordingNow?camElapsed():(loaded("A")?getT("A"):sampleT);
+}
+var tag={id:tagSeq++,label:label,pitch:opts.pitch||null,result:opts.result||null,time:timeA,mode:sport,ytId:null,ytTime:timeA,src:recordingNow?"camera":null,
+durPre:typeof opts.durPre==="number"?opts.durPre:null,durPost:typeof opts.durPost==="number"?opts.durPost:null,
+delaySec:typeof opts.delaySec==="number"?opts.delaySec:null,
+note:typeof opts.note==="string"&&opts.note?opts.note.slice(0,300):null};
 if(recordingNow){ if(navigator.vibrate) navigator.vibrate(30);}
 else if(ytA){ tag.ytId=ytA.id; tag.ytTime=timeA;}
 else if(cam.inA&&loaded("A")){ tag.src="camera";}
@@ -1878,7 +2637,7 @@ if(!tags.length) return "";
 var sorted=filteredTags();
 if(!sorted.length) return "";
 var lines=["フォーム比較 タグ一覧"+(tagFilter==="all"?"":tagFilter==="none"?"（球種なしのみ）":"（"+tagFilter+"のみ）"),
-"デュレーション（切り出し範囲）：タグの"+fmtSec(durPre)+"前〜"+fmtSec(durPost)+"後（合計"+fmtSec(durPre+durPost)+"）"];
+"デュレーション（切り出し範囲）：各タグの行に表示（ディレイで付けたタグは遅延秒数と同じ長さ）"];
 var seen={};
 sorted.forEach(function(tag){
 if(tag.ytId&&!seen[tag.ytId]){
@@ -1891,7 +2650,7 @@ if(sorted.some(function(tag){ return tag.src==="camera";})){
 lines.push("動画：撮影した動画"+(cam.fileName?"（"+cam.fileName+"）":"")+" ※時刻は録画開始から");
 }
 sorted.forEach(function(tag){
-var line=fmtClock(tag.time)+" "+tag.label+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag);
+var line=fmtClock(tag.time)+" "+tag.label+"（"+(tag.mode==="bat"?"打撃":"投球")+"）範囲 "+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒で記録":"")+"）"+(tag.note?"　📝"+tag.note:"");
 var link=tagLink(tag);
 if(link) line+=" "+link+"（範囲の開始から再生）";
 lines.push(line);
@@ -1933,7 +2692,8 @@ var link=tagLink(tag);
 jump.innerHTML='<span class="tt">'+fmtClock(tag.time)+"</span>"+
 (tag.pitch?'<span class="pitch-name">'+escapeHtml(tag.pitch)+"</span>"+(tag.result?"・"+escapeHtml(tag.result):""):escapeHtml(tag.label))+
 '<span class="md">'+(tag.mode==="bat"?"打撃":"投球")+"</span>"+
-'<span class="rng">✂ 範囲 '+rangeText(tag)+"（前"+fmtSec(durPre)+"・後"+fmtSec(durPost)+"）</span>"+
+'<span class="rng">✂ 範囲 '+rangeText(tag)+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+(tag.delaySec?"／ディレイ"+tag.delaySec+"秒":"")+"）</span>"+
+(tag.note?'<span class="rng">📝 '+escapeHtml(tag.note)+"</span>":"")+
 (link?"<small>"+escapeHtml(link)+"（範囲の開始から再生）</small>":tag.src==="camera"?"<small>撮影した動画 ・ タップでこの場面へジャンプ</small>":"<small>タップでこの場面へジャンプ</small>");
 jump.addEventListener("click",function(){ jumpToTag(tag);});
 li.appendChild(jump);
@@ -1995,6 +2755,7 @@ list.appendChild(li);
 $("tagExport").value=exportText();
 renderTagTrack(sorted);
 renderPending();
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 }
 function renderTagTrack(sorted){
 var track=$("tagTrack");
@@ -2083,7 +2844,7 @@ function setCamMode(mode){
 cam.mode=mode;
 var show=function(id,on){ $(id).hidden=!on;};
 show("camStart",mode==="idle");
-show("camRec",mode==="live");
+show("camRec",mode==="live"&&!!window.MediaRecorder);
 show("camStop",mode==="recording");
 show("camFlip",mode==="live");
 show("camOff",mode==="live");
@@ -2095,7 +2856,7 @@ $("camEmpty").style.display=mode==="idle"?"flex":"none";
 $("camBadge").classList.toggle("on",mode==="recording");
 $("camLiveBadge").classList.toggle("on",mode==="live");
 $("camVideo").controls=mode==="playback";
-$("camView").classList.toggle("sticky-on",mode!=="idle");
+$("shootView").classList.toggle("sticky-on",mode!=="idle");
 }
 function camCanShare(){
 try{
@@ -2137,10 +2898,6 @@ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
 setCamStatus("<strong>このブラウザではページ内のカメラ撮影が使えません。</strong>下の「カメラアプリで撮って読み込む」から撮影した動画を選ぶと、再生しながらタグ付けできます。iPhoneのスローモーション（240fps）で撮った動画なら、コマ送り確認にも使えます。");
 return;
 }
-if(!window.MediaRecorder){
-setCamStatus("<strong>このブラウザではページ内の録画が使えません。</strong>下の「カメラアプリで撮って読み込む」から撮影した動画を選ぶと、再生しながらタグ付けできます。");
-return;
-}
 pauseAll();
 stopCamStream();
 $("camStart").disabled=true; $("camRetake").disabled=true;
@@ -2162,8 +2919,11 @@ v.classList.toggle("mirror",facing==="user"||(!facing&&cam.facing==="user"));
 var p=v.play(); if(p&&p.catch) p.catch(function(){});
 $("camStart").disabled=false; $("camRetake").disabled=false;
 setCamMode("live");
-setCamStatus("カメラ映像が出ました。画角を合わせて <strong>「● 録画開始」</strong> を押してください。"+
-"録画中はこの映像が画面上部に残るので、下の球種・結果・局面ボタンを押すと、録画開始からの時刻でタグが付きます。"+
+setCamStatus("カメラ映像が出ました。"+
+(window.MediaRecorder
+?"画角を合わせて <strong>「● 録画開始」</strong> を押してください。"+
+"録画中はこの映像が画面上部に残るので、下の球種・結果・局面ボタンを押すと、録画開始からの時刻でタグが付きます。"
+:"<strong>このブラウザではページ内の録画が使えません</strong>が、ライブ映像と遅延再生（ディレイ）はそのまま使えます。")+
 "ブラウザ撮影は通常速度です（240fpsスローはカメラアプリで撮って読み込んでください）。");
 }).catch(function(err){
 var name=err&&err.name;
@@ -2632,6 +3392,8 @@ var JOINTS=["頭","右肩","右肘","右手首","左肩","左肘","左手首","�
 var SKEL_BONES=[[0,1],[1,2],[2,3],[1,4],[4,5],[5,6],[1,7],[4,7],[7,8],[8,9],[7,10],[10,11]];
 var joints=new Array(JOINTS.length).fill(null);
 var skelSvg=$("skelSvg"),dragJoint=-1;
+/* 骨組みの見た目：初期値は小さめ・細め（映像を隠さない）。スライダーで調整 */
+var skelStyle={joint:4.5,line:1.8};
 var SVGNS="http://www.w3.org/2000/svg";
 
 function angleAt(a,b,c){
@@ -2658,16 +3420,28 @@ skelSvg.appendChild(line);
 joints.forEach(function(p,i){
 if(!p) return;
 var c=document.createElementNS(SVGNS,"circle");
-c.setAttribute("cx",p.x*w); c.setAttribute("cy",p.y*h); c.setAttribute("r",13);
+c.setAttribute("cx",p.x*w); c.setAttribute("cy",p.y*h); c.setAttribute("r",skelStyle.joint);
 c.setAttribute("class","joint"); c.dataset.index=i;
 skelSvg.appendChild(c);
 var t=document.createElementNS(SVGNS,"text");
-t.setAttribute("x",p.x*w+16); t.setAttribute("y",p.y*h+4);
+t.setAttribute("x",p.x*w+skelStyle.joint+4); t.setAttribute("y",p.y*h+3);
 t.setAttribute("class","jlabel"); t.textContent=JOINTS[i];
 skelSvg.appendChild(t);
 });
 updateAngles(); updateSkelGuide();
 }
+function applySkelStyle(){
+skelSvg.style.setProperty("--skel-line",skelStyle.line+"px");
+$("skelJointOut").textContent=skelStyle.joint<=3.5?"極小":skelStyle.joint<=5.5?"小さめ":skelStyle.joint<=8?"ふつう":"大きめ";
+$("skelLineOut").textContent=skelStyle.line<=1.4?"極細":skelStyle.line<=2.2?"細め":skelStyle.line<=3.2?"ふつう":"太め";
+renderSkel();
+}
+$("skelJointSize").addEventListener("input",function(){
+skelStyle.joint=parseFloat(this.value); applySkelStyle();
+});
+$("skelLineSize").addEventListener("input",function(){
+skelStyle.line=parseFloat(this.value); applySkelStyle();
+});
 function updateAngles(){
 var defs=[["右肘",1,2,3],["左肘",4,5,6],["右膝",7,8,9],["左膝",7,10,11],["右肩",7,1,2],["左肩",7,4,5]];
 var html="";
@@ -2932,7 +3706,9 @@ var t=SPORT_TEXT[s];
 $("noteA").textContent=t.noteA; $("noteB").textContent=t.noteB;
 renderTagButtons();
 renderChecks();
+if(typeof anaRenderDiffs==="function") anaRenderDiffs(true);
 requestFrame();
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 }
 $("sportPitch").addEventListener("click",function(){ setSport("pitch");});
 $("sportBat").addEventListener("click",function(){ setSport("bat");});
@@ -2962,6 +3738,9 @@ document.querySelectorAll(".tab-panel[data-panel]").forEach(function(p){
 p.hidden=p.dataset.panel!==name;
 });
 applyViewMode();
+document.body.dataset.tab=name;
+if(name==="analysis"){ if(typeof anaOnEnter==="function") anaOnEnter();}
+else if(typeof anaOnLeave==="function") anaOnLeave();
 if(name==="tagging") renderTags();
 if(name==="save"&&typeof renderPlayers==="function"){ ensurePlayers(); renderPlayers(); refreshExpSources();}
 window.scrollTo(0,0);
@@ -2982,12 +3761,17 @@ target.scrollIntoView({behavior:"smooth",block:"start"});
 });
 /* ---------- 遅延再生（カメラ映像を遅らせて再生） ---------- */
 var delay={on:false,sec:10,queue:[],timer:null,firstAt:0,shownAt:0,capCanvas:document.createElement("canvas"),busy:false};
+/* フレームを溜める秒数。映像分析でスロー再生中は、遅れが増える分だけ長く溜める */
+function delayRetainSec(){
+var slow=(typeof ana!=="undefined"&&ana&&ana.speed<1&&
+typeof currentTab!=="undefined"&&currentTab==="analysis");
+return slow?50:delay.sec+2;
+}
 function setDelayStatus(html){ $("delayStatus").innerHTML=html; }
 function delayStop(msg){
 delay.on=false; delay.queue=[]; delay.firstAt=0; delay.shownAt=0;
 if(delay.timer){ clearInterval(delay.timer); delay.timer=null;}
 $("delayToggle").textContent="⏪ 遅延再生を始める";
-$("delayFull").hidden=true;
 $("delayBadge").classList.remove("on");
 $("delayEmpty").style.display="flex";
 var c=$("delayCanvas"),ctx=c.getContext("2d");
@@ -3017,7 +3801,7 @@ delay.busy=false;
 if(!delay.on||!blob) return;
 delay.queue.push({t:capturedAt,blob:blob});
 delay.queue.sort(function(a,b){ return a.t-b.t;});
-var cap=delay.sec*16+32;
+var cap=Math.round(delayRetainSec()*16)+32;
 while(delay.queue.length>cap) delay.queue.shift();
 },"image/jpeg",0.62);
 }else delay.busy=false;
@@ -3030,7 +3814,8 @@ if(delay.queue[i].t<=target) frame=delay.queue[i]; else break;
 }
 if(frame&&frame.t!==delay.shownAt){
 delay.shownAt=frame.t;
-while(delay.queue.length&&delay.queue[0].t<frame.t) delay.queue.shift();
+/* 表示済みフレームもすぐ捨てない（映像分析のスロー再生が後から読むため。
+   古い分は取り込み時の上限で捨てる） */
 var showBlob=frame.blob;
 var drawIt=function(bmp,w,h){
 if(!delay.on) return;
@@ -3065,7 +3850,6 @@ $("delayBadge").textContent="⏪ カメラの起動待ち…";
 function delayStart(){
 delay.on=true; delay.queue=[]; delay.firstAt=0; delay.shownAt=0;
 $("delayToggle").textContent="■ 遅延再生を止める";
-$("delayFull").hidden=false;
 if(delay.timer) clearInterval(delay.timer);
 delay.timer=setInterval(delayTick,66);
 if(cam.mode!=="live"&&cam.mode!=="recording"){
@@ -3082,41 +3866,245 @@ document.querySelectorAll("[data-delay-sec]").forEach(function(b){
 b.setAttribute("aria-pressed",String(b===btn));
 });
 if(delay.on){
-delay.queue=[]; delay.firstAt=0; delay.shownAt=0;
-setDelayStatus("遅延を"+delay.sec+"秒に変えました。約"+delay.sec+"秒後から再生が始まります。");
+/* 溜めた映像は捨てない。短くすればすぐ切り替わり、長くしても足りない分だけ待つ */
+delay.shownAt=0;
+if(delay.queue.length) delay.firstAt=delay.queue[0].t;
+var target=performance.now()-delay.sec*1000, hasFrame=false;
+for(var qi=0;qi<delay.queue.length;qi++){ if(delay.queue[qi].t<=target){ hasFrame=true; break; } }
+if(hasFrame){
+setDelayStatus("<span class=\"ok\">遅延を"+delay.sec+"秒に変えました。</span>すぐに"+delay.sec+"秒前の映像に切り替わります。");
+}else{
+var waitSec=delay.firstAt?Math.max(1,Math.ceil(delay.sec-(performance.now()-delay.firstAt)/1000)):delay.sec;
+setDelayStatus("遅延を"+delay.sec+"秒に変えました。約"+waitSec+"秒後から再生が始まります。");
+}
 }else{
 setDelayStatus("遅延は"+delay.sec+"秒に設定しました。「遅延再生を始める」を押してください。");
 }
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
 });
 });
 $("delayToggle").addEventListener("click",function(){
 if(delay.on) delayStop("遅延再生を止めました。");
 else delayStart();
 });
-$("delayFull").addEventListener("click",function(){
-var el=$("delayView");
-if(el.requestFullscreen) el.requestFullscreen().catch(function(){});
-else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-else setDelayStatus("この端末では全画面表示が使えませんでした。iPadを横向きにすると大きく見られます。");
-});
 
-/* ---------- デカくディレイ＋ライブ ----------
-   ライブ映像とディレイ映像だけを全画面に近く大きく表示する。
+/* ---------- 撮影画面：映像は1画面だけ（ライブ／ディレイ切替） ----------
+   同じ1画面の中身だけが切り替わる。2画面並ぶ表示は撮影画面にはない。
+   ディレイに切り替えると遅延再生を自動で始め、ライブに戻しても
+   ディレイは裏で溜め続けるので、戻したときにすぐ遅れた映像が出る。 */
+var shootMode="live";
+function setShootMode(mode){
+shootMode=mode;
+$("shootView").dataset.shoot=mode;
+$("shootLiveBtn").setAttribute("aria-pressed",String(mode==="live"));
+$("shootDelayBtn").setAttribute("aria-pressed",String(mode==="delay"));
+if(mode==="delay"){
+$("shootNote").textContent="今は「ディレイ」を表示中です。録画中に下の球種ボタンを押すと、遅延秒数を引いた時刻でタグが付きます（範囲は遅延秒数と同じ長さ）。";
+if(cam.mode==="playback") $("shootNote").textContent="録画した動画の再生中はディレイは使えません。「ライブ」に戻すと再生画面が出ます。カメラを起動するとディレイが使えます。";
+else if(!delay.on) delayStart();
+}else{
+$("shootNote").textContent="今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。";
+if(cam.mode==="idle"&&!$("camStart").disabled) startCamera();
+}
+}
+$("shootLiveBtn").addEventListener("click",function(){ setShootMode("live");});
+$("shootDelayBtn").addEventListener("click",function(){ setShootMode("delay");});
+
+/* ---------- 専用画面：ライブだけ／ディレイだけ／ライブ＋ディレイ ----------
+   ライブだけ＝ライブ映像1画面だけ（操作は終了のみ）。
+   ディレイだけ＝遅れた映像1画面だけ（操作は遅延秒数と終了のみ、ライブは出さない）。
+   ライブ＋ディレイ＝2画面（操作は遅延秒数・並び方・終了）。
+   ディレイ画面では球種タギングだけを出し（録画は自動開始）、開いたらすぐ自動で始める。
    映像は既存のカメラ（cam.stream）と遅延canvasをそのまま映すので、
-   録画・タギング側の状態には触れない。操作は遅延秒数・並び方・終了だけ。 */
-var bigMode={on:false,layout:"side",manual:false,raf:null,wakeLock:null,
-lastLabel:"",lastLiveEmpty:"",lastDelayEmpty:"",lastSec:0};
+   録画・タギング側の状態には触れない。 */
+var bigMode={on:false,kind:"both",layout:"side",manual:false,raf:null,wakeLock:null,returnFocus:null,
+lastLabel:"",lastLiveLabel:"",lastLiveEmpty:"",lastDelayEmpty:"",lastSec:0,lastCount:-1};
 function setBigLayout(layout,manual){
 bigMode.layout=layout;
 if(manual) bigMode.manual=true;
 $("bigMode").classList.toggle("layout-stack",layout==="stack");
 $("bigLayoutToggle").textContent=layout==="side"?"⇅ 上下に並べる":"⇄ 左右に並べる";
 }
+
+/* ---------- ディレイ見返し中の球種タギング ----------
+   ディレイで見えているのは「遅延秒数前」の映像なので、
+   タグ時刻＝録画経過時間－遅延秒数 で記録する。
+   デュレーション（切り出し範囲）は遅延秒数と同じ長さに自動設定し、
+   タグ時刻を中心に 前＝遅延秒数の半分・後＝遅延秒数の半分 にする。
+   録画が始まっていない場合は、カメラが起動したら自動で録画を始める
+   （そうしないと、見返している映像が録画に残らないため）。 */
+function delayFrameReady(){
+return delay.on&&$("delayEmpty").style.display==="none";
+}
+function syncDelayDuration(){
+setDur(delay.sec/2,delay.sec/2);
+}
+function showBigConfirm(html){
+var box=$("bigTagConfirm");
+box.innerHTML=html;
+box.hidden=!html;
+}
+function bigTagWaitReason(){
+if(!window.MediaRecorder) return "この端末・ブラウザでは録画が使えないため、タグは付けられません（ディレイ表示だけ使えます）。";
+if(cam.mode!=="recording"){
+if(cam.mode==="live") return "録画を自動で始めています。少し待ってから押してください。";
+return "カメラの起動待ちです。許可すると録画が自動で始まります。";
+}
+if(!delayFrameReady()) return "ディレイ映像の準備中です。映像が流れ始めてから押してください。";
+if(camElapsed()-delay.sec<0){
+return "今見えている映像は録画開始前のものなので、まだタグを付けられません。あと約"+
+Math.ceil(delay.sec-camElapsed())+"秒待ってから押してください。";
+}
+return "";
+}
+function addBigPitchTag(pitch){
+var reason=bigTagWaitReason();
+if(reason){
+if(cam.mode==="live"&&window.MediaRecorder) startRecording();
+else if(cam.mode==="idle"||cam.mode==="playback"){
+if(!delay.on) delayStart(); else if(!$("camStart").disabled) startCamera();
+}
+showBigConfirm("⚠ "+escapeHtml(reason));
+updateBigTagUI(true);
+return;
+}
+syncDelayDuration();
+var tagTime=camElapsed()-delay.sec;
+var tag=addTag(pitch,{pitch:pitch,time:tagTime,
+durPre:delay.sec/2,durPost:delay.sec/2,delaySec:delay.sec});
+if(!tag) return;
+pendingTagId=tag.id;
+var camCount=tags.filter(function(t){ return t.src==="camera";}).length;
+showBigConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました"+
+"（前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"／合計"+fmtSec(delay.sec)+"）"+
+"　この録画のタグ "+camCount+"件。続けて結果を押すと合体します。");
+$("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました（ディレイ"+delay.sec+"秒・前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"）。";
+renderTags();
+updateBigTagUI(true);
+}
+function addBigResultTag(result){
+var tag=pendingTag();
+if(!tag||tag.result){ updateBigTagUI(true); return;}
+tag.result=result;
+tag.label=tag.pitch+"・"+result;
+pendingTagId=null;
+if(navigator.vibrate) navigator.vibrate(30);
+showBigConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(tag.label)+"」として記録しました"+
+"（前"+fmtSec(tagPre(tag))+"・後"+fmtSec(tagPost(tag))+"／合計"+fmtSec(tagPre(tag)+tagPost(tag))+"）。");
+$("tagStatus").textContent=fmtClock(tag.time)+"「"+tag.label+"」として記録しました。";
+renderTags();
+updateBigTagUI(true);
+}
+function renderBigTagButtons(){
+var pitchBox=$("bigPitchBtns"); pitchBox.innerHTML="";
+PITCH_TYPES.forEach(function(def){
+var b=makeTagButton(def,function(){ addBigPitchTag(def[0]);});
+b.dataset.bigPitch=def[0];
+b.setAttribute("aria-pressed","false");
+pitchBox.appendChild(b);
+});
+var resBox=$("bigResultBtns"); resBox.innerHTML="";
+TAG_DEFS.pitch.forEach(function(def){
+resBox.appendChild(makeTagButton(def,function(){ addBigResultTag(def[0]);}));
+});
+var done=document.createElement("button");
+done.type="button"; done.className="big-result-sub"; done.textContent="球種だけで確定";
+done.addEventListener("click",function(){
+var tag=pendingTag(); pendingTagId=null;
+if(tag) showBigConfirm("✓ 「"+escapeHtml(tag.pitch)+"」だけで確定しました（"+fmtClock(tag.time)+"）。");
+renderTags(); updateBigTagUI(true);
+});
+resBox.appendChild(done);
+var cancel=document.createElement("button");
+cancel.type="button"; cancel.className="big-result-sub"; cancel.textContent="取り消す";
+cancel.addEventListener("click",function(){
+var tag=pendingTag(); pendingTagId=null;
+if(tag){
+tags=tags.filter(function(t){ return t.id!==tag.id;});
+showBigConfirm("「"+escapeHtml(tag.pitch)+"」のタグを取り消しました。");
+}
+renderTags(); updateBigTagUI(true);
+});
+resBox.appendChild(cancel);
+}
+var bigTagSig="";
+function updateBigTagUI(force){
+if(!bigMode.on||bigMode.kind==="live") return;
+var half=fmtSec(delay.sec/2);
+var status;
+if(!window.MediaRecorder){
+status="この端末では録画が使えないため、タグは付けられません（ディレイ表示のみ）。";
+}else if(cam.mode==="recording"){
+var elapsed=camElapsed(),tagTime=elapsed-delay.sec;
+if(!delayFrameReady()){
+var remain=delay.firstAt?Math.max(1,Math.ceil(delay.sec-(performance.now()-delay.firstAt)/1000)):delay.sec;
+status='<span class="rec-on">● 録画中 '+fmtRec(elapsed)+'</span>／ディレイ映像はあと約'+remain+'秒で始まります。映像が出たら球種を押してください。';
+}else if(tagTime<0){
+status='<span class="rec-on">● 録画中 '+fmtRec(elapsed)+'</span>／今の映像は録画開始前のものです。あと約'+Math.ceil(-tagTime)+'秒でタグ付けできるようになります。';
+}else{
+status='<span class="rec-on">● 録画中 '+fmtRec(elapsed)+'</span>／見えているのは<b>'+delay.sec+'秒前</b>の映像 → 押すと <b>'+fmtClock(tagTime)+'</b> にタグ（前'+half+'・後'+half+'／合計'+fmtSec(delay.sec)+'）';
+}
+}else if(cam.mode==="live"){
+status="カメラ起動済み。録画を自動で始めます…（前"+half+"・後"+half+"／合計"+fmtSec(delay.sec)+"）";
+}else{
+status=($("camStart").disabled
+?"カメラ起動中…許可すると録画が自動で始まります"
+:"カメラが起動していません。映像の部分をタップすると再起動します")+"（前"+half+"・後"+half+"／合計"+fmtSec(delay.sec)+"）";
+}
+var tag=pendingTag();
+var sig=status+"|"+cam.mode+"|"+(tag?tag.id:"")+"|"+delay.sec;
+if(!force&&sig===bigTagSig) return;
+bigTagSig=sig;
+$("bigTagStatus").innerHTML=status;
+var ready=!bigTagWaitReason();
+document.querySelectorAll("#bigPitchBtns button").forEach(function(b){
+b.classList.toggle("not-ready",!ready);
+b.setAttribute("aria-pressed",String(!!tag&&b.dataset.bigPitch===tag.pitch));
+});
+$("bigResultWrap").hidden=!tag;
+if(tag){
+$("bigResultHead").textContent="「"+tag.pitch+"」（"+fmtClock(tag.time)+"）— 続けて結果を押すと「球種・結果」に合体します";
+}
+var stopBtn=$("bigStopTag");
+if(cam.mode==="recording"){
+stopBtn.disabled=false;
+stopBtn.textContent="■ 停止してタギングへ";
+}else if(cam.mode==="live"&&window.MediaRecorder){
+stopBtn.disabled=false;
+stopBtn.textContent="● 録画開始";
+}else{
+stopBtn.disabled=true;
+stopBtn.textContent="■ 停止してタギングへ";
+}
+}
+$("bigStopTag").addEventListener("click",function(){
+if(cam.mode==="live"&&window.MediaRecorder){
+bigMode.autoRecTried=true;
+startRecording();
+showBigConfirm("録画を始めました。ディレイ映像が出たら、見返しながら球種を押してください。");
+updateBigTagUI(true);
+return;
+}
+if(cam.mode!=="recording") return;
+var camCount=tags.filter(function(t){ return t.src==="camera";}).length;
+stopRecording();
+exitBigMode();
+setTab("tagging");
+$("tagStatus").textContent="録画を止めました（撮影タグ "+camCount+"件）。下のタグ一覧をタップするとその場面へジャンプし、「この範囲を再生」でデュレーションの範囲だけを再生できます。";
+setTimeout(function(){
+var head=document.querySelector(".tag-head");
+if(head) head.scrollIntoView({behavior:"smooth",block:"start"});
+},80);
+});
+renderBigTagButtons();
 function bigTick(){
 if(!bigMode.on) return;
-/* ライブ：カメラのストリームをそのまま映す（起動が遅れても拾う） */
+/* ライブ：カメラのストリームをそのまま映す（起動が遅れても拾う）。
+   ディレイだけのときはライブ映像を一切映さない。 */
 var lv=$("bigLiveVideo");
-if(cam.stream){
+if(bigMode.kind==="delay"){
+if(lv.srcObject) lv.srcObject=null;
+}else if(cam.stream){
 if(lv.srcObject!==cam.stream){
 lv.srcObject=cam.stream;
 var p=lv.play(); if(p&&p.catch) p.catch(function(){});
@@ -3127,10 +4115,25 @@ $("bigLiveEmpty").hidden=true;
 if(lv.srcObject) lv.srcObject=null;
 $("bigLiveEmpty").hidden=false;
 var liveMsg=$("camStatus").textContent.replace(/下の「カメラアプリ/g,"元の画面の「カメラアプリ");
+if((cam.mode==="idle"||cam.mode==="playback")&&!$("camStart").disabled){
+liveMsg+="（この画面をタップすると、もう一度カメラを起動します）";
+}
 if(liveMsg!==bigMode.lastLiveEmpty){ bigMode.lastLiveEmpty=liveMsg; $("bigLiveEmpty").textContent=liveMsg;}
 }
-/* ディレイ：遅延canvasの絵を大きく映す */
-var label="⏪ ディレイ（"+delay.sec+"秒遅れ）";
+var liveLabel=(bigMode.kind==="live"?"● ライブだけ":"● ライブ")+(cam.mode==="recording"?"（録画中）":"");
+if(liveLabel!==bigMode.lastLiveLabel){ bigMode.lastLiveLabel=liveLabel; $("bigLiveLabel").textContent=liveLabel;}
+/* ディレイ画面では、カメラが起動したら録画を自動で始める（1回だけ試す） */
+if(bigMode.kind!=="live"&&cam.mode==="live"&&window.MediaRecorder&&!bigMode.autoRecTried){
+bigMode.autoRecTried=true;
+startRecording();
+}
+updateBigTagUI(false);
+/* ディレイ：遅延canvasの絵を大きく映す（ライブだけのときは映さない） */
+if(bigMode.kind==="live"){
+if(delay.sec!==bigMode.lastSec) bigMode.lastSec=delay.sec;
+return;
+}
+var label=(bigMode.kind==="delay"?"⏪ ディレイだけ ":"⏪ ディレイ ")+delay.sec+"秒遅れ";
 if(label!==bigMode.lastLabel){ bigMode.lastLabel=label; $("bigDelayLabel").textContent=label;}
 var src=$("delayCanvas"),dst=$("bigDelayCanvas");
 var hasFrame=delay.on&&$("delayEmpty").style.display==="none";
@@ -3139,9 +4142,26 @@ if(hasFrame){
 if(dst.width!==src.width||dst.height!==src.height){ dst.width=src.width; dst.height=src.height;}
 dst.getContext("2d").drawImage(src,0,0);
 }else{
+var remain=0;
+if(delay.on&&delay.firstAt&&cam.stream){
+remain=Math.ceil(delay.sec-(performance.now()-delay.firstAt)/1000);
+}
+if(remain>0){
+$("bigDelayEmpty").hidden=true;
+$("bigCountdown").hidden=false;
+if(remain!==bigMode.lastCount){
+bigMode.lastCount=remain;
+$("bigCountNum").textContent=remain;
+$("bigCountText").textContent="あと"+remain+"秒で、"+delay.sec+"秒遅れの映像が始まります";
+}
+}else{
+$("bigCountdown").hidden=true;
+bigMode.lastCount=-1;
 var delayMsg=delay.on?($("delayBadge").textContent||"ディレイ準備中…"):"ディレイ準備中…";
 if(delayMsg!==bigMode.lastDelayEmpty){ bigMode.lastDelayEmpty=delayMsg; $("bigDelayEmpty").textContent=delayMsg;}
 }
+}
+if(hasFrame){ $("bigCountdown").hidden=true; bigMode.lastCount=-1; }
 /* 遅延秒数ボタンの選択状態を本体とそろえる */
 if(delay.sec!==bigMode.lastSec){
 bigMode.lastSec=delay.sec;
@@ -3155,14 +4175,38 @@ if(!bigMode.on) return;
 bigTick();
 bigMode.raf=requestAnimationFrame(bigLoop);
 }
-function enterBigMode(){
+function enterBigMode(kind){
 if(bigMode.on) return;
+if(kind!=="live"&&kind!=="delay") kind="both";
+bigMode.kind=kind;
+bigMode.autoRecTried=false;
+bigTagSig="";
+showBigConfirm("");
+if(kind!=="live") syncDelayDuration();
+bigMode.lastLabel=""; bigMode.lastLiveLabel=""; bigMode.lastCount=-1;
+var bigEl=$("bigMode");
+bigEl.classList.toggle("kind-live",kind==="live");
+bigEl.classList.toggle("kind-delay",kind==="delay");
+bigEl.setAttribute("aria-label",kind==="live"?"ライブだけ専用画面":kind==="delay"?"ディレイだけ専用画面":"ライブ＋ディレイ専用画面");
+/* 撮影画面の1画面も同じ中身にそろえておく（戻ったときに迷わない） */
+if(kind==="live"||kind==="delay"){
+shootMode=kind;
+$("shootView").dataset.shoot=kind;
+$("shootLiveBtn").setAttribute("aria-pressed",String(kind==="live"));
+$("shootDelayBtn").setAttribute("aria-pressed",String(kind==="delay"));
+$("shootNote").textContent=kind==="delay"
+?"今は「ディレイ」を表示中です。録画中に下の球種ボタンを押すと、遅延秒数を引いた時刻でタグが付きます（範囲は遅延秒数と同じ長さ）。"
+:"今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。";
+}
+bigMode.returnFocus=document.activeElement;
 bigMode.on=true;
 $("bigMode").hidden=false;
 document.body.classList.add("big-open");
-if(!bigMode.manual) setBigLayout(window.innerWidth>=window.innerHeight?"side":"stack",false);
-/* ワンタップで使えるよう、カメラとディレイを自動で始める */
-if(!delay.on) delayStart();
+if(kind==="both"&&!bigMode.manual) setBigLayout(window.innerWidth>=window.innerHeight?"side":"stack",false);
+/* ワンタップで使えるよう自動で始める。ライブだけではディレイを始めない */
+if(kind==="live"){
+if(cam.mode!=="live"&&cam.mode!=="recording") startCamera();
+}else if(!delay.on) delayStart();
 else if(cam.mode!=="live"&&cam.mode!=="recording") startCamera();
 bigTick();
 if(bigMode.raf) cancelAnimationFrame(bigMode.raf);
@@ -3178,7 +4222,7 @@ navigator.wakeLock.request("screen").then(function(lock){
 if(bigMode.on) bigMode.wakeLock=lock; else lock.release();
 }).catch(function(){});
 }
-$("bigExit").focus();
+try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
 }
 function exitBigMode(){
 if(!bigMode.on) return;
@@ -3195,9 +4239,30 @@ var ep=document.exitFullscreen(); if(ep&&ep.catch) ep.catch(function(){});
 }
 }catch(e){}
 /* カメラとディレイは止めずに元の画面へ戻る（すぐ入り直せる） */
+if(bigMode.returnFocus&&bigMode.returnFocus.focus){
+try{ bigMode.returnFocus.focus({preventScroll:true}); }catch(e){}
+bigMode.returnFocus=null;
 }
-$("bigEntryBtn").addEventListener("click",enterBigMode);
-$("delayBigBtn").addEventListener("click",enterBigMode);
+}
+$("bigLivePane").addEventListener("click",function(){
+if(!bigMode.on||bigMode.kind==="delay"||cam.stream) return;
+if(cam.mode!=="idle"&&cam.mode!=="playback") return;
+if($("camStart").disabled) return; /* 起動中は連打で止めない */
+if(bigMode.kind==="live") startCamera();
+else if(!delay.on) delayStart(); else startCamera();
+bigTick();
+});
+/* ディレイだけ／ライブ＋ディレイでカメラが止まっていたら、画面タップで再起動 */
+$("bigDelayPane").addEventListener("click",function(){
+if(!bigMode.on||bigMode.kind==="live"||cam.stream) return;
+if(cam.mode!=="idle"&&cam.mode!=="playback") return;
+if($("camStart").disabled) return;
+if(!delay.on) delayStart(); else startCamera();
+bigTick();
+});
+document.querySelectorAll("[data-big-kind]").forEach(function(btn){
+btn.addEventListener("click",function(){ enterBigMode(btn.dataset.bigKind);});
+});
 $("bigExit").addEventListener("click",exitBigMode);
 $("bigLayoutToggle").addEventListener("click",function(){
 setBigLayout(bigMode.layout==="side"?"stack":"side",true);
@@ -3207,6 +4272,8 @@ btn.addEventListener("click",function(){
 /* 本体の秒数ボタンを押して、設定・再開の処理をそのまま使う */
 var target=document.querySelector("[data-delay-sec=\""+btn.dataset.bigDelaySec+"\"]");
 if(target) target.click();
+syncDelayDuration();
+bigTagSig="";
 bigTick();
 });
 });
@@ -3222,7 +4289,7 @@ if(bigMode.on&&e.key==="Escape") exitBigMode();
 /* ---------- AI骨組み（MediaPipe Pose・使えない環境は手動へ） ----------
    重いライブラリは初期表示では一切読み込まず、「自動検出／自動追跡」
    ボタンを押したときに初めて読み込む（遅延読み込み）。 */
-var poseState={obj:null,loading:false,loadQueue:[],live:false,timer:null,busy:false,source:"A",gotAny:false};
+var poseState={obj:null,loading:false,loadQueue:[],live:false,timer:null,busy:false,source:"A",gotAny:false,target:"stage",anaSrc:null};
 function setPoseStatus(html){ $("poseStatus").innerHTML=html; }
 function poseFallback(msg){
 poseStopLive();
@@ -3302,6 +4369,7 @@ return {x:clamp(x/sr.width,0,1),y:clamp(y/sr.height,0,1)};
 }
 function onPoseResults(res){
 poseState.busy=false;
+if(poseState.target==="ana"){ if(typeof anaOnPose==="function") anaOnPose(res); return;}
 var lms=res&&res.poseLandmarks;
 if(!lms||!lms.length){
 if(!poseState.live) setPoseStatus("<strong>人が見つかりませんでした。</strong>全身が画面に入る画角で、明るい場所の動画で試してください。見つからないときは手動骨組み（上の「骨組み」ボタン）を使ってください。");
@@ -3357,6 +4425,7 @@ $("poseSrcA").setAttribute("aria-pressed","false");
 $("poseSrcB").setAttribute("aria-pressed","true");
 });
 $("poseOnce").addEventListener("click",function(){
+poseState.target="stage";
 ensurePose(function(ok){
 if(!ok){ poseFallback("AI骨組みを読み込めませんでした（ネット接続やブラウザの制限の可能性があります）。"); return;}
 setPoseStatus("自動検出しています…");
@@ -3364,6 +4433,8 @@ poseSendOnce();
 });
 });
 $("poseLive").addEventListener("click",function(){
+if(typeof anaStopAi==="function") anaStopAi();
+poseState.target="stage";
 if(poseState.live){ poseStopLive(); setPoseStatus("自動追跡を止めました。骨組みはそのまま残ります。"); return;}
 ensurePose(function(ok){
 if(!ok){ poseFallback("AI骨組みを読み込めませんでした（ネット接続やブラウザの制限の可能性があります）。"); return;}
@@ -3376,6 +4447,1161 @@ poseSendOnce();
 });
 });
 
+/* ---------- 映像分析：直前の球 vs 今の球（瞬時比較） ----------
+   ③直前の分析用。①ライブだけ／②ディレイだけの専用画面には混ぜない。
+   AI骨格は既存のMediaPipe Pose（ensurePose）を再利用し、ライブ映像と
+   ディレイ映像を交互に送って両方の骨格を取る。球種ボタンを押した瞬間
+   （ディレイで見返している投球）の骨格を「直前の球」として保存し、
+   次の投球では今の骨格と色違いで重ねて角度差を表示する。
+   位置合わせは腰中心・身長スケールで正規化。AIが使えない環境では
+   手動骨組み（描画タブ）の保存・比較にフォールバックする。 */
+var ana={on:false,ai:true,aiReady:false,aiFailed:false,timer:null,raf:null,turn:"live",
+liveSkel:null,delaySkel:null,manualSkel:null,prev:null,autoRecTried:false,
+misses:0,lastDiffText:"",diffSig:"",statusSig:"",prevSig:"",
+bestSlots:{},bestCounts:{},bestLastEval:{pitch:null,bat:null},
+bestSelMode:"link",bestSelPitch:"ストレート",lastPitchType:null,
+bestShow:true,bestDate:"",bestSig:"",bestFlashUntil:0,lastPitch:null,
+speed:1,playCursorT:0,playLastReal:0,playShownAt:0,playFrameT:0,
+playDrawToken:0,delayFrameDrawn:false,delaySkelHist:[],speedSig:""};
+var ANA_ANGLES=[["右肘",1,2,3],["左肘",4,5,6],["右肩",7,1,2],["左肩",7,4,5],
+["右膝",7,8,9],["左膝",7,10,11]];
+/* 目安の角度：文献や指導でよく言われる一般的な範囲を、このアプリの
+   測り方（画面上の角度。180°＝まっすぐ）に寄せた「目安」。
+   個人差が大きく、局面（リリース／インパクト付近）でだけ比べる。
+   体幹は垂直からの倒れの大きさ（符号は倒れる向き）で比べる。 */
+var ANA_GUIDES={
+pitch:{
+mode:"⚾ 投球の目安（リリース付近で比べます）",
+elbow:{min:140,max:170,note:"投げる側の肘を見ます。180°＝まっすぐ。リリース付近は伸びきらず、曲がりすぎもしないくらいがよく言われます。"},
+shoulder:{min:80,max:110,note:"投げる側の肩を見ます。体の横に対して腕がどれくらい開いているかで、90°前後がよく言われます。"},
+knee:{min:130,max:165,note:"踏み込んだ側の膝を見ます。180°＝まっすぐ。少し曲がった状態で受け止めるくらいが目安です。"},
+trunk:{min:15,max:45,abs:true,note:"上体が垂直からどれくらい前に倒れているかです。符号（＋／−）は倒れる向きで、大きさで比べます。"}},
+bat:{
+mode:"🏏 バッティングの目安（インパクト付近で比べます）",
+elbow:{min:100,max:170,note:"投手側の腕は伸び気味、捕手側の腕は曲がり気味になるので、幅を広く取った目安です。180°＝まっすぐ。"},
+shoulder:{min:40,max:110,note:"体に対して腕がどれくらい開いているかです。インパクト付近では腕が体の前でそろうくらいが目安です。"},
+knee:{min:130,max:175,note:"踏み込んだ側の膝を見ます。180°＝まっすぐ。インパクト付近はしっかり受け止めるくらいが目安です。"},
+trunk:{min:5,max:35,abs:true,note:"上体が垂直からどれくらい倒れているかです。符号（＋／−）は倒れる向きで、大きさで比べます。倒れすぎると頭が下がりやすくなります。"}}
+};
+function anaGuideFor(name,sportMode){
+var g=ANA_GUIDES[(sportMode||sport)==="bat"?"bat":"pitch"];
+if(name.indexOf("肘")>=0) return g.elbow;
+if(name.indexOf("肩")>=0) return g.shoulder;
+if(name.indexOf("膝")>=0) return g.knee;
+return g.trunk;
+}
+function anaGuideJudge(name,val,sportMode){
+if(val===null||val===undefined) return null;
+var g=anaGuideFor(name,sportMode),v=g.abs?Math.abs(val):val;
+if(v<g.min) return {state:"out",label:"目安より小さい",gap:g.min-v};
+if(v>g.max) return {state:"out",label:"目安より大きい",gap:v-g.max};
+return {state:"in",label:"目安内",gap:0};
+}
+function anaGuideRangeText(name){
+var g=anaGuideFor(name);
+return "目安 "+g.min+"〜"+g.max+"°"+(g.abs?"（倒れの大きさ）":"");
+}
+function anaCloneSkel(skel,pitch){
+if(!skel) return null;
+return {pts:skel.pts.map(function(p){ return p?{x:p.x,y:p.y}:null;}),
+aspect:skel.aspect||1,at:skel.at||Date.now(),frameAt:skel.frameAt||0,
+src:skel.src||"",pitch:pitch||skel.pitch||null};
+}
+function anaFresh(skel,ms){ return !!(skel&&Date.now()-skel.at<=(ms||4000));}
+function anaManualSkel(){
+var count=joints.filter(Boolean).length;
+if(count<6||!joints[7]) return null;
+var aspect=stage.clientHeight>0?stage.clientWidth/stage.clientHeight:1;
+return {pts:joints.map(function(p){ return p?{x:p.x,y:p.y}:null;}),
+aspect:aspect,at:Date.now(),src:"手動骨組み",pitch:null};
+}
+function anaCurrentSkel(){
+/* スロー再生中は、角度表示もスロー映像（ディレイ）の骨格に追随させる */
+if(ana.speed<1&&anaFresh(ana.delaySkel)) return ana.delaySkel;
+if(anaFresh(ana.liveSkel)) return ana.liveSkel;
+if(ana.manualSkel) return ana.manualSkel;
+if(anaFresh(ana.delaySkel)) return ana.delaySkel;
+return null;
+}
+function anaEffectiveDelaySec(){
+return ana.playFrameT?Math.max(0,(performance.now()-ana.playFrameT)/1000):delay.sec;
+}
+function anaSetSpeed(speed){
+speed=parseFloat(speed);
+if(!(speed>0)) speed=1;
+var now=performance.now();
+if(speed<1&&ana.speed>=1){
+/* 今出ているディレイフレームから、そのままスローで続ける */
+ana.playCursorT=ana.playFrameT||(now-delay.sec*1000);
+}
+if(speed>=1){
+ana.playCursorT=now-delay.sec*1000;
+ana.playShownAt=0;
+}
+ana.speed=speed;
+ana.playLastReal=now;
+ana.speedSig=""; ana.diffSig=""; ana.bestSig="";
+document.querySelectorAll("[data-ana-speed]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseFloat(b.dataset.anaSpeed)===speed));
+});
+anaUpdateSpeedNote();
+anaRenderDiffs(true);
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+}
+function anaUpdateSpeedNote(){
+var lag=anaEffectiveDelaySec();
+var html;
+if(ana.speed>=1){
+html="1倍（通常）：ディレイ映像は<b>"+delay.sec+"秒遅れ</b>で流れます。"+
+"球種ボタンを押した瞬間の骨格は、画面に出ている<b>遅延補正済みフレーム</b>から取ります。";
+}else{
+html="<b>"+ana.speed+"倍スロー再生中</b>：ディレイ映像をフレームキューからスローで再生し、"+
+"骨格比較・角度表示もスロー映像に追随します（ライブ映像は実時間のまま）。"+
+(ana.delayFrameDrawn
+?"今出ている映像は約<b>"+lag.toFixed(1)+"秒前</b>のもので、スロー中は遅れが少しずつ増えます"+
+"（最大約45秒。1倍に戻すと"+delay.sec+"秒遅れに追いつきます）。"+
+"球種ボタンを押した瞬間の骨格は、この<b>遅延補正済みフレーム</b>から取り、"+
+"タグ時刻も実際の遅れ（約"+lag.toFixed(1)+"秒）を引いて記録します。"
+:"映像分析を始めてディレイ映像が流れ始めると、スローで見返せます。"+
+"球種ボタンを押した瞬間の骨格は、画面に出ている<b>遅延補正済みフレーム</b>から取ります。");
+}
+var sig=ana.speed+"|"+delay.sec+"|"+(ana.delayFrameDrawn?"1":"0")+"|"+(ana.speed<1?lag.toFixed(1):"");
+if(sig!==ana.speedSig){
+ana.speedSig=sig;
+$("anaSpeedNote").innerHTML=html;
+}
+}
+/* ディレイ映像を映像分析側で描く。1倍は通常の遅延canvasを写し、
+   スロー時はフレームキューの再生カーソルを速度分だけ進めて描く */
+function anaUpdateDelayFrame(){
+var dst=$("anaDelayCanvas"),now=performance.now();
+if(!delay.on){
+ana.delayFrameDrawn=false; ana.playFrameT=0; ana.playLastReal=now;
+$("anaDelayEmpty").hidden=false;
+return;
+}
+if(ana.speed>=1){
+var src=$("delayCanvas");
+var hasFrame=delayFrameReady();
+$("anaDelayEmpty").hidden=hasFrame;
+ana.delayFrameDrawn=hasFrame;
+if(hasFrame){
+if(dst.width!==src.width||dst.height!==src.height){ dst.width=src.width; dst.height=src.height;}
+dst.getContext("2d").drawImage(src,0,0);
+ana.playFrameT=delay.shownAt||(now-delay.sec*1000);
+ana.playCursorT=now-delay.sec*1000;
+ana.playShownAt=ana.playFrameT;
+}
+ana.playLastReal=now;
+return;
+}
+/* スロー再生 */
+if(!ana.playCursorT) ana.playCursorT=ana.playFrameT||(now-delay.sec*1000);
+if(ana.playLastReal) ana.playCursorT+=(now-ana.playLastReal)*ana.speed;
+ana.playLastReal=now;
+var latest=now-delay.sec*1000;
+if(ana.playCursorT>latest) ana.playCursorT=latest;
+var earliest=now-45000;
+if(ana.playCursorT<earliest) ana.playCursorT=earliest;
+var frame=null;
+for(var i=0;i<delay.queue.length;i++){
+if(delay.queue[i].t<=ana.playCursorT) frame=delay.queue[i]; else break;
+}
+$("anaDelayEmpty").hidden=!!(frame||ana.delayFrameDrawn);
+if(!frame||frame.t===ana.playShownAt) return;
+ana.playShownAt=frame.t;
+var token=++ana.playDrawToken,frameT=frame.t,blob=frame.blob;
+var drawIt=function(bmp,w,h){
+if(token!==ana.playDrawToken||ana.speed>=1) return;
+if(dst.width!==w||dst.height!==h){ dst.width=w; dst.height=h;}
+dst.getContext("2d").drawImage(bmp,0,0,w,h);
+ana.playFrameT=frameT;
+ana.delayFrameDrawn=true;
+$("anaDelayEmpty").hidden=true;
+};
+if(window.createImageBitmap){
+createImageBitmap(blob).then(function(bmp){
+drawIt(bmp,bmp.width,bmp.height); if(bmp.close) bmp.close();
+}).catch(function(){});
+}else{
+var url=URL.createObjectURL(blob),img=new Image();
+img.onload=function(){ drawIt(img,img.naturalWidth,img.naturalHeight); URL.revokeObjectURL(url);};
+img.src=url;
+}
+}
+function anaUnitPts(skel){
+var a=skel.aspect||1;
+return skel.pts.map(function(p){ return p?{x:p.x*a,y:p.y}:null;});
+}
+function anaMid(a,b){ return a&&b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2}:null;}
+function anaDist(a,b){ return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;}
+function anaHeightUnits(skel){
+var u=anaUnitPts(skel),ankle=anaMid(u[9],u[11]);
+var h=anaDist(u[0],ankle);
+if(h>0.05) return h;
+h=anaDist(anaMid(u[1],u[4]),ankle)*1.25;
+if(h>0.05) return h;
+h=anaDist(u[7],ankle)*1.8;
+return h>0.05?h:0;
+}
+function anaAngles(skel){
+if(!skel) return {};
+var u=anaUnitPts(skel),out={};
+ANA_ANGLES.forEach(function(d){ out[d[0]]=angleAt(u[d[1]],u[d[2]],u[d[3]]);});
+var sh=anaMid(u[1],u[4]);
+if(sh&&u[7]){
+var vx=sh.x-u[7].x,vy=sh.y-u[7].y;
+out["体幹"]=Math.hypot(vx,vy)>0.02?Math.round(Math.atan2(vx,-vy)*180/Math.PI):null;
+}else out["体幹"]=null;
+return out;
+}
+function anaDiffList(cur,prev){
+if(!cur||!prev) return [];
+var ca=anaAngles(cur),pa=anaAngles(prev),names=["右肘","左肘","右肩","左肩","右膝","左膝","体幹"];
+var out=[];
+names.forEach(function(n){
+if(ca[n]!==null&&ca[n]!==undefined&&pa[n]!==null&&pa[n]!==undefined){
+out.push({name:n,cur:ca[n],prev:pa[n],diff:ca[n]-pa[n]});
+}
+});
+return out;
+}
+function anaFmtDiff(d){ return (d>0?"+":"")+d+"°";}
+function anaDiffText(cur,prev){
+return anaDiffList(cur,prev).map(function(d){
+var j=anaGuideJudge(d.name,d.cur);
+return d.name+" "+anaFmtDiff(d.diff)+"（今"+d.cur+"°/直前"+d.prev+"°・"+
+anaGuideRangeText(d.name)+"・"+(j?j.label:"")+"）";
+}).join("、");
+}
+function anaBestDiffText(cur,best,bestLabel){
+return anaDiffList(cur,best).map(function(d){
+return d.name+" "+anaFmtDiff(d.diff)+"（今"+d.cur+"°/"+bestLabel+d.prev+"°）";
+}).join("、");
+}
+/* ---------- 今日のベスト角度（球種ごと） ----------
+   球種ボタンを押すたびに角度を評価し、同じ球種の中で目安範囲から
+   外れたずれが一番小さい球を、その球種の「今日のベスト」として
+   自動更新する（ストレート／スライダー等、球種ごとに保存）。
+   同点なら目安の中心に近い方。比べるベストはチップで選択でき、
+   「連動」では直近に押した球種のベストに自動で切り替わり、球種を
+   固定すればストレートのベストと変化球の今の球も比べられる。
+   localStorageに日付ごとに保存し、日が変わればリセット。 */
+var ANA_BEST_KEY="formCompareTodayBestV2";
+var ANA_BEST_NAMES=["右肘","左肘","右肩","左肩","右膝","左膝","体幹"];
+function anaBestSport(){ return sport==="bat"?"bat":"pitch";}
+function anaBestSlotKeys(){
+return anaBestSport()==="bat"?["バッティング"]:PITCH_TYPES.map(function(d){ return d[0];});
+}
+function anaBestSelectedKey(){
+if(anaBestSport()==="bat") return "バッティング";
+if(ana.bestSelMode==="fixed") return ana.bestSelPitch;
+if(ana.lastPitchType) return ana.lastPitchType;
+var keys=anaBestSlotKeys();
+for(var i=0;i<keys.length;i++){ if(ana.bestSlots[keys[i]]) return keys[i];}
+return "ストレート";
+}
+function anaBestCurrent(){ return ana.bestSlots[anaBestSelectedKey()]||null;}
+function anaBestScore(skel,sportMode){
+if(!skel) return null;
+var angles=anaAngles(skel),gap=0,center=0,inCount=0,total=0;
+ANA_BEST_NAMES.forEach(function(name){
+var v=angles[name];
+if(v===null||v===undefined) return;
+var g=anaGuideFor(name,sportMode),j=anaGuideJudge(name,v,sportMode);
+total++; gap+=j.gap; if(j.state==="in") inCount++;
+center+=Math.abs((g.abs?Math.abs(v):v)-(g.min+g.max)/2);
+});
+if(!total) return null;
+return {angles:angles,gap:gap,avgGap:gap/total,avgCenter:center/total,
+inCount:inCount,total:total};
+}
+function anaBestIsBetter(cand,best){
+if(!best) return true;
+if(cand.avgGap<best.avgGap-0.01) return true;
+if(Math.abs(cand.avgGap-best.avgGap)<=0.01&&cand.avgCenter<best.avgCenter-0.5) return true;
+return false;
+}
+function anaBestMake(skel,pitch,sportMode,manual,tagTime){
+var score=anaBestScore(skel,sportMode);
+if(!score) return null;
+var d=new Date(),pad=function(n){ return (n<10?"0":"")+n;};
+var best=anaCloneSkel(skel,pitch);
+best.sport=sportMode; best.manual=!!manual; best.savedAt=Date.now();
+best.timeLabel=pad(d.getHours())+":"+pad(d.getMinutes());
+best.tagTime=isFinite(parseFloat(tagTime))?Math.max(0,parseFloat(tagTime)):null;
+best.result=null;
+best.angles=score.angles; best.gap=score.gap; best.avgGap=score.avgGap;
+best.avgCenter=score.avgCenter; best.inCount=score.inCount; best.total=score.total;
+return best;
+}
+function anaBestSanitize(raw,sportMode){
+if(!raw||typeof raw!=="object"||!Array.isArray(raw.pts)) return null;
+var pts=raw.pts.slice(0,12).map(function(p){
+return p&&isFinite(parseFloat(p.x))&&isFinite(parseFloat(p.y))
+?{x:clamp(parseFloat(p.x),0,1),y:clamp(parseFloat(p.y),0,1)}:null;});
+while(pts.length<12) pts.push(null);
+if(pts.filter(Boolean).length<6||!pts[7]) return null;
+var skel={pts:pts,aspect:isFinite(parseFloat(raw.aspect))?clamp(parseFloat(raw.aspect),0.2,5):1,
+at:isFinite(parseFloat(raw.at))?parseFloat(raw.at):Date.now(),
+src:typeof raw.src==="string"?raw.src.slice(0,30):"",
+pitch:typeof raw.pitch==="string"?raw.pitch.slice(0,40):null};
+var best=anaBestMake(skel,skel.pitch,sportMode,raw.manual===true,raw.tagTime);
+if(!best) return null;
+if(typeof raw.result==="string"&&raw.result) best.result=raw.result.slice(0,40);
+if(isFinite(parseFloat(raw.savedAt))) best.savedAt=parseFloat(raw.savedAt);
+if(typeof raw.timeLabel==="string"&&/^\d{1,2}:\d{2}$/.test(raw.timeLabel)) best.timeLabel=raw.timeLabel;
+return best;
+}
+function anaBestSave(){
+var payload={
+date:ana.bestDate,show:ana.bestShow,selMode:ana.bestSelMode,
+selPitch:ana.bestSelPitch,lastPitchType:ana.lastPitchType,
+slots:ana.bestSlots,counts:ana.bestCounts,lastEval:ana.bestLastEval};
+try{
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready){
+/* 選手ごとに分けて保存。共通（未選択）のときだけ旧キーにも書く */
+playerBucket().best=JSON.parse(JSON.stringify(payload));
+if(typeof archiveBestInto==="function") archiveBestInto(playerBucket(),payload);
+persistPlayerRegistry();
+if(typeof renderBestExport==="function"&&!playerReg.applying) renderBestExport();
+if(typeof renderPlayerSwitchers==="function"&&!playerReg.applying) renderPlayerSwitchers();
+if(!playerReg.currentId) window.localStorage.setItem(ANA_BEST_KEY,JSON.stringify(payload));
+}else{
+window.localStorage.setItem(ANA_BEST_KEY,JSON.stringify(payload));
+}
+}catch(e){/* 保存できない環境では画面を開いている間だけ保持 */}
+}
+function anaBestLoad(){
+ana.bestDate=todayStr();
+ana.bestSlots={}; ana.bestCounts={};
+ana.bestLastEval={pitch:null,bat:null};
+ana.bestSelMode="link"; ana.bestSelPitch="ストレート"; ana.lastPitchType=null;
+try{
+var data=null;
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready){
+var bucketBest=playerBucket().best;
+if(bucketBest) data=bucketBest;
+else if(!playerReg.currentId){
+var raw0=window.localStorage.getItem(ANA_BEST_KEY);
+data=raw0?JSON.parse(raw0):null;
+}
+}else{
+var raw=window.localStorage.getItem(ANA_BEST_KEY);
+data=raw?JSON.parse(raw):null;
+}
+if(data&&data.date===ana.bestDate){
+var pitchKeys=PITCH_TYPES.map(function(d){ return d[0];});
+pitchKeys.concat(["バッティング"]).forEach(function(key){
+var slot=data.slots?data.slots[key]:null;
+var best=anaBestSanitize(slot,key==="バッティング"?"bat":"pitch");
+if(best) ana.bestSlots[key]=best;
+var c=data.counts?parseFloat(data.counts[key]):NaN;
+if(isFinite(c)&&c>0) ana.bestCounts[key]=Math.round(c);
+});
+["pitch","bat"].forEach(function(m){
+var le=data.lastEval?data.lastEval[m]:null;
+ana.bestLastEval[m]=le&&typeof le==="object"&&typeof le.text==="string"
+?{text:le.text.slice(0,220),updated:le.updated===true}:null;
+});
+if(data.selMode==="fixed"||data.selMode==="link") ana.bestSelMode=data.selMode;
+if(pitchKeys.indexOf(data.selPitch)>=0) ana.bestSelPitch=data.selPitch;
+if(pitchKeys.indexOf(data.lastPitchType)>=0) ana.lastPitchType=data.lastPitchType;
+if(typeof data.show==="boolean") ana.bestShow=data.show;
+}else if(data){
+/* 日が変わっていたら、昨日のベストは履歴に残して今日から始める */
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready&&
+typeof archiveBestInto==="function") archiveBestInto(playerBucket(),data);
+anaBestSave();
+}
+}catch(e){/* 読めない環境では空から始める */}
+ana.bestSig="";
+}
+function anaBestCheckDate(){
+if(ana.bestDate!==todayStr()){
+anaBestLoad();
+ana.lastPitch=null;
+ana.diffSig="";
+}
+}
+/* 球種ボタンを押した球を評価して、同じ球種のベストを自動更新する */
+function anaBestEvaluate(skel,pitch,tagTime){
+anaBestCheckDate();
+var mode=anaBestSport();
+var key=mode==="bat"?"バッティング":pitch;
+ana.lastPitch={skel:anaCloneSkel(skel,pitch),pitch:pitch,pressedAt:Date.now(),
+tagTime:isFinite(parseFloat(tagTime))?Math.max(0,parseFloat(tagTime)):null};
+if(mode==="pitch") ana.lastPitchType=pitch;
+var score=anaBestScore(skel,mode);
+if(!score||score.total<4){
+ana.bestLastEval[mode]={updated:false,text:"直近の「"+pitch+"」は、角度を出せる関節が足りず評価できませんでした（全身が入る画角だと評価できます）。"};
+anaBestSave(); ana.bestSig=""; anaRenderBest(anaCurrentSkel());
+return ana.bestLastEval[mode];
+}
+ana.bestCounts[key]=(ana.bestCounts[key]||0)+1;
+var best=ana.bestSlots[key]||null;
+var updated=anaBestIsBetter(score,best);
+var summary="目安内 "+score.inCount+"/"+score.total+"・目安外のずれ合計 "+Math.round(score.gap)+"°";
+if(updated){
+ana.bestSlots[key]=anaBestMake(skel,pitch,mode,false,tagTime);
+ana.bestFlashUntil=Date.now()+6000;
+ana.bestLastEval[mode]={updated:true,
+text:"直近の「"+pitch+"」（"+summary+"）が、"+key+"の今日のベストに更新されました！"};
+}else{
+ana.bestLastEval[mode]={updated:false,
+text:"直近の「"+pitch+"」（"+summary+"）は、"+key+"の今日のベストには届きませんでした。"};
+}
+anaBestSave(); ana.bestSig=""; ana.diffSig="";
+anaRenderBest(anaCurrentSkel());
+return ana.bestLastEval[mode];
+}
+function anaBestManualSource(){
+var cands=[];
+if(ana.lastPitch) cands.push({skel:ana.lastPitch.skel,pitch:ana.lastPitch.pitch,
+at:ana.lastPitch.pressedAt,label:"直近に押した球「"+ana.lastPitch.pitch+"」"});
+if(ana.manualSkel) cands.push({skel:ana.manualSkel,pitch:null,
+at:ana.manualSkel.at,label:"手動骨組み（今の球）"});
+cands.sort(function(a,b){ return b.at-a.at;});
+if(cands[0]) return cands[0];
+var cur=anaCurrentSkel();
+return cur?{skel:cur,pitch:cur.pitch||null,at:cur.at,label:"今の骨格（"+cur.src+"）"}:null;
+}
+function anaBestRenderChips(selKey){
+var wrap=$("anaBestPitchWrap"),box=$("anaBestPitchChips");
+if(anaBestSport()==="bat"){ wrap.style.display="none"; return;}
+wrap.style.display="";
+var html='<button type="button" class="link-btn" data-best-sel="link" aria-pressed="'+
+String(ana.bestSelMode==="link")+'">🔗 連動<small>今の球種のベスト</small></button>';
+html+=PITCH_TYPES.map(function(def){
+var key=def[0],best=ana.bestSlots[key],count=ana.bestCounts[key]||0;
+var sub=best?("ベストあり "+best.inCount+"/"+best.total)
+:(count?count+"球評価・ベストなし":"まだなし");
+return '<button type="button" data-best-sel="'+escapeHtml(key)+'" class="'+
+(best?"has-best":"")+'" aria-pressed="'+
+String(ana.bestSelMode==="fixed"&&ana.bestSelPitch===key)+'">'+
+escapeHtml(key)+"<small>"+sub+"</small></button>";
+}).join("");
+if(box.innerHTML!==html) box.innerHTML=html;
+var note="";
+if(ana.bestSelMode==="link"){
+note="🔗 連動中：直近に押した球種（"+(ana.lastPitchType||"まだなし")+
+"）のベストを表示しています。球種チップを選ぶと、その球種のベストに固定できます。";
+}else{
+note="📌 「"+selKey+"のベスト」に固定中。"+
+(ana.lastPitchType&&ana.lastPitchType!==selKey
+?"直近の球は「"+ana.lastPitchType+"」なので、球種をまたいだ比較になっています（腕の振りが緩んでいないか等を見られます）。"
+:"別の球種を投げても、このベストと比べ続けられます。");
+}
+$("anaBestSelNote").textContent=note;
+}
+function anaRenderBest(cur){
+anaBestCheckDate();
+var mode=anaBestSport(),selKey=anaBestSelectedKey(),best=ana.bestSlots[selKey]||null;
+var curAngles=cur?anaAngles(cur):{};
+var src=anaBestManualSource();
+var sig=[ana.bestDate,mode,selKey,ana.bestSelMode,ana.lastPitchType||"-",ana.speed,
+(typeof playerBucketId==="function"?playerBucketId():"-"),
+best?best.savedAt+"|"+(best.manual?"m":"a"):"-",
+PITCH_TYPES.map(function(d){
+var b=ana.bestSlots[d[0]];
+return d[0]+":"+(b?b.savedAt:"-")+"/"+(ana.bestCounts[d[0]]||0);
+}).join(","),
+ana.bestCounts[selKey]||0,
+ana.bestLastEval[mode]?ana.bestLastEval[mode].text:"-",
+ana.bestShow?"1":"0",src?src.label+"|"+src.at:"-",
+Date.now()<ana.bestFlashUntil?"flash":"-",
+ANA_BEST_NAMES.map(function(n){ return curAngles[n]===undefined?"-":curAngles[n];}).join(",")
+].join("|");
+if(sig===ana.bestSig) return;
+ana.bestSig=sig;
+var d=ana.bestDate.split("-");
+$("anaBestDate").textContent=(typeof currentPlayerLabel==="function"?currentPlayerLabel()+"・":"")+
+parseInt(d[1],10)+"/"+parseInt(d[2],10)+"・"+
+(mode==="bat"?"バッティング":selKey+"のベスト");
+$("anaBestBadge").hidden=!(best&&Date.now()<ana.bestFlashUntil);
+var last=ana.bestLastEval[mode];
+$("anaBestLast").innerHTML=last
+?(last.updated?'<span class="updated">🏆 </span>':"")+escapeHtml(last.text):"";
+anaBestRenderChips(selKey);
+var showBtn=$("anaBestShow");
+showBtn.setAttribute("aria-pressed",String(ana.bestShow));
+showBtn.innerHTML=(ana.bestShow?"🦴 ベスト骨格：重ね中":"🦴 ベスト骨格：非表示")+
+"<small>"+escapeHtml(selKey)+"のベスト（ピンクの点線）</small>";
+var manualKey=mode==="bat"?"バッティング":(src&&src.pitch?src.pitch:selKey);
+var manualBtn=$("anaBestManual");
+var slotBest=ana.bestSlots[manualKey]||null;
+var alreadyBest=!!(slotBest&&src&&src.skel&&slotBest.at===src.skel.at&&
+slotBest.pitch===(src.pitch||slotBest.pitch));
+manualBtn.disabled=!src||alreadyBest;
+$("anaBestManualSub").textContent=!src?"対象：球種ボタンを押すか骨格を出すと使えます"
+:alreadyBest?"対象はすでに"+manualKey+"の今日のベストです"
+:"対象："+src.label+" → "+manualKey+"のベストにします";
+$("anaBestReset").textContent=selKey+"のベストをリセット";
+if(!best){
+$("anaBestMeta").innerHTML='<span class="ana-best-empty">'+escapeHtml(selKey)+
+"のベストはまだありません。<b>球種ボタンを押すたびに自動で評価</b>して、"+
+"同じ球種の中で目安に一番近い球がここに残ります"+
+(ana.bestCounts[selKey]?"（今日の"+escapeHtml(selKey)+"："+ana.bestCounts[selKey]+"球評価）":"")+"。</span>";
+$("anaBestDetail").innerHTML="";
+return;
+}
+$("anaBestMeta").innerHTML='<span class="best-pitch">'+escapeHtml(selKey)+"のベスト</span>　"+
+escapeHtml(best.timeLabel)+" の球"+(best.manual?"（手動で決定）":"（自動更新）")+
+'<br><span class="best-sub">目安内 '+best.inCount+"/"+best.total+
+"・目安外のずれ合計 "+Math.round(best.gap)+"°・今日の"+escapeHtml(selKey)+" "+
+(ana.bestCounts[selKey]||0)+"球評価</span>";
+var anglesHtml='<p class="ana-best-label">ベストの角度（ピンク＝目安内／黄色＝目安の外）</p>'+
+'<div class="ana-best-angles">'+ANA_BEST_NAMES.map(function(name){
+var v=best.angles[name];
+var j=anaGuideJudge(name,v,mode);
+return '<span class="ana-best-chip'+(j&&j.state==="out"?" out":"")+'">'+name+
+"<b>"+(v===null||v===undefined?"—":v+"°")+"</b></span>";
+}).join("")+"</div>";
+var diffs=ANA_BEST_NAMES.filter(function(name){
+return curAngles[name]!==null&&curAngles[name]!==undefined&&
+best.angles[name]!==null&&best.angles[name]!==undefined;
+});
+var cross=(mode==="pitch"&&ana.lastPitchType&&ana.lastPitchType!==selKey)
+?"（直近の"+escapeHtml(ana.lastPitchType)+"と、"+escapeHtml(selKey)+"のベストの比較）":"";
+var diffHtml='<p class="ana-best-label">'+(ana.speed<1?"スロー表示中の球":"今の球")+
+"との差（今 − "+escapeHtml(selKey)+
+"のベスト）"+cross+"</p>"+(diffs.length
+?'<div class="ana-best-diffs">'+diffs.map(function(name){
+return '<span class="ana-best-diff">'+name+" <b>"+
+anaFmtDiff(curAngles[name]-best.angles[name])+"</b> <small>今"+curAngles[name]+
+"°／ベスト"+best.angles[name]+"°</small></span>";
+}).join("")+"</div>"
+:'<div class="ana-best-empty">今の骨格が出ると、ベストとの角度差がここに出ます。</div>');
+$("anaBestDetail").innerHTML=anglesHtml+diffHtml;
+}
+function anaRenderGuide(cur,prev){
+var box=$("anaGuide"); if(!box) return;
+$("anaGuideMode").textContent=ANA_GUIDES[sport==="bat"?"bat":"pitch"].mode+
+"　※目安・個人差あり";
+var ca=cur?anaAngles(cur):{},pa=prev?anaAngles(prev):{};
+var best=anaBestCurrent(),ba=best?best.angles:{};
+var names=["右肘","左肘","右肩","左肩","右膝","左膝","体幹"];
+box.innerHTML=names.map(function(name){
+var g=anaGuideFor(name);
+var curV=(ca[name]===undefined?null:ca[name]);
+var prevV=(pa[name]===undefined?null:pa[name]);
+var bestV=(ba[name]===undefined?null:ba[name]);
+var j=anaGuideJudge(name,curV);
+var scaleMin=g.abs?-60:0,scaleMax=g.abs?60:180;
+var pct=function(v){ return Math.max(0,Math.min(100,(v-scaleMin)/(scaleMax-scaleMin)*100));};
+var bandHtml=g.abs
+?'<span class="g-band" style="left:'+pct(-g.max)+'%;width:'+(pct(-g.min)-pct(-g.max))+'%"></span>'+
+ '<span class="g-band" style="left:'+pct(g.min)+'%;width:'+(pct(g.max)-pct(g.min))+'%"></span>'
+:'<span class="g-band" style="left:'+pct(g.min)+'%;width:'+(pct(g.max)-pct(g.min))+'%"></span>';
+var diffHtml=(curV!==null&&prevV!==null)
+?'<div class="g-diff">直前と '+anaFmtDiff(curV-prevV)+'（直前 '+prevV+'°）</div>'
+:'<div class="g-diff">直前との差：直前の球を保存すると出ます</div>';
+if(curV!==null&&bestV!==null){
+diffHtml+='<div class="g-diff" style="color:#f9a8d4">'+escapeHtml(anaBestSelectedKey())+
+'のベストと '+anaFmtDiff(curV-bestV)+'（ベスト '+bestV+'°）</div>';
+}
+var pill=j?j.label+(j.state==="out"?"（あと"+j.gap+"°）":""):"今の角度待ち";
+return '<div class="ana-guide-card '+(j?j.state:"")+'">'+
+'<div class="g-top"><span class="g-name">'+name+'</span>'+
+'<span class="g-now">'+(curV===null?"—":curV+"°")+' <small>今</small></span>'+
+'<span class="g-pill">'+pill+'</span></div>'+
+'<div class="g-range">'+anaGuideRangeText(name)+'</div>'+diffHtml+
+'<div class="ana-gauge" aria-hidden="true">'+bandHtml+
+(bestV!==null?'<span class="g-mark best" style="left:'+pct(bestV)+'%"></span>':"")+
+(prevV!==null?'<span class="g-mark prev" style="left:'+pct(prevV)+'%"></span>':"")+
+(curV!==null?'<span class="g-mark now" style="left:'+pct(curV)+'%"></span>':"")+
+'</div><div class="ana-gauge-scale"><span>'+scaleMin+'°</span><span>'+scaleMax+'°</span></div>'+
+'<p class="g-note">'+g.note+'</p></div>';
+}).join("");
+}
+function anaShowConfirm(html){
+var box=$("anaConfirm");
+box.innerHTML=html;
+box.hidden=!html;
+}
+function anaRenderDiffs(force){
+var cur=anaCurrentSkel();
+anaRenderBest(cur);
+var prevInfo=ana.prev
+?"直前の球："+escapeHtml(ana.prev.pitch?ana.prev.pitch+"（"+ana.prev.src+"）":ana.prev.src+"の骨組み")+
+" を保存済み。次の投球で、ライブ映像に水色の点線で重なります。"
+:"直前の球：まだ保存されていません。ディレイで見返しながら球種ボタンを押すと保存されます。";
+if(force||prevInfo!==ana.prevSig){ ana.prevSig=prevInfo; $("anaPrevInfo").textContent=prevInfo;}
+var diffs=anaDiffList(cur,ana.prev);
+var curAngles=cur?anaAngles(cur):{};
+var sig=sport+"|"+["右肘","左肘","右肩","左肩","右膝","左膝","体幹"].map(function(n){
+return n+(curAngles[n]===undefined?"-":curAngles[n]);
+}).join("|")+"|"+diffs.map(function(d){ return d.name+d.diff+"/"+d.prev;}).join("|")+
+"|"+(cur?cur.src:"")+"|"+(ana.prev?"p":"-")+"|best:"+
+(anaBestCurrent()?anaBestSelectedKey()+anaBestCurrent().savedAt:"-");
+if(!force&&sig===ana.diffSig) return;
+ana.diffSig=sig;
+anaRenderGuide(cur,ana.prev);
+ana.lastDiffText=diffs.length?anaDiffText(cur,ana.prev):"";
+var box=$("anaDiffs");
+if(!ana.prev){
+box.innerHTML='<span class="ana-diff">直前の球を保存すると、ここに肘・肩・膝・体幹の角度差が出ます</span>';
+return;
+}
+if(!cur){
+box.innerHTML='<span class="ana-diff">今の骨格待ちです。全身が画面に入るとAIが検出します（手動骨組みでも比較できます）</span>';
+return;
+}
+if(!diffs.length){
+box.innerHTML='<span class="ana-diff">角度を出せる関節が足りません。全身が入る画角にしてください</span>';
+return;
+}
+box.innerHTML=diffs.map(function(d){
+var cls=d.diff>0?"":d.diff<0?"neg":"zero";
+var j=anaGuideJudge(d.name,d.cur);
+return '<span class="ana-diff '+(j?j.state:"")+'">'+d.name+' <b class="'+cls+'">'+anaFmtDiff(d.diff)+'</b> '+
+'<span class="g-mini">'+(j?j.label:"")+'</span>'+
+'<small>今 '+d.cur+'° ／ 直前 '+d.prev+'° ／ '+anaGuideRangeText(d.name)+'（'+escapeHtml(cur.src)+'）</small></span>';
+}).join("");
+}
+function anaContentRect(pane,contentW,contentH){
+var pw=pane.clientWidth,ph=pane.clientHeight;
+if(!contentW||!contentH) return {x:0,y:0,w:pw,h:ph,pw:pw,ph:ph};
+var scale=Math.min(pw/contentW,ph/contentH);
+var w=contentW*scale,h=contentH*scale;
+return {x:(pw-w)/2,y:(ph-h)/2,w:w,h:h,pw:pw,ph:ph};
+}
+function anaDrawSkel(ctx,points,color,dashed,lineW){
+ctx.save();
+ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=lineW; ctx.lineCap="round";
+ctx.setLineDash(Array.isArray(dashed)?dashed:(dashed?[lineW*3,lineW*2.2]:[]));
+SKEL_BONES.forEach(function(bone){
+var a=points[bone[0]],b=points[bone[1]];
+if(!a||!b) return;
+ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+});
+ctx.setLineDash([]);
+points.forEach(function(p){
+if(!p) return;
+ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(2.2,lineW*1.15),0,Math.PI*2); ctx.fill();
+});
+ctx.restore();
+}
+function anaDrawPane(canvas,pane,contentW,contentH,curSkel){
+var dpr=Math.min(2,window.devicePixelRatio||1);
+var pw=pane.clientWidth,ph=pane.clientHeight;
+if(!pw||!ph) return;
+if(canvas.width!==Math.round(pw*dpr)||canvas.height!==Math.round(ph*dpr)){
+canvas.width=Math.round(pw*dpr); canvas.height=Math.round(ph*dpr);
+}
+var ctx=canvas.getContext("2d");
+ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.clearRect(0,0,pw,ph);
+var rect=anaContentRect(pane,contentW,contentH);
+var lineW=Math.max(2,pw*0.006);
+var curPts=null;
+if(curSkel){
+curPts=curSkel.pts.map(function(p){
+return p?{x:rect.x+p.x*rect.w,y:rect.y+p.y*rect.h}:null;
+});
+}
+var overlayPts=function(skel){
+var curH=curSkel?anaHeightUnits(curSkel):0;
+var skelH=anaHeightUnits(skel);
+if(curPts&&curPts[7]&&skel.pts[7]&&curH>0&&skelH>0){
+/* 腰中心・身長スケールで正規化して重ねる */
+var units=anaUnitPts(skel);
+var waistU=units[7];
+var scale=(curH*rect.h)/skelH;
+return units.map(function(p){
+return p?{x:curPts[7].x+(p.x-waistU.x)*scale,y:curPts[7].y+(p.y-waistU.y)*scale}:null;
+});
+}
+return skel.pts.map(function(p){
+return p?{x:rect.x+p.x*rect.w,y:rect.y+p.y*rect.h}:null;
+});
+};
+/* 今日のベスト（選択中の球種）を先に太めのピンク点線で、その上に直前・今 */
+var bestSkel=ana.bestShow?anaBestCurrent():null;
+if(bestSkel){
+anaDrawSkel(ctx,overlayPts(bestSkel),"rgba(244,114,182,.95)",
+[lineW*1.4,lineW*1.6],lineW*1.35);
+}
+if(ana.prev){
+anaDrawSkel(ctx,overlayPts(ana.prev),"rgba(56,189,248,.95)",true,lineW);
+}
+if(curPts) anaDrawSkel(ctx,curPts,"rgba(182,243,74,.95)",false,lineW);
+}
+function anaUpdateStatus(){
+var parts=[];
+if(!ana.on) parts.push("「映像分析を始める」を押すと、カメラ＋ディレイ＋録画＋AI骨格が自動で始まります。");
+else if(cam.mode==="recording") parts.push('<span class="rec-on" style="color:#fda4af;font-weight:900">● 録画中 '+fmtRec(camElapsed())+'</span>');
+else if(cam.mode==="live") parts.push("カメラ起動済み。録画を自動で始めます…");
+else parts.push("カメラの起動待ちです。許可を求められたら「許可」を押してください。");
+if(ana.on){
+parts.push(ana.delayFrameDrawn
+?(ana.speed<1
+?"ディレイ映像は"+ana.speed+"倍スローで、約"+anaEffectiveDelaySec().toFixed(1)+
+"秒前の映像が出ています。骨格・角度もスロー映像に追随します。"
+:"ディレイ映像は"+delay.sec+"秒遅れで流れています。見返しながら球種を押してください。")
+:"ディレイ映像は準備中です（約"+delay.sec+"秒後に流れ始めます）。");
+}
+if(ana.aiFailed) parts.push("<strong>AI骨格を読み込めませんでした。</strong>下の手動骨組みで保存・比較してください（その旨をここに表示しています）。");
+else if(!ana.ai) parts.push("AI骨格はOFFです。手動骨組みで比較できます。");
+else if(ana.aiReady){
+if(anaFresh(ana.liveSkel)||anaFresh(ana.delaySkel)) parts.push('<span class="ok">AI骨格で検出中です。</span>');
+else if(ana.misses>=20) parts.push("<strong>人が見つかっていません。</strong>全身が画面に入る画角・明るい場所で試してください。見つからないときは手動骨組みを使ってください。");
+else parts.push("AI骨格を動かしています。全身が画面に入ると骨格が出ます。");
+}
+else if(ana.on) parts.push("AI骨格のプログラムを読み込んでいます…（初回だけ少し時間がかかります）");
+var html=parts.join(" ");
+if(html!==ana.statusSig){ ana.statusSig=html; $("anaStatus").innerHTML=html;}
+document.querySelectorAll("[data-ana-delay-sec]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.anaDelaySec,10)===delay.sec));
+});
+$("anaDelayLabel").textContent=ana.speed<1
+?"⏪ ディレイ "+ana.speed+"倍スロー（約"+anaEffectiveDelaySec().toFixed(1)+"秒前）"
+:"⏪ ディレイ "+delay.sec+"秒遅れ（見返し）";
+}
+function anaTick(){
+if(currentTab!=="analysis"){ ana.raf=null; return;}
+var lv=$("anaLiveVideo");
+if(cam.stream){
+if(lv.srcObject!==cam.stream){
+lv.srcObject=cam.stream;
+var p=lv.play(); if(p&&p.catch) p.catch(function(){});
+}
+lv.classList.toggle("mirror",$("camVideo").classList.contains("mirror"));
+$("anaLiveEmpty").hidden=true;
+}else{
+if(lv.srcObject) lv.srcObject=null;
+$("anaLiveEmpty").hidden=false;
+}
+if(ana.on&&cam.mode==="live"&&window.MediaRecorder&&!ana.autoRecTried){
+ana.autoRecTried=true;
+startRecording();
+}
+var dst=$("anaDelayCanvas");
+anaUpdateDelayFrame();
+anaUpdateSpeedNote();
+var liveCur=anaFresh(ana.liveSkel)?ana.liveSkel:(ana.manualSkel||null);
+anaDrawPane($("anaLiveOverlay"),$("anaLivePane"),
+lv.videoWidth||960,lv.videoHeight||540,liveCur);
+anaDrawPane($("anaDelayOverlay"),$("anaDelayPane"),
+dst.width,dst.height,anaFresh(ana.delaySkel)?ana.delaySkel:null);
+anaRenderDiffs(false);
+anaUpdateStatus();
+ana.raf=requestAnimationFrame(anaTick);
+}
+function anaOnEnter(){
+if(typeof renderBestExport==="function") renderBestExport();
+if(!ana.raf) ana.raf=requestAnimationFrame(anaTick);
+if(ana.on&&ana.ai&&ana.aiReady) anaStartAiTimer();
+anaRenderDiffs(true);
+}
+function anaOnLeave(){
+if(ana.raf){ cancelAnimationFrame(ana.raf); ana.raf=null;}
+if(ana.timer){ clearInterval(ana.timer); ana.timer=null;}
+ana.playLastReal=0;
+}
+function anaStartAiTimer(){
+if(ana.timer) return;
+ana.timer=setInterval(anaSendPose,170);
+anaSendPose();
+}
+function anaStopAi(){
+if(ana.timer){ clearInterval(ana.timer); ana.timer=null;}
+}
+function anaStartAi(){
+if(!ana.ai) return;
+poseStopLive();
+ensurePose(function(ok){
+if(!ok){
+ana.aiReady=false; ana.aiFailed=true; ana.statusSig="";
+anaShowConfirm("⚠ AI骨格を読み込めませんでした（ネット接続やブラウザの制限の可能性があります）。下の手動骨組みで保存・比較できます。");
+anaUpdateStatus();
+return;
+}
+ana.aiReady=true; ana.aiFailed=false; ana.statusSig="";
+if(currentTab==="analysis") anaStartAiTimer();
+});
+}
+function anaStartSession(){
+ana.on=true;
+ana.autoRecTried=false;
+ana.playCursorT=0; ana.playLastReal=0; ana.playShownAt=0;
+ana.delaySkelHist=[];
+syncDelayDuration();
+if(!delay.on) delayStart();
+else if(cam.mode!=="live"&&cam.mode!=="recording") startCamera();
+anaStartAi();
+ana.statusSig="";
+anaOnEnter();
+}
+function anaSendPose(){
+if(!ana.on||!ana.ai||!ana.aiReady||document.hidden||poseState.busy||!poseState.obj) return;
+var lv=$("anaLiveVideo");
+var liveReady=!!cam.stream&&lv.readyState>=2&&lv.videoWidth>0;
+/* ディレイ側は、画面に出ている遅延補正済みフレーム（スロー時はスロー映像）から取る */
+var delayReady=delay.on&&ana.delayFrameDrawn;
+if(!liveReady&&!delayReady) return;
+var src;
+if(liveReady&&delayReady){ src=ana.turn; ana.turn=ana.turn==="live"?"delay":"live";}
+else src=liveReady?"live":"delay";
+poseState.target="ana";
+poseState.anaSrc=src;
+poseState.anaFrameT=src==="delay"?ana.playFrameT:performance.now();
+poseState.busy=true;
+try{
+var p=poseState.obj.send({image:src==="live"?lv:$("anaDelayCanvas")});
+if(p&&p.catch) p.catch(function(){ poseState.busy=false;});
+}catch(e){ poseState.busy=false;}
+}
+function anaOnPose(res){
+var src=poseState.anaSrc;
+var lms=res&&res.poseLandmarks;
+if(!lms||!lms.length){ ana.misses++; return;}
+var mirror=src==="live"&&$("camVideo").classList.contains("mirror");
+var pick=function(idx){
+var lm=lms[idx];
+if(!lm||(lm.visibility!==undefined&&lm.visibility<0.3)) return null;
+return {x:clamp(mirror?1-lm.x:lm.x,0,1),y:clamp(lm.y,0,1)};
+};
+var hipL=lms[23],hipR=lms[24],waist=null;
+if(hipL&&hipR){
+var wx=(hipL.x+hipR.x)/2;
+waist={x:clamp(mirror?1-wx:wx,0,1),y:clamp((hipL.y+hipR.y)/2,0,1)};
+}
+var lv=$("anaLiveVideo"),dc=$("anaDelayCanvas");
+var aspect=src==="live"
+?(lv.videoHeight>0?lv.videoWidth/lv.videoHeight:16/9)
+:(dc.height>0?dc.width/dc.height:16/9);
+var skel={pts:[pick(0),pick(12),pick(14),pick(16),pick(11),pick(13),pick(15),waist,
+pick(26),pick(28),pick(25),pick(27)],
+aspect:aspect,at:Date.now(),frameAt:poseState.anaFrameT||0,
+src:src==="live"?"ライブ":"ディレイ（遅延補正済み）",pitch:null};
+if(skel.pts.filter(Boolean).length<6){ ana.misses++; return;}
+ana.misses=0;
+if(src==="live") ana.liveSkel=skel;
+else{
+ana.delaySkel=skel;
+ana.delaySkelHist.push(skel);
+while(ana.delaySkelHist.length>30) ana.delaySkelHist.shift();
+}
+}
+function anaCompareSourceForTag(){
+/* 押した瞬間に画面へ出ている遅延補正済みフレームに、一番近い骨格を選ぶ */
+if(ana.playFrameT&&ana.delaySkelHist.length){
+var bestHist=null,bestDiff=Infinity;
+ana.delaySkelHist.forEach(function(s){
+if(!s.frameAt) return;
+var diff=Math.abs(s.frameAt-ana.playFrameT);
+if(diff<bestDiff){ bestDiff=diff; bestHist=s;}
+});
+if(bestHist&&bestDiff<=2500) return bestHist;
+}
+if(anaFresh(ana.delaySkel,6000)) return ana.delaySkel;
+if(ana.manualSkel) return ana.manualSkel;
+if(anaFresh(ana.liveSkel,6000)) return ana.liveSkel;
+return null;
+}
+function anaUpdateTagUI(){
+var tag=pendingTag();
+document.querySelectorAll("#anaPitchBtns button").forEach(function(b){
+b.setAttribute("aria-pressed",String(!!tag&&b.dataset.anaPitch===tag.pitch));
+});
+$("anaResultWrap").hidden=!tag;
+if(tag) $("anaResultHead").textContent="「"+tag.pitch+"」（"+fmtClock(tag.time)+"）— 続けて結果を押すと「球種・結果」に合体します";
+}
+function addAnaPitchTag(pitch){
+var reason=bigTagWaitReason();
+if(reason){
+if(cam.mode==="live"&&window.MediaRecorder) startRecording();
+else if(!ana.on) anaStartSession();
+anaShowConfirm("⚠ "+escapeHtml(reason));
+return;
+}
+syncDelayDuration();
+if(ana.speed<1&&ana.playFrameT&&ana.playFrameT<cam.startAt){
+anaShowConfirm("⚠ 今スローで出ている映像は録画開始前のものなので、まだタグを付けられません。1倍に戻して追いつくか、もう少し待ってください。");
+return;
+}
+var compareSkel=anaCompareSourceForTag();
+var note="";
+if(ana.prev&&compareSkel){
+var dt=anaDiffText(compareSkel,ana.prev);
+if(dt) note="直前比較（"+(ana.prev.pitch||"直前")+"→"+pitch+"）: "+dt;
+}
+/* 更新前の「比べるベスト」との差もメモに残す（固定中は球種またぎ比較） */
+anaBestCheckDate();
+var bestKeyBefore=anaBestSport()==="bat"?"バッティング"
+:(ana.bestSelMode==="fixed"?ana.bestSelPitch:pitch);
+var bestBefore=ana.bestSlots[bestKeyBefore]||null;
+if(bestBefore&&compareSkel){
+var bt=anaBestDiffText(compareSkel,bestBefore,bestKeyBefore+"のベスト");
+if(bt) note=(note?note+" / ":"")+"ベスト比較（"+bestKeyBefore+"のベスト→"+pitch+"）: "+bt;
+}
+/* タグ時刻は、画面に出ている遅延補正済みフレームの時刻そのものを使う
+   （スロー中は遅れが増えるので、設定秒数ではなく実際の遅れで補正する） */
+var effDelaySec=Math.round(anaEffectiveDelaySec()*10)/10;
+var tagTime=(ana.playFrameT&&cam.mode==="recording")
+?Math.max(0,(ana.playFrameT-cam.startAt)/1000)
+:camElapsed()-delay.sec;
+var tag=addTag(pitch,{pitch:pitch,time:tagTime,
+durPre:delay.sec/2,durPost:delay.sec/2,delaySec:effDelaySec,note:note});
+if(!tag) return;
+pendingTagId=tag.id;
+var savedMsg,bestMsg="";
+if(compareSkel){
+ana.prev=anaCloneSkel(compareSkel,pitch);
+savedMsg="この瞬間の骨格（"+compareSkel.src+"フレーム・約"+effDelaySec+
+"秒前の映像）を「直前の球」として保存しました。次の投球でライブ映像に重なります。";
+var evalResult=anaBestEvaluate(compareSkel,pitch,tag.time);
+bestMsg=(evalResult.updated?"🏆 ":"")+evalResult.text;
+}else{
+savedMsg="⚠ 骨格が取れていないため「直前の球」は保存できませんでした。全身が入る画角にするか、手動骨組みを使ってください。";
+bestMsg="骨格が取れていないため、今日のベストの評価もできませんでした。";
+if(anaBestSport()==="pitch"){ ana.lastPitchType=pitch; anaBestSave(); ana.bestSig="";}
+}
+anaShowConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(pitch)+"」を記録しました。"+escapeHtml(savedMsg)+
+(bestMsg?"<br>"+escapeHtml(bestMsg):"")+
+(note?"<br>📝 "+escapeHtml(note)+"（タグにメモとして残しました）":""));
+$("tagStatus").textContent=fmtClock(tag.time)+" に「"+pitch+"」のタグを付けました（映像分析・遅延補正済みフレーム／実際の遅れ約"+effDelaySec+"秒"+(ana.speed<1?"・"+ana.speed+"倍スロー中":"")+"）"+(note?"。"+note:"")+"。";
+ana.diffSig="";
+anaRenderDiffs(true);
+renderTags();
+anaUpdateTagUI();
+}
+function addAnaResultTag(result){
+var tag=pendingTag();
+if(!tag||tag.result){ anaUpdateTagUI(); return;}
+tag.result=result;
+if(typeof noteBestResult==="function") noteBestResult(tag);
+tag.label=tag.pitch+"・"+result;
+pendingTagId=null;
+if(navigator.vibrate) navigator.vibrate(30);
+anaShowConfirm("✓ "+fmtClock(tag.time)+"「"+escapeHtml(tag.label)+"」として記録しました。"+
+(tag.note?"<br>📝 "+escapeHtml(tag.note):""));
+renderTags();
+anaUpdateTagUI();
+}
+function renderAnaButtons(){
+var pitchBox=$("anaPitchBtns"); pitchBox.innerHTML="";
+PITCH_TYPES.forEach(function(def){
+var b=makeTagButton(def,function(){ addAnaPitchTag(def[0]);});
+b.dataset.anaPitch=def[0];
+b.setAttribute("aria-pressed","false");
+pitchBox.appendChild(b);
+});
+var resBox=$("anaResultBtns"); resBox.innerHTML="";
+TAG_DEFS.pitch.forEach(function(def){
+resBox.appendChild(makeTagButton(def,function(){ addAnaResultTag(def[0]);}));
+});
+var done=document.createElement("button");
+done.type="button"; done.className="big-result-sub"; done.textContent="球種だけで確定";
+done.addEventListener("click",function(){
+var tag=pendingTag(); pendingTagId=null;
+if(tag) anaShowConfirm("✓ 「"+escapeHtml(tag.pitch)+"」だけで確定しました（"+fmtClock(tag.time)+"）。");
+renderTags(); anaUpdateTagUI();
+});
+resBox.appendChild(done);
+var cancel=document.createElement("button");
+cancel.type="button"; cancel.className="big-result-sub"; cancel.textContent="取り消す";
+cancel.addEventListener("click",function(){
+var tag=pendingTag(); pendingTagId=null;
+if(tag){
+tags=tags.filter(function(t){ return t.id!==tag.id;});
+anaShowConfirm("「"+escapeHtml(tag.pitch)+"」のタグを取り消しました（直前の球の保存はそのままです）。");
+}
+renderTags(); anaUpdateTagUI();
+});
+resBox.appendChild(cancel);
+}
+renderAnaButtons();
+anaBestLoad();
+anaRenderDiffs(true);
+/* 今日のベスト：球種チップ選択（連動／固定）・手動決定・表示切替 */
+$("anaBestPitchChips").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-best-sel]"):null;
+if(!btn) return;
+var sel=btn.dataset.bestSel;
+if(sel==="link"){ ana.bestSelMode="link";}
+else{ ana.bestSelMode="fixed"; ana.bestSelPitch=sel;}
+anaBestSave(); ana.bestSig=""; ana.diffSig="";
+anaRenderDiffs(true);
+});
+$("anaBestManual").addEventListener("click",function(){
+anaBestCheckDate();
+var src=anaBestManualSource();
+if(!src){
+anaShowConfirm("⚠ ベストにできる骨格がまだありません。球種ボタンを押すか、AI／手動骨組みを出してください。");
+return;
+}
+var mode=anaBestSport();
+var key=mode==="bat"?"バッティング":(src.pitch||anaBestSelectedKey());
+var best=anaBestMake(src.skel,src.pitch||key,mode,true,
+ana.lastPitch&&src.pitch===ana.lastPitch.pitch?ana.lastPitch.tagTime:null);
+if(!best){
+anaShowConfirm("⚠ 角度を出せる関節が足りないため、ベストにできませんでした。全身が入る画角にしてください。");
+return;
+}
+ana.bestSlots[key]=best;
+ana.bestFlashUntil=Date.now()+6000;
+if(mode==="pitch"){ ana.bestSelMode="fixed"; ana.bestSelPitch=key;}
+ana.bestLastEval[mode]={updated:true,
+text:"「"+key+"のベスト」を手動で決めました（"+src.label+"）。"};
+anaBestSave(); ana.bestSig=""; ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("⭐ "+escapeHtml(src.label)+"を「"+escapeHtml(key)+
+"の今日のベスト」にしました。ライブ映像にピンクの点線で重なります。");
+});
+$("anaBestShow").addEventListener("click",function(){
+ana.bestShow=!ana.bestShow;
+anaBestSave(); ana.bestSig="";
+anaRenderBest(anaCurrentSkel());
+});
+$("anaBestReset").addEventListener("click",function(){
+anaBestCheckDate();
+var key=anaBestSelectedKey();
+delete ana.bestSlots[key];
+ana.bestCounts[key]=0;
+ana.bestLastEval[anaBestSport()]=null;
+anaBestSave(); ana.bestSig=""; ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("「"+escapeHtml(key)+"の今日のベスト」をリセットしました。次にその球種を押すと、そこから自動で決まります。");
+});
+/* 固定カードが下の操作に被らないよう、スクロールしたら自動で小さくする */
+var anaBestManualExpand=false;
+function anaBestSetCompact(compact){
+var card=$("anaBestCard"),btn=$("anaBestCompact");
+card.classList.toggle("compact",compact);
+btn.setAttribute("aria-pressed",String(compact));
+btn.textContent=compact?"大きくする":"小さくする";
+}
+$("anaBestCompact").addEventListener("click",function(){
+var compact=!$("anaBestCard").classList.contains("compact");
+anaBestManualExpand=!compact;
+anaBestSetCompact(compact);
+});
+if(window.IntersectionObserver){
+new IntersectionObserver(function(entries){
+var e=entries[0];
+if(!e.isIntersecting&&e.boundingClientRect.top<0){
+if(!anaBestManualExpand) anaBestSetCompact(true);
+}else if(e.isIntersecting){
+anaBestManualExpand=false;
+anaBestSetCompact(false);
+}
+},{threshold:0}).observe($("anaBestSentinel"));
+}
+$("anaStart").addEventListener("click",function(){
+anaStartSession();
+anaShowConfirm("映像分析を開始しました。ディレイ映像で見返しながら球種ボタンを押すと、その骨格が「直前の球」になります。");
+});
+$("anaAiToggle").addEventListener("click",function(){
+ana.ai=!ana.ai;
+this.setAttribute("aria-pressed",String(ana.ai));
+this.textContent=ana.ai?"🤖 AI骨格：ON":"🤖 AI骨格：OFF";
+if(ana.ai){ if(ana.on) anaStartAi();}
+else{ anaStopAi(); ana.liveSkel=null; ana.delaySkel=null;}
+ana.statusSig=""; ana.diffSig="";
+anaRenderDiffs(true); anaUpdateStatus();
+});
+$("anaStopTag").addEventListener("click",function(){
+if(cam.mode==="recording"){
+var camCount=tags.filter(function(t){ return t.src==="camera";}).length;
+stopRecording();
+setTab("tagging");
+$("tagStatus").textContent="録画を止めました（撮影タグ "+camCount+"件）。映像分析で付けた比較メモはタグ一覧に残っています。";
+}else setTab("tagging");
+});
+document.querySelectorAll("[data-ana-delay-sec]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var target=document.querySelector("[data-delay-sec=\""+btn.dataset.anaDelaySec+"\"]");
+if(target) target.click();
+syncDelayDuration();
+/* 遅延秒数を変えたら、スローの再生位置も新しい遅れに合わせ直す */
+ana.playCursorT=performance.now()-delay.sec*1000;
+ana.playShownAt=0; ana.playLastReal=performance.now();
+ana.statusSig=""; ana.speedSig="";
+anaUpdateStatus(); anaUpdateSpeedNote();
+});
+});
+document.querySelectorAll("[data-ana-speed]").forEach(function(btn){
+btn.addEventListener("click",function(){
+anaSetSpeed(btn.dataset.anaSpeed);
+anaShowConfirm(ana.speed>=1
+?"再生速度を1倍に戻しました。ディレイ映像は"+delay.sec+"秒遅れに追いつきます。"
+:"再生速度を"+ana.speed+"倍スローにしました。ディレイ映像・骨格・角度表示がスローで追随します。骨格は遅延補正済みフレームから取ります。");
+});
+});
+anaUpdateSpeedNote();
+document.querySelectorAll("[data-ana-entry]").forEach(function(btn){
+btn.addEventListener("click",function(){
+setTab("analysis");
+anaStartSession();
+setTimeout(function(){
+var panel=$("anaPanel");
+if(panel) panel.scrollIntoView({behavior:"smooth",block:"start"});
+},60);
+});
+});
+$("anaSavePrev").addEventListener("click",function(){
+var candidates=[ana.delaySkel,ana.liveSkel,ana.manualSkel].filter(function(s){ return !!s;});
+candidates.sort(function(a,b){ return b.at-a.at;});
+var skel=candidates[0]||null;
+if(!skel){
+anaShowConfirm("⚠ 保存できる骨組みがまだありません。AIで検出するか、手動骨組みを置いてください。");
+return;
+}
+ana.prev=anaCloneSkel(skel,null);
+ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("📌 "+escapeHtml(skel.src)+"の骨組みを「直前の球」として保存しました。次の投球で重なります。");
+});
+$("anaClearPrev").addEventListener("click",function(){
+ana.prev=null;
+ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("直前の球をクリアしました。");
+});
+$("anaMemoTag").addEventListener("click",function(){
+var cur=anaCurrentSkel();
+var dt=cur&&ana.prev?anaDiffText(cur,ana.prev):"";
+if(!dt){
+anaShowConfirm("⚠ まだ比較結果がありません。直前の球を保存して、今の骨格が出てから押してください。");
+return;
+}
+var tag=pendingTag()||tags[tags.length-1];
+if(!tag){
+anaShowConfirm("⚠ メモを付けるタグがありません。先に球種ボタンを押してください。");
+return;
+}
+var memo="直前比較（"+(ana.prev.pitch||"直前")+"→今）: "+dt;
+if(!tag.note) tag.note=memo;
+else if(tag.note.indexOf(memo)<0) tag.note=(tag.note+" / "+memo).slice(0,300);
+renderTags();
+anaShowConfirm("📝 「"+escapeHtml(tag.label)+"」（"+fmtClock(tag.time)+"）のタグにメモしました："+escapeHtml(memo));
+});
+$("anaManualPrev").addEventListener("click",function(){
+var skel=anaManualSkel();
+if(!skel){
+anaShowConfirm("⚠ 手動骨組みが足りません。「描画」タブで「見本の骨組みを出す」か、関節を6つ以上（腰を含む）置いてから押してください。");
+return;
+}
+ana.prev=anaCloneSkel(skel,null);
+ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("🦴 手動骨組みを「直前の球」として保存しました（AIが使えない環境向けの比較です）。");
+});
+$("anaManualCurrent").addEventListener("click",function(){
+var skel=anaManualSkel();
+if(!skel){
+anaShowConfirm("⚠ 手動骨組みが足りません。「描画」タブで「見本の骨組みを出す」か、関節を6つ以上（腰を含む）置いてから押してください。");
+return;
+}
+ana.manualSkel=skel;
+ana.diffSig="";
+anaRenderDiffs(true);
+anaShowConfirm("🦴 手動骨組みを「今の球」として取り込みました。角度差を確認してください。");
+});
+$("anaGotoDraw").addEventListener("click",function(){ setTab("draw");});
+
 /* ---------- 選手ごとの保存（localStorage） ---------- */
 var PLAYER_KEY="formComparePlayersV1";
 var playerRecords=[],playerStorageOk=true,saveIncludeTags=true;
@@ -3386,6 +5612,7 @@ var str=function(v){ return typeof v==="string"?v:"";};
 var tagsIn=Array.isArray(r.tags)?r.tags:[];
 return {
 id:str(r.id)||("p"+Date.now()+"-"+Math.floor(Math.random()*100000)),
+playerId:str(r.playerId).slice(0,80)||null,
 name:r.name.slice(0,60),
 date:/^\d{4}-\d{2}-\d{2}$/.test(str(r.date))?r.date:todayStr(),
 memo:str(r.memo).slice(0,2000),
@@ -3397,7 +5624,11 @@ result:typeof t.result==="string"?t.result.slice(0,40):null,
 time:Math.max(0,num(t.time,0)),mode:t.mode==="bat"?"bat":"pitch",
 ytId:/^[A-Za-z0-9_-]{11}$/.test(str(t.ytId))?t.ytId:null,
 ytTime:Math.max(0,num(t.ytTime,num(t.time,0))),
-src:t.src==="camera"?"camera":null};
+src:t.src==="camera"?"camera":null,
+durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
+durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
+delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
+note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null};
 }),
 durPre:clamp(num(r.durPre,3),0,30),durPost:clamp(num(r.durPost,5),0,30),
 joints:Array.isArray(r.joints)?r.joints.slice(0,JOINTS.length).map(function(pt){
@@ -3449,6 +5680,9 @@ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 function renderPlayers(){
 var names=[];
 playerRecords.forEach(function(r){ if(names.indexOf(r.name)<0) names.push(r.name);});
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready){
+playerReg.players.forEach(function(pl){ if(names.indexOf(pl.name)<0) names.push(pl.name);});
+}
 names.sort();
 $("playerNameList").innerHTML=names.map(function(n){
 return '<option value="'+escapeHtml(n)+'">';
@@ -3507,6 +5741,7 @@ setPlayerStatus("<strong>この環境では端末内保存（localStorage）が�
 }
 }
 function restorePlayerRecord(rec){
+if(typeof ensurePlayerForRecord==="function") ensurePlayerForRecord(rec);
 setSport(rec.sport==="bat"?"bat":"pitch");
 tags=(rec.tags||[]).map(function(t){ return Object.assign({},t);});
 tagSeq=tags.reduce(function(m,t){ return Math.max(m,(t.id||0)+1);},1);
@@ -3529,6 +5764,7 @@ setPlayerStatus("<span class=\"ok\">「"+escapeHtml(rec.name)+"」の記録を�
 setPlayerStatus("<span class=\"ok\">「"+escapeHtml(rec.name)+"」の記録を呼び出しました</span>（タグ"+tags.length+"件）。動画ファイル自体は保存されていないので、同じ動画を「比較」タブで選び直すと、タグの時刻がそのまま使えます。");
 }
 $("tagStatus").textContent="「"+rec.name+"」の記録を呼び出しました（タグ"+tags.length+"件）。";
+if(typeof capturePlayerState==="function") capturePlayerState();
 setTab("tagging");
 }
 $("playerIncludeTags").addEventListener("click",function(){
@@ -3545,6 +5781,7 @@ return;
 }
 var rec={
 id:"p"+Date.now()+"-"+Math.floor(Math.random()*100000),
+playerId:null,
 name:name,
 date:$("playerDate").value||todayStr(),
 memo:$("playerMemo").value.trim(),
@@ -3556,6 +5793,7 @@ shapes:JSON.parse(JSON.stringify(shapes)),
 videoName:$("nameA").textContent,
 createdAt:Date.now()
 };
+if(typeof attachRecordToPlayer==="function") attachRecordToPlayer(rec);
 playerRecords.push(rec);
 var ok=persistPlayerRecords();
 renderPlayers();
@@ -3566,7 +5804,13 @@ setPlayerStatus(ok
 $("playerFilter").addEventListener("change",renderPlayers);
 $("playerExportJson").addEventListener("click",function(){
 if(!playerRecords.length){ setPlayerStatus("書き出す記録がありません。先に保存してください。"); return;}
-var blob=new Blob([JSON.stringify({app:"form-compare",version:1,records:playerRecords},null,2)],{type:"application/json"});
+var payload={app:"form-compare",version:2,records:playerRecords};
+if(typeof playerReg!=="undefined"&&playerReg&&playerReg.ready){
+capturePlayerState();
+payload.players=playerReg.players; payload.currentPlayerId=playerReg.currentId;
+payload.playerData=playerReg.data;
+}
+var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
 var url=URL.createObjectURL(blob);
 var a=document.createElement("a");
 a.href=url; a.download="form-compare-players-"+todayStr()+".json";
@@ -3589,8 +5833,10 @@ if(!r) return;
 if(playerRecords.some(function(x){ return x.id===r.id;})) return;
 playerRecords.push(r); added++;
 });
+var regMsg="";
+if(typeof importPlayerRegistry==="function") regMsg=importPlayerRegistry(data);
 persistPlayerRecords(); renderPlayers();
-setPlayerStatus("<span class=\"ok\">JSONから"+added+"件を取り込みました。</span>");
+setPlayerStatus("<span class=\"ok\">JSONから記録"+added+"件を取り込みました。</span>"+regMsg);
 }catch(err){
 setPlayerStatus("<strong>JSONを読み取れませんでした。</strong>このアプリで書き出したファイルを選んでください。");
 }
@@ -3600,6 +5846,1045 @@ e.target.value="";
 });
 /* 軽量化：保存記録の読み込みと一覧描画は、初期表示では行わず
    「保存」タブを初めて開いたときに行う（setTabから呼ばれる） */
+
+/* ---------- 選手登録・切替（選手ごとにデータを分けて自動保存） ----------
+   入口トップ／撮影／映像分析の「今の選手」で切り替えると、その選手の
+   今日のベスト（球種別）・タグ・保存記録・設定（投球/打撃、ディレイ秒数、
+   切り出し範囲、スロー速度、骨組みの見た目、メモ等）がすぐ読み込まれる。
+   データは選手IDごとに localStorage へ分けて保存し、切り替え前・変更時・
+   定期的に自動保存する。未選択時は「共通」バケット（従来の保存先と互換）。
+   ソールフレンズ20名は初期候補としてワンタップ登録できる。 */
+var PLAYER_REG_KEY="formComparePlayerRegistryV2";
+var PLAYER_COMMON="__common__";
+var SOLE_FRIENDS=[
+{name:"大森",num:"0",pos:"外野",bats:"右",throws:"右"},
+{name:"りょう",num:"22",pos:"投手",bats:"両",throws:"右"},
+{name:"ゆろ",num:"3",pos:"捕手",bats:"右",throws:"右"},
+{name:"福田",num:"23",pos:"遊撃",bats:"右",throws:"右"},
+{name:"髙鹿",num:"18",pos:"内野",bats:"右",throws:"右"},
+{name:"やぶ",num:"33",pos:"外野",bats:"左",throws:"右"},
+{name:"いつき",num:"7",pos:"二塁",bats:"右",throws:"右"},
+{name:"和田",num:"41",pos:"内野",bats:"右",throws:"右"},
+{name:"はると",num:"10",pos:"内野",bats:"右",throws:"右"},
+{name:"伊藤翼",num:"87",pos:"外野",bats:"右",throws:"右"},
+{name:"はるき",num:"46",pos:"外野",bats:"右",throws:"右"},
+{name:"中山",num:"25",pos:"内野",bats:"右",throws:"右"},
+{name:"小柳",num:"42",pos:"内野",bats:"右",throws:"右"},
+{name:"小玉",num:"27",pos:"内野",bats:"右",throws:"右"},
+{name:"めーご",num:"11",pos:"内野",bats:"右",throws:"右"},
+{name:"てると",num:"99",pos:"投手",bats:"右",throws:"右"},
+{name:"そーま",num:"54",pos:"一塁",bats:"右",throws:"右"},
+{name:"しゅーと",num:"15",pos:"外野",bats:"右",throws:"右"},
+{name:"森田",num:"6",pos:"外野",bats:"左",throws:"左"},
+{name:"つばさ",num:"26",pos:"外野",bats:"左",throws:"左"}];
+var playerReg={ready:false,players:[],currentId:"",data:{},editingId:"",
+applying:false,storageOk:true,lastSig:"",lastMsg:"",autosaveTimer:null};
+function playerBucketId(){ return (typeof playerReg!=="undefined"&&playerReg&&playerReg.currentId)||PLAYER_COMMON;}
+function playerBucket(id){
+id=id||playerBucketId();
+if(!playerReg.data[id]||typeof playerReg.data[id]!=="object") playerReg.data[id]={};
+return playerReg.data[id];
+}
+function currentPlayer(){
+for(var i=0;i<playerReg.players.length;i++){
+if(playerReg.players[i].id===playerReg.currentId) return playerReg.players[i];
+}
+return null;
+}
+function playerLabel(pl){
+if(!pl) return "選手未選択（共通）";
+return pl.name+(pl.num!==""&&pl.num!==null&&pl.num!==undefined?" #"+pl.num:"");
+}
+function currentPlayerLabel(){ if(typeof playerReg==="undefined"||!playerReg||!playerReg.ready) return "選手未選択（共通）"; return playerLabel(currentPlayer());}
+function playerSubLabel(pl){
+if(!pl) return "";
+var parts=[];
+if(pl.pos) parts.push(pl.pos);
+if(pl.throws) parts.push(pl.throws+"投げ");
+if(pl.bats) parts.push(pl.bats+"打ち");
+return parts.join("・");
+}
+function sanitizePlayer(r){
+if(!r||typeof r!=="object"||typeof r.name!=="string"||!r.name.trim()) return null;
+var str=function(v){ return typeof v==="string"?v:"";};
+return {
+id:str(r.id).slice(0,80)||("pl"+Date.now()+"-"+Math.floor(Math.random()*1000000)),
+name:r.name.trim().slice(0,60),
+num:str(r.num).replace(/[^0-9]/g,"").slice(0,3),
+pos:str(r.pos).slice(0,20),
+throws:["右","左"].indexOf(r.throws)>=0?r.throws:"",
+bats:["右","左","両"].indexOf(r.bats)>=0?r.bats:"",
+createdAt:isFinite(parseFloat(r.createdAt))?parseFloat(r.createdAt):Date.now(),
+updatedAt:isFinite(parseFloat(r.updatedAt))?parseFloat(r.updatedAt):Date.now()};
+}
+function sanitizeTagList(list){
+if(!Array.isArray(list)) return [];
+var num=function(v,d){ v=parseFloat(v); return isFinite(v)?v:d;};
+return list.filter(function(t){ return t&&typeof t==="object"&&typeof t.label==="string";})
+.slice(0,500).map(function(t){
+return {id:num(t.id,0),label:t.label.slice(0,80),
+pitch:typeof t.pitch==="string"?t.pitch.slice(0,40):null,
+result:typeof t.result==="string"?t.result.slice(0,40):null,
+time:Math.max(0,num(t.time,0)),mode:t.mode==="bat"?"bat":"pitch",
+ytId:/^[A-Za-z0-9_-]{11}$/.test(t.ytId||"")?t.ytId:null,
+ytTime:Math.max(0,num(t.ytTime,num(t.time,0))),
+src:t.src==="camera"?"camera":null,
+durPre:isFinite(parseFloat(t.durPre))?clamp(parseFloat(t.durPre),0,30):null,
+durPost:isFinite(parseFloat(t.durPost))?clamp(parseFloat(t.durPost),0,30):null,
+delaySec:isFinite(parseFloat(t.delaySec))?clamp(parseFloat(t.delaySec),0,60):null,
+note:typeof t.note==="string"&&t.note?t.note.slice(0,300):null};
+});
+}
+function sanitizeSkelRaw(raw){
+if(!raw||typeof raw!=="object"||!Array.isArray(raw.pts)) return null;
+var pts=raw.pts.slice(0,12).map(function(pt){
+return pt&&isFinite(parseFloat(pt.x))&&isFinite(parseFloat(pt.y))
+?{x:clamp(parseFloat(pt.x),0,1),y:clamp(parseFloat(pt.y),0,1)}:null;});
+while(pts.length<12) pts.push(null);
+if(pts.filter(Boolean).length<6||!pts[7]) return null;
+return {pts:pts,
+aspect:isFinite(parseFloat(raw.aspect))?clamp(parseFloat(raw.aspect),0.2,5):1,
+at:isFinite(parseFloat(raw.at))?parseFloat(raw.at):Date.now(),
+frameAt:isFinite(parseFloat(raw.frameAt))?parseFloat(raw.frameAt):0,
+src:typeof raw.src==="string"?raw.src.slice(0,30):"",
+pitch:typeof raw.pitch==="string"?raw.pitch.slice(0,40):null};
+}
+function loadPlayerRegistry(){
+try{
+var raw=window.localStorage.getItem(PLAYER_REG_KEY);
+var data=raw?JSON.parse(raw):null;
+if(data&&typeof data==="object"){
+playerReg.players=(Array.isArray(data.players)?data.players:[])
+.map(sanitizePlayer).filter(Boolean);
+var seen={};
+playerReg.players=playerReg.players.filter(function(pl){
+if(seen[pl.id]) return false; seen[pl.id]=1; return true;});
+playerReg.data=data.data&&typeof data.data==="object"?data.data:{};
+playerReg.currentId=typeof data.currentId==="string"?data.currentId:"";
+if(playerReg.currentId&&!playerReg.players.some(function(pl){
+return pl.id===playerReg.currentId;})) playerReg.currentId="";
+}
+playerReg.storageOk=true;
+}catch(e){ playerReg.storageOk=false;}
+}
+function persistPlayerRegistry(){
+try{
+window.localStorage.setItem(PLAYER_REG_KEY,JSON.stringify({
+players:playerReg.players,currentId:playerReg.currentId,data:playerReg.data}));
+playerReg.storageOk=true;
+return true;
+}catch(e){ playerReg.storageOk=false; return false;}
+}
+/* 今の画面の状態を、今の選手（または共通）のバケットへ書き込む */
+function capturePlayerState(){
+if(typeof playerReg==="undefined"||!playerReg||!playerReg.ready||playerReg.applying) return;
+var b=playerBucket();
+b.best={date:ana.bestDate,show:ana.bestShow,selMode:ana.bestSelMode,
+selPitch:ana.bestSelPitch,lastPitchType:ana.lastPitchType,
+slots:JSON.parse(JSON.stringify(ana.bestSlots)),
+counts:Object.assign({},ana.bestCounts),
+lastEval:JSON.parse(JSON.stringify(ana.bestLastEval))};
+b.settings={sport:sport,delaySec:delay.sec,durPre:durPre,durPost:durPost,
+durLoop:durLoop,anaSpeed:ana.speed,shootMode:shootMode,
+memo:$("playerMemo").value,date:$("playerDate").value||todayStr(),
+skelJoint:skelStyle.joint,skelLine:skelStyle.line};
+if(typeof archiveBestInto==="function") archiveBestInto(b,b.best);
+b.tags=JSON.parse(JSON.stringify(tags));
+b.prev=ana.prev?JSON.parse(JSON.stringify(ana.prev)):null;
+b.joints=JSON.parse(JSON.stringify(joints));
+b.shapes=JSON.parse(JSON.stringify(shapes));
+b.updatedAt=Date.now();
+var sig="";
+try{ sig=JSON.stringify(b);}catch(e){}
+if(sig!==playerReg.lastSig){ playerReg.lastSig=sig; persistPlayerRegistry();}
+}
+function schedulePlayerAutosave(){
+if(typeof playerReg==="undefined"||!playerReg||!playerReg.ready||playerReg.applying) return;
+if(playerReg.autosaveTimer) clearTimeout(playerReg.autosaveTimer);
+playerReg.autosaveTimer=setTimeout(function(){
+playerReg.autosaveTimer=null;
+capturePlayerState();
+renderPlayerSwitchers();
+},600);
+}
+function playerCounts(id){
+var b=playerReg.data[id]||{};
+var bestCount=0;
+if(b.best&&b.best.date===todayStr()&&b.best.slots){
+bestCount=Object.keys(b.best.slots).filter(function(k){ return !!b.best.slots[k];}).length;
+}
+var pl=null;
+playerReg.players.forEach(function(x){ if(x.id===id) pl=x;});
+var recCount=playerRecords.filter(function(r){
+return (id&&r.playerId===id)||(pl&&r.name===pl.name);
+}).length;
+return {best:bestCount,tags:Array.isArray(b.tags)?b.tags.length:0,records:recCount};
+}
+function applyPlayerState(){
+var b=playerBucket(),st=b.settings||{};
+playerReg.applying=true;
+try{
+setSport(st.sport==="bat"?"bat":"pitch");
+if([5,10,15,30].indexOf(st.delaySec)>=0) delay.sec=st.delaySec;
+document.querySelectorAll("[data-delay-sec],[data-ana-delay-sec],[data-big-delay-sec]")
+.forEach(function(btn){
+var v=btn.dataset.delaySec||btn.dataset.anaDelaySec||btn.dataset.bigDelaySec;
+btn.setAttribute("aria-pressed",String(parseInt(v,10)===delay.sec));
+});
+if(delay.on) delay.shownAt=0;
+durLoop=st.durLoop===true;
+setDur(typeof st.durPre==="number"?st.durPre:3,typeof st.durPost==="number"?st.durPost:5);
+anaSetSpeed([1,0.5,0.25].indexOf(st.anaSpeed)>=0?st.anaSpeed:1);
+/* 撮影画面の表示だけ合わせる（選手切替でカメラは勝手に起動しない） */
+shootMode=st.shootMode==="delay"?"delay":"live";
+$("shootView").dataset.shoot=shootMode;
+$("shootLiveBtn").setAttribute("aria-pressed",String(shootMode==="live"));
+$("shootDelayBtn").setAttribute("aria-pressed",String(shootMode==="delay"));
+$("shootNote").textContent=shootMode==="delay"
+?"今は「ディレイ」を表示中です。録画中に下の球種ボタンを押すと、遅延秒数を引いた時刻でタグが付きます（範囲は遅延秒数と同じ長さ）。"
+:"今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。";
+if(isFinite(parseFloat(st.skelJoint))) skelStyle.joint=clamp(parseFloat(st.skelJoint),2,12);
+if(isFinite(parseFloat(st.skelLine))) skelStyle.line=clamp(parseFloat(st.skelLine),1,5);
+$("skelJointSize").value=skelStyle.joint;
+$("skelLineSize").value=skelStyle.line;
+applySkelStyle();
+/* 今日のベスト（球種別）をこの選手のものに差し替える */
+ana.bestFlashUntil=0;
+anaBestLoad();
+ana.lastPitch=null;
+ana.prev=sanitizeSkelRaw(b.prev);
+ana.diffSig=""; ana.bestSig=""; ana.prevSig="";
+/* タグ・骨組み・線 */
+tags=sanitizeTagList(b.tags);
+tagSeq=tags.reduce(function(m,t){ return Math.max(m,(t.id||0)+1);},1);
+pendingTagId=null; tagFilter="all"; clipPlay=null;
+if(Array.isArray(b.joints)){
+joints=b.joints.slice(0,JOINTS.length).map(function(pt){
+return pt&&isFinite(parseFloat(pt.x))&&isFinite(parseFloat(pt.y))
+?{x:clamp(parseFloat(pt.x),0,1),y:clamp(parseFloat(pt.y),0,1)}:null;});
+while(joints.length<JOINTS.length) joints.push(null);
+}else{
+joints=new Array(JOINTS.length).fill(null);
+}
+shapes=Array.isArray(b.shapes)?JSON.parse(JSON.stringify(b.shapes)):[];
+redrawShapes(); renderSkel(); renderTags();
+if(typeof refreshExpSources==="function") refreshExpSources();
+anaRenderDiffs(true);
+/* 保存タブ側もこの選手に合わせる */
+var pl=currentPlayer();
+$("playerName").value=pl?pl.name:"";
+$("playerMemo").value=typeof st.memo==="string"?st.memo:"";
+$("playerDate").value=/^\d{4}-\d{2}-\d{2}$/.test(st.date||"")?st.date:todayStr();
+if(playersLoaded){
+renderPlayers();
+var filter=$("playerFilter");
+if(pl&&Array.prototype.some.call(filter.options,function(o){ return o.value===pl.name;})){
+filter.value=pl.name; renderPlayers();
+}
+}
+}finally{
+playerReg.applying=false;
+}
+playerReg.lastSig="";
+try{ playerReg.lastSig=JSON.stringify(playerBucket());}catch(e){}
+renderPlayerSwitchers();
+renderPlayerRegistryList();
+if(typeof renderBestExport==="function") renderBestExport();
+}
+function selectPlayer(id,opts){
+opts=opts||{};
+if(!playerReg.ready) return false;
+if(id&&!playerReg.players.some(function(pl){ return pl.id===id;})) id="";
+if(id===playerReg.currentId&&!opts.force){ renderPlayerSwitchers(); return true;}
+if(cam.mode==="recording"&&!opts.force){
+playerReg.lastMsg="録画中は選手を切り替えられません。録画を止めてから切り替えてください（タグが混ざるのを防ぐためです）。";
+renderPlayerSwitchers();
+return false;
+}
+capturePlayerState();
+playerReg.currentId=id||"";
+persistPlayerRegistry();
+applyPlayerState();
+var c=playerCounts(playerBucketId());
+playerReg.lastMsg="✓ "+currentPlayerLabel()+"を読み込みました（今日のベスト"+c.best+
+"球種・タグ"+c.tags+"件・保存記録"+c.records+"件）。";
+renderPlayerSwitchers();
+return true;
+}
+function renderPlayerSwitchers(){
+if(!playerReg.ready) return;
+var pl=currentPlayer(),c=playerCounts(playerBucketId());
+var optsHtml='<option value="">選手未選択（共通）</option>'+playerReg.players.map(function(x){
+return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(playerLabel(x))+
+(playerSubLabel(x)?"（"+escapeHtml(playerSubLabel(x))+"）":"")+"</option>";
+}).join("");
+document.querySelectorAll("[data-player-switch]").forEach(function(box){
+var sel=box.querySelector(".ps-select");
+sel.innerHTML=optsHtml;
+sel.value=playerReg.currentId||"";
+var summary=box.querySelector(".ps-summary");
+var html="";
+if(playerReg.lastMsg){
+var warn=playerReg.lastMsg.indexOf("録画中")===0;
+html+='<span class="'+(warn?"ps-warn":"ps-loaded")+'">'+escapeHtml(playerReg.lastMsg)+"</span><br>";
+}
+if(pl){
+html+="<b>"+escapeHtml(playerLabel(pl))+"</b>"+
+(playerSubLabel(pl)?"（"+escapeHtml(playerSubLabel(pl))+"）":"")+
+" のデータです：今日のベスト"+c.best+"球種・タグ"+c.tags+"件・保存記録"+c.records+
+"件。切り替えると、その選手のものにすぐ差し替わります。";
+}else if(playerReg.players.length){
+html+="選手を選ぶと、その選手の今日のベスト・タグ・記録・設定がすぐ読み込まれます（今は共通データです）。";
+}else{
+html+="まだ選手が登録されていません。「＋ 選手を登録・編集」から登録すると、選手ごとにベスト・タグ・設定を分けて保存できます。";
+}
+if(!playerReg.storageOk){
+html+='<br><span class="ps-warn">この環境では端末内保存が使えないため、選手データは画面を開いている間だけ残ります。</span>';
+}
+summary.innerHTML=html;
+});
+}
+function setRegStatus(html){ $("regStatus").innerHTML=html;}
+function findPlayerByName(name){
+name=(name||"").trim();
+for(var i=0;i<playerReg.players.length;i++){
+if(playerReg.players[i].name===name) return playerReg.players[i];
+}
+return null;
+}
+function addPlayer(data){
+var pl=sanitizePlayer(Object.assign({},data,{
+id:"pl"+Date.now()+"-"+Math.floor(Math.random()*1000000),
+createdAt:Date.now(),updatedAt:Date.now()}));
+if(!pl) return null;
+playerReg.players.push(pl);
+playerBucket(pl.id);
+persistPlayerRegistry();
+return pl;
+}
+function renderCandidates(){
+var grid=$("candGrid");
+var rest=SOLE_FRIENDS.filter(function(m){ return !findPlayerByName(m.name);});
+$("candHead").style.display=rest.length?"":"none";
+grid.innerHTML="";
+rest.forEach(function(m){
+var btn=document.createElement("button");
+btn.type="button";
+btn.textContent=m.name+" #"+m.num;
+btn.setAttribute("aria-label",m.name+"（背番号"+m.num+"）を登録して選ぶ");
+btn.addEventListener("click",function(){
+var pl=addPlayer(m);
+if(pl&&selectPlayer(pl.id)){
+setRegStatus('<span class="ok">「'+escapeHtml(pl.name)+' #'+escapeHtml(pl.num)+
+'」を登録して選びました。</span>今日のベスト・タグ・設定はこの選手用に分かれて保存されます。');
+}
+renderCandidates(); renderPlayerRegistryList(); renderPlayerSwitchers();
+});
+grid.appendChild(btn);
+});
+var soleBtn=$("soleImport");
+soleBtn.disabled=!rest.length;
+soleBtn.innerHTML=rest.length
+?"⚾ ソールフレンズ20名をワンタップで一括登録<small>背番号・投打・守備位置つき。登録済みの選手は重複しません（未登録"+rest.length+"名）</small>"
+:"⚾ ソールフレンズ20名は登録済みです<small>上の「今の選手」からすぐ切り替えられます</small>";
+}
+function renderPlayerRegistryList(){
+if(!playerReg.ready) return;
+$("regCount").textContent=playerReg.players.length?"（"+playerReg.players.length+"名）":"";
+$("regEmpty").classList.toggle("hidden",playerReg.players.length>0);
+var list=$("regList"); list.innerHTML="";
+playerReg.players.forEach(function(pl){
+var c=playerCounts(pl.id);
+var card=document.createElement("div");
+card.className="reg-card"+(pl.id===playerReg.currentId?" current":"");
+card.innerHTML='<div class="rc-head"><span class="rc-name">'+escapeHtml(pl.name)+"</span>"+
+(pl.num?'<span class="rc-num">#'+escapeHtml(pl.num)+"</span>":"")+
+(pl.id===playerReg.currentId?'<span class="rc-badge">今の選手</span>':"")+
+(playerSubLabel(pl)?'<span class="rc-meta">'+escapeHtml(playerSubLabel(pl))+"</span>":"")+
+'</div><div class="rc-counts">今日のベスト'+c.best+"球種・タグ"+c.tags+"件・保存記録"+c.records+"件</div>";
+var row=document.createElement("div"); row.className="btnrow"; row.style.marginTop="10px";
+var selBtn=document.createElement("button");
+selBtn.className="btn"+(pl.id===playerReg.currentId?"":" primary");
+selBtn.textContent=pl.id===playerReg.currentId?"選択中":"この選手にする";
+selBtn.disabled=pl.id===playerReg.currentId;
+selBtn.addEventListener("click",function(){
+if(selectPlayer(pl.id)){
+setRegStatus('<span class="ok">「'+escapeHtml(playerLabel(pl))+
+'」を読み込みました。</span>撮影・映像分析の画面でもこの選手のデータになります。');
+}
+});
+var editBtn=document.createElement("button");
+editBtn.className="btn"; editBtn.textContent="編集";
+editBtn.addEventListener("click",function(){ startEditPlayer(pl);});
+var delBtn=document.createElement("button");
+delBtn.className="btn danger"; delBtn.textContent="消す";
+delBtn.addEventListener("click",function(){
+if(delBtn.dataset.armed!=="1"){
+delBtn.dataset.armed="1";
+delBtn.textContent="本当に消す？もう一度押す";
+setTimeout(function(){ delBtn.dataset.armed=""; delBtn.textContent="消す";},4000);
+return;
+}
+deletePlayer(pl);
+});
+row.appendChild(selBtn); row.appendChild(editBtn); row.appendChild(delBtn);
+card.appendChild(row);
+list.appendChild(card);
+});
+renderCandidates();
+}
+function startEditPlayer(pl){
+playerReg.editingId=pl.id;
+$("regName").value=pl.name;
+$("regNum").value=pl.num||"";
+$("regThrows").value=pl.throws||"";
+$("regBats").value=pl.bats||"";
+$("regPos").value=pl.pos||"";
+$("regSave").textContent="✓ この内容で更新する";
+$("regCancel").classList.remove("hidden");
+setRegStatus("「"+escapeHtml(playerLabel(pl))+"」を編集中です。直したら「この内容で更新する」を押してください。");
+$("regBox").scrollIntoView({behavior:"smooth",block:"start"});
+$("regName").focus();
+}
+function cancelEditPlayer(){
+playerReg.editingId="";
+$("regName").value=""; $("regNum").value="";
+$("regThrows").value=""; $("regBats").value=""; $("regPos").value="";
+$("regSave").textContent="＋ この選手を登録して選ぶ";
+$("regCancel").classList.add("hidden");
+}
+function deletePlayer(pl){
+var wasCurrent=pl.id===playerReg.currentId;
+playerReg.players=playerReg.players.filter(function(x){ return x.id!==pl.id;});
+delete playerReg.data[pl.id];
+if(playerReg.editingId===pl.id) cancelEditPlayer();
+persistPlayerRegistry();
+if(wasCurrent){
+playerReg.currentId="";
+persistPlayerRegistry();
+applyPlayerState();
+playerReg.lastMsg="「"+pl.name+"」を削除し、選手未選択（共通）に戻しました。";
+}
+renderPlayerSwitchers(); renderPlayerRegistryList();
+if(playersLoaded) renderPlayers();
+setRegStatus("「"+escapeHtml(playerLabel(pl))+
+"」の登録と、その選手のベスト・タグ・設定を消しました。（手動で保存した記録は一覧に残っています。不要なら記録ごとに消してください）");
+}
+function savePlayerFromForm(){
+var name=$("regName").value.trim();
+if(!name){
+setRegStatus("<strong>選手名を入れてください。</strong>");
+$("regName").focus();
+return;
+}
+var data={name:name,num:$("regNum").value.trim(),
+throws:$("regThrows").value,bats:$("regBats").value,pos:$("regPos").value.trim()};
+var dup=findPlayerByName(name);
+if(playerReg.editingId){
+var pl=null;
+playerReg.players.forEach(function(x){ if(x.id===playerReg.editingId) pl=x;});
+if(!pl){ cancelEditPlayer(); return;}
+if(dup&&dup.id!==pl.id){
+setRegStatus("<strong>同じ名前の選手がすでに登録されています。</strong>名前を変えるか、その選手を選んでください。");
+return;
+}
+var oldName=pl.name;
+Object.assign(pl,sanitizePlayer(Object.assign({},data,{id:pl.id,
+createdAt:pl.createdAt,updatedAt:Date.now()})));
+/* 保存記録の名前・紐付けも追随させる */
+playerRecords.forEach(function(r){
+if(r.playerId===pl.id||(!r.playerId&&r.name===oldName)){
+r.playerId=pl.id; r.name=pl.name;
+}
+});
+persistPlayerRecords();
+persistPlayerRegistry();
+cancelEditPlayer();
+if(pl.id===playerReg.currentId){
+$("playerName").value=pl.name;
+capturePlayerState();
+}
+renderPlayerSwitchers(); renderPlayerRegistryList();
+if(playersLoaded) renderPlayers();
+setRegStatus('<span class="ok">「'+escapeHtml(playerLabel(pl))+'」を更新しました。</span>');
+return;
+}
+if(dup){
+if(selectPlayer(dup.id)){
+setRegStatus('<span class="ok">「'+escapeHtml(playerLabel(dup))+
+'」は登録済みなので、その選手を選びました。</span>背番号などを変えたいときは一覧の「編集」からどうぞ。');
+}
+return;
+}
+var created=addPlayer(data);
+cancelEditPlayer();
+if(created&&selectPlayer(created.id)){
+setRegStatus('<span class="ok">「'+escapeHtml(playerLabel(created))+
+'」を登録して選びました。</span>今日のベスト・タグ・設定はこの選手用に分かれて自動保存されます。');
+}
+renderPlayerRegistryList();
+}
+/* 保存記録との連携 */
+function ensurePlayerForRecord(rec){
+if(!playerReg.ready||!rec) return;
+var pl=null;
+if(rec.playerId){
+playerReg.players.forEach(function(x){ if(x.id===rec.playerId) pl=x;});
+}
+if(!pl) pl=findPlayerByName(rec.name);
+if(!pl) pl=addPlayer({name:rec.name});
+if(pl){
+rec.playerId=pl.id;
+if(pl.id!==playerReg.currentId) selectPlayer(pl.id);
+}
+}
+function attachRecordToPlayer(rec){
+if(!playerReg.ready||!rec) return;
+var pl=findPlayerByName(rec.name);
+if(!pl) pl=addPlayer({name:rec.name});
+if(!pl) return;
+rec.playerId=pl.id;
+if(pl.id!==playerReg.currentId){
+/* 別の選手名で保存した場合は、その選手のタグ・設定もこの記録に合わせる */
+var b=playerBucket(pl.id);
+b.tags=JSON.parse(JSON.stringify(rec.tags||[]));
+b.settings=Object.assign({},b.settings||{},
+{sport:rec.sport,durPre:rec.durPre,durPost:rec.durPost,
+memo:rec.memo,date:rec.date});
+persistPlayerRegistry();
+}
+renderPlayerSwitchers(); renderPlayerRegistryList();
+}
+function importPlayerRegistry(data){
+if(!playerReg.ready||!data||typeof data!=="object"||!Array.isArray(data.players)) return "";
+var added=0,idMap={};
+data.players.forEach(function(r0){
+var incoming=sanitizePlayer(r0);
+if(!incoming) return;
+var existing=null;
+playerReg.players.forEach(function(x){ if(x.id===incoming.id) existing=x;});
+if(!existing) existing=findPlayerByName(incoming.name);
+if(existing){ idMap[incoming.id]=existing.id; return;}
+playerReg.players.push(incoming);
+idMap[incoming.id]=incoming.id;
+added++;
+});
+if(data.playerData&&typeof data.playerData==="object"){
+Object.keys(data.playerData).forEach(function(oldId){
+var newId=idMap[oldId]||(oldId===PLAYER_COMMON?PLAYER_COMMON:null);
+if(!newId) return;
+var bucket=data.playerData[oldId];
+if(bucket&&typeof bucket==="object"&&!playerReg.data[newId]){
+playerReg.data[newId]=bucket;
+}
+});
+}
+persistPlayerRegistry();
+renderPlayerSwitchers(); renderPlayerRegistryList();
+return added?"選手"+added+"名も取り込みました。":"";
+}
+function initPlayerRegistry(){
+if(playerReg.ready) return;
+loadPlayerRegistry();
+playerReg.ready=true;
+ensurePlayers();
+/* 既存の保存記録にある選手名は、自動で登録しておく（すぐ選べるように） */
+var migrated=0;
+playerRecords.forEach(function(r){
+if(!findPlayerByName(r.name)){
+var pl=addPlayer({name:r.name});
+if(pl){ r.playerId=pl.id; migrated++;}
+}else if(!r.playerId){
+r.playerId=findPlayerByName(r.name).id;
+}
+});
+if(migrated) persistPlayerRecords();
+document.querySelectorAll("[data-player-switch]").forEach(function(box){
+box.querySelector(".ps-select").addEventListener("change",function(ev){
+selectPlayer(ev.target.value);
+});
+box.querySelector(".ps-manage").addEventListener("click",function(){
+setTab("save");
+setTimeout(function(){
+$("regBox").scrollIntoView({behavior:"smooth",block:"start"});
+$("regName").focus();
+},60);
+});
+});
+$("regSave").addEventListener("click",savePlayerFromForm);
+$("regCancel").addEventListener("click",function(){
+cancelEditPlayer();
+setRegStatus("編集をやめました。");
+});
+$("regName").addEventListener("keydown",function(ev){
+if(ev.key==="Enter"){ ev.preventDefault(); savePlayerFromForm();}
+});
+$("soleImport").addEventListener("click",function(){
+var added=0,ryou=null;
+SOLE_FRIENDS.forEach(function(m){
+if(findPlayerByName(m.name)){
+if(m.name==="りょう") ryou=findPlayerByName(m.name);
+return;
+}
+var pl=addPlayer(m);
+if(pl){ added++; if(m.name==="りょう") ryou=pl;}
+});
+persistPlayerRegistry();
+renderPlayerRegistryList(); renderPlayerSwitchers();
+if(!playerReg.currentId&&ryou&&selectPlayer(ryou.id)){
+setRegStatus('<span class="ok">ソールフレンズ'+added+
+'名を登録し、「りょう #22」を選びました。</span>入口・撮影・映像分析の「今の選手」からいつでも切り替えられます。');
+}else{
+setRegStatus('<span class="ok">ソールフレンズ'+added+
+'名を登録しました。</span>「今の選手」から選ぶと、その選手のデータがすぐ読み込まれます。');
+}
+});
+/* 変更を取りこぼさないよう、定期保存と離脱時保存も行う */
+setInterval(function(){
+if(!playerReg.ready||playerReg.applying||document.hidden) return;
+capturePlayerState();
+},5000);
+window.addEventListener("beforeunload",function(){ capturePlayerState();});
+document.addEventListener("visibilitychange",function(){
+if(document.hidden) capturePlayerState();
+});
+if(typeof initBestExport==="function") initBestExport();
+if(playerReg.currentId){
+applyPlayerState();
+var c=playerCounts(playerBucketId());
+playerReg.lastMsg="✓ "+currentPlayerLabel()+"を読み込みました（今日のベスト"+c.best+
+"球種・タグ"+c.tags+"件・保存記録"+c.records+"件）。";
+renderPlayerSwitchers();
+}else{
+/* 共通データとして今の状態を保持（従来のベスト・設定を引き継ぐ） */
+var b=playerBucket(PLAYER_COMMON);
+if(b.settings||b.tags) applyPlayerState();
+else capturePlayerState();
+renderPlayerSwitchers(); renderPlayerRegistryList();
+}
+}
+
+
+/* ---------- その日のベストを出す（一覧・PNG・テキスト・共有） ----------
+ベストは選手バケットの bestHistory[日付] に日ごとに残るので、
+過去の日付を選んでも表示・書き出しできる。表示は選手×球種ごとで、
+ベスト角度・骨格・タグ時刻（録画内の時刻）と記録時刻を出す。 */
+var bestExp={scope:"current",ready:false,url:null};
+function archiveBestInto(bucket,payload){
+if(!bucket||!payload||typeof payload!=="object") return;
+var date=payload.date;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(date||"")) return;
+if(!bucket.bestHistory||typeof bucket.bestHistory!=="object") bucket.bestHistory={};
+bucket.bestHistory[date]=JSON.parse(JSON.stringify(payload));
+var dates=Object.keys(bucket.bestHistory).sort();
+while(dates.length>180){ delete bucket.bestHistory[dates.shift()];}
+}
+function noteBestResult(tag){
+if(!tag||!tag.pitch) return;
+var key=anaBestSport()==="bat"?"バッティング":tag.pitch;
+var best=ana.bestSlots[key];
+if(best&&best.tagTime!==null&&best.tagTime!==undefined&&
+Math.abs(best.tagTime-tag.time)<0.05){
+best.result=tag.result;
+anaBestSave(); ana.bestSig="";
+}
+}
+function bestPayloadFor(bucketId,date){
+var b=playerReg.data[bucketId]||{};
+if(date===todayStr()&&bucketId===playerBucketId()&&playerReg.ready){
+return {date:date,slots:ana.bestSlots,counts:ana.bestCounts};
+}
+if(b.bestHistory&&b.bestHistory[date]) return b.bestHistory[date];
+if(b.best&&b.best.date===date) return b.best;
+return null;
+}
+function bestRowsFor(bucketId,date){
+var payload=bestPayloadFor(bucketId,date);
+var rows=[],missing=[];
+var keys=PITCH_TYPES.map(function(d){ return d[0];}).concat(["バッティング"]);
+keys.forEach(function(key){
+var raw=payload&&payload.slots?payload.slots[key]:null;
+var best=raw?anaBestSanitize(raw,key==="バッティング"?"bat":"pitch"):null;
+if(best){
+rows.push({key:key,best:best,
+count:payload.counts&&isFinite(parseFloat(payload.counts[key]))
+?Math.round(parseFloat(payload.counts[key])):0});
+}else if(key!=="バッティング"){
+missing.push(key);
+}
+});
+return {rows:rows,missing:missing,payload:payload};
+}
+function bestExportPlayers(){
+if(bestExp.scope==="all"){
+var list=playerReg.players.map(function(pl){ return {id:pl.id,player:pl};});
+list.push({id:PLAYER_COMMON,player:null});
+return list;
+}
+return [{id:playerBucketId(),player:currentPlayer()}];
+}
+function bestAvailableDates(){
+var dates={};
+bestExportPlayers().forEach(function(entry){
+var b=playerReg.data[entry.id]||{};
+if(b.bestHistory) Object.keys(b.bestHistory).forEach(function(d){
+var payload=b.bestHistory[d];
+if(payload&&payload.slots&&Object.keys(payload.slots).some(function(k){
+return!!payload.slots[k];})) dates[d]=1;
+});
+if(b.best&&b.best.date&&b.best.slots&&
+Object.keys(b.best.slots).some(function(k){ return!!b.best.slots[k];})){
+dates[b.best.date]=1;
+}
+});
+if(bestRowsFor(playerBucketId(),todayStr()).rows.length) dates[todayStr()]=1;
+return Object.keys(dates).sort().reverse();
+}
+function bestSkelPoints(best,w,h,pad){
+var aspect=best.aspect||1;
+var pts=best.pts.map(function(pt){
+return pt?{x:pt.x*aspect,y:pt.y}:null;});
+var xs=pts.filter(Boolean).map(function(pt){ return pt.x;});
+var ys=pts.filter(Boolean).map(function(pt){ return pt.y;});
+if(!xs.length) return pts;
+var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs);
+var minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+var bw=Math.max(maxX-minX,0.05),bh=Math.max(maxY-minY,0.05);
+var scale=Math.min((w-pad*2)/bw,(h-pad*2)/bh);
+var ox=(w-bw*scale)/2,oy=(h-bh*scale)/2;
+return pts.map(function(pt){
+return pt?{x:ox+(pt.x-minX)*scale,y:oy+(pt.y-minY)*scale}:null;});
+}
+function bestSkelSvg(best){
+var pts=bestSkelPoints(best,100,124,10);
+var lines=SKEL_BONES.map(function(bone){
+var a=pts[bone[0]],b=pts[bone[1]];
+if(!a||!b) return "";
+return '<line x1="'+a.x.toFixed(1)+'" y1="'+a.y.toFixed(1)+
+'" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+
+'" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>';
+}).join("");
+var dots=pts.map(function(pt){
+return pt?'<circle cx="'+pt.x.toFixed(1)+'" cy="'+pt.y.toFixed(1)+
+'" r="3.4" fill="#111" stroke="#fbcfe8" stroke-width="1.6"/>':"";
+}).join("");
+return '<svg viewBox="0 0 100 124" role="img" aria-label="ベストの骨格">'+lines+dots+"</svg>";
+}
+function bestAnglesText(best){
+return ANA_BEST_NAMES.map(function(name){
+var v=best.angles?best.angles[name]:null;
+return name+" "+(v===null||v===undefined?"—":v+"°");
+}).join("／");
+}
+function bestMetaText(row){
+var best=row.best;
+var parts=[];
+parts.push("目安内 "+best.inCount+"/"+best.total);
+parts.push("目安外のずれ合計 "+Math.round(best.gap)+"°");
+if(row.count) parts.push("評価"+row.count+"球");
+parts.push(best.manual?"手動で決定":"自動更新");
+return parts.join("・");
+}
+function bestTimeText(best){
+var parts=[];
+if(best.tagTime!==null&&best.tagTime!==undefined){
+parts.push("タグ "+fmtClock(best.tagTime));
+}
+if(best.result) parts.push("結果 "+best.result);
+parts.push("記録 "+(best.timeLabel||"—"));
+return parts.join("・");
+}
+function buildBestExportText(date){
+var lines=[];
+var scopeLabel=bestExp.scope==="all"?"全選手":currentPlayerLabel();
+lines.push("🏆 その日のベスト（"+date+"・"+scopeLabel+"）");
+var any=false;
+bestExportPlayers().forEach(function(entry){
+var data=bestRowsFor(entry.id,date);
+if(bestExp.scope==="all"&&!data.rows.length) return;
+any=any||data.rows.length>0;
+lines.push("");
+lines.push("");
+if(!data.rows.length){
+lines.push("この日のベストはまだありません。");
+}else{
+data.rows.forEach(function(row){
+lines.push("・"+row.key+"："+bestTimeText(row.best)+"／"+bestMetaText(row));
+lines.push("　角度 "+bestAnglesText(row.best));
+});
+}
+if(data.missing.length&&bestExp.scope!=="all"){
+lines.push("まだベストがない球種："+data.missing.join("・"));
+}
+});
+if(!any){
+lines.push("");
+lines.push("この日のベストはまだ記録されていません。");
+}
+lines.push("");
+lines.push("※角度は画面上の2次元で測った目安です（個人差あり）。");
+return lines.join("\n");
+}
+function renderBestExport(){
+if(!bestExp.ready||typeof playerReg==="undefined"||!playerReg||!playerReg.ready) return;
+var dateEl=$("bestExpDate");
+if(!dateEl.value) dateEl.value=todayStr();
+var date=dateEl.value;
+$("bestExpScopeCurrent").setAttribute("aria-pressed",String(bestExp.scope==="current"));
+$("bestExpScopeAll").setAttribute("aria-pressed",String(bestExp.scope==="all"));
+/* ベストがある日付のチップ */
+var dates=bestAvailableDates();
+var datesBox=$("bestExpDates");
+datesBox.innerHTML=dates.length
+?'<span class="be-dates-label">ベストがある日：</span>'+dates.slice(0,14).map(function(d){
+return '<button type="button" data-best-date="'+d+'" aria-pressed="'+
+String(d===date)+'">'+d.slice(5).replace("-","/")+
+(d===todayStr()?"（今日）":"")+"</button>";
+}).join("")
+:'<span class="be-dates-label">ベストが記録された日は、ここに日付ボタンが出ます。</span>';
+var list=$("bestExpList");
+var html="",any=false;
+bestExportPlayers().forEach(function(entry){
+var data=bestRowsFor(entry.id,date);
+if(bestExp.scope==="all"&&!data.rows.length) return;
+any=any||data.rows.length>0;
+html+='<div class="be-player"><div class="be-player-head">'+
+escapeHtml(playerLabel(entry.player))+
+(playerSubLabel(entry.player)
+?'<span class="be-sub">'+escapeHtml(playerSubLabel(entry.player))+"</span>":"")+
+'<span class="be-sub">'+escapeHtml(date)+"・ベスト"+data.rows.length+"球種</span></div>";
+if(data.rows.length){
+html+='<div class="be-grid">'+data.rows.map(function(row){
+var best=row.best;
+var chips=ANA_BEST_NAMES.map(function(name){
+var v=best.angles?best.angles[name]:null;
+var j=v===null||v===undefined?null:anaGuideJudge(name,v,best.sport);
+return '<span class="be-chip'+(j&&j.state==="out"?" out":"")+'">'+name+
+" <b>"+(v===null||v===undefined?"—":v+"°")+"</b></span>";
+}).join("");
+return '<div class="be-card"><div class="be-skel">'+bestSkelSvg(best)+
+'</div><div class="be-main"><div class="be-pitch">'+escapeHtml(row.key)+
+'</div><div class="be-meta">'+escapeHtml(bestTimeText(best))+"<br>"+
+escapeHtml(bestMetaText(row))+'</div><div class="be-angles">'+chips+
+"</div></div></div>";
+}).join("")+"</div>";
+}
+if(data.missing.length&&bestExp.scope!=="all"){
+html+='<p class="be-missing">まだベストがない球種：'+
+escapeHtml(data.missing.join("・"))+
+"（球種ボタンを押すたびに自動で評価されます）</p>";
+}
+html+="</div>";
+});
+if(!any){
+html='<div class="be-empty"><b>'+escapeHtml(date)+
+"のベストはまだありません。</b><br>映像分析で球種ボタンを押すと、その日のベストが球種ごとに自動で決まり、ここに一覧表示されます。過去のベストは日ごとに残るので、日付を選んで見返せます。</div>"+html;
+}
+list.innerHTML=html;
+$("bestExpText").value=buildBestExportText(date);
+}
+function setBestExpStatus(html){ $("bestExpStatus").innerHTML=html;}
+function drawBestSkelCanvas(ctx,best,x,y,w,h){
+ctx.save();
+ctx.fillStyle="#000";
+ctx.beginPath();
+if(ctx.roundRect) ctx.roundRect(x,y,w,h,14); else ctx.rect(x,y,w,h);
+ctx.fill();
+ctx.strokeStyle="#414b34"; ctx.lineWidth=2; ctx.stroke();
+var pts=bestSkelPoints(best,w,h,18);
+ctx.strokeStyle="#f472b6"; ctx.lineWidth=5; ctx.lineCap="round";
+SKEL_BONES.forEach(function(bone){
+var a=pts[bone[0]],b=pts[bone[1]];
+if(!a||!b) return;
+ctx.beginPath(); ctx.moveTo(x+a.x,y+a.y); ctx.lineTo(x+b.x,y+b.y); ctx.stroke();
+});
+pts.forEach(function(pt){
+if(!pt) return;
+ctx.fillStyle="#111"; ctx.strokeStyle="#fbcfe8"; ctx.lineWidth=2;
+ctx.beginPath(); ctx.arc(x+pt.x,y+pt.y,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+});
+ctx.restore();
+}
+function makeBestExportPng(done){
+var date=$("bestExpDate").value||todayStr();
+var sections=[];
+bestExportPlayers().forEach(function(entry){
+var data=bestRowsFor(entry.id,date);
+if(bestExp.scope==="all"&&!data.rows.length) return;
+sections.push({entry:entry,data:data});
+});
+var W=1080,pad=44;
+var rowH=292,headH=86;
+var H=190;
+sections.forEach(function(sec){
+H+=headH+Math.max(sec.data.rows.length,1)*rowH+26;
+});
+H+=90;
+H=Math.min(H,9000);
+var canvas=document.createElement("canvas");
+canvas.width=W; canvas.height=H;
+var ctx=canvas.getContext("2d");
+ctx.fillStyle="#0d0f0a"; ctx.fillRect(0,0,W,H);
+ctx.fillStyle="#f472b6"; ctx.fillRect(0,0,W,14);
+ctx.fillStyle="#ffffff";
+ctx.font="900 52px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText("🏆 その日のベスト",pad,92);
+ctx.font="700 34px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillStyle="#ccd6ba";
+ctx.fillText(date+"・"+(bestExp.scope==="all"?"全選手":currentPlayerLabel()),pad,148);
+var y=190;
+sections.forEach(function(sec){
+ctx.fillStyle="#1c2612";
+ctx.beginPath();
+if(ctx.roundRect) ctx.roundRect(pad,y,W-pad*2,64,16); else ctx.rect(pad,y,W-pad*2,64);
+ctx.fill();
+ctx.fillStyle="#d9f99d";
+ctx.font="900 38px -apple-system,'Hiragino Sans',sans-serif";
+var head=playerLabel(sec.entry.player)+
+(playerSubLabel(sec.entry.player)?"（"+playerSubLabel(sec.entry.player)+"）":"")+
+"　ベスト"+sec.data.rows.length+"球種";
+ctx.fillText(head,pad+22,y+44,W-pad*2-44);
+y+=headH;
+if(!sec.data.rows.length){
+ctx.fillStyle="#ccd6ba";
+ctx.font="700 32px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText("この日のベストはまだありません。",pad+8,y+70);
+y+=rowH;
+}
+sec.data.rows.forEach(function(row){
+var best=row.best;
+ctx.fillStyle="#151812";
+ctx.beginPath();
+if(ctx.roundRect) ctx.roundRect(pad,y,W-pad*2,rowH-18,18);
+else ctx.rect(pad,y,W-pad*2,rowH-18);
+ctx.fill();
+ctx.strokeStyle="#9d174d"; ctx.lineWidth=2; ctx.stroke();
+drawBestSkelCanvas(ctx,best,pad+20,y+20,168,rowH-58);
+var tx=pad+218;
+ctx.fillStyle="#f9a8d4";
+ctx.font="900 44px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText(row.key,tx,y+58);
+ctx.fillStyle="#ffffff";
+ctx.font="700 30px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText(bestTimeText(best),tx,y+104,W-tx-pad-16);
+ctx.fillStyle="#ccd6ba";
+ctx.font="600 28px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText(bestMetaText(row),tx,y+146,W-tx-pad-16);
+var names=ANA_BEST_NAMES;
+for(var i=0;i<names.length;i++){
+var name=names[i],v=best.angles?best.angles[name]:null;
+var j=v===null||v===undefined?null:anaGuideJudge(name,v,best.sport);
+var cx=tx+(i%4)*196,cy=y+192+Math.floor(i/4)*42;
+ctx.fillStyle=j&&j.state==="out"?"#fbbf24":"#f9a8d4";
+ctx.font="800 29px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText(name+" "+(v===null||v===undefined?"—":v+"°"),cx,cy,190);
+}
+y+=rowH;
+});
+y+=26;
+});
+ctx.fillStyle="#8a9478";
+ctx.font="600 26px -apple-system,'Hiragino Sans',sans-serif";
+ctx.fillText("※角度は画面上の2次元で測った目安です（個人差あり）。",pad,H-36);
+if(canvas.toBlob){
+canvas.toBlob(function(blob){ done(blob,date);},"image/png");
+}else{
+done(null,date);
+}
+}
+function showBestPngResult(blob,date){
+var box=$("bestExpResult");
+box.innerHTML="";
+if(bestExp.url) URL.revokeObjectURL(bestExp.url);
+bestExp.url=URL.createObjectURL(blob);
+var a=document.createElement("a");
+a.href=bestExp.url;
+a.download="best-"+date+"-"+(bestExp.scope==="all"?"all":currentPlayerLabel())+".png";
+a.textContent="⬇ ベスト画像（PNG）を保存";
+box.appendChild(a);
+}
+function initBestExport(){
+if(bestExp.ready) return;
+bestExp.ready=true;
+$("bestExpDate").value=todayStr();
+$("bestExpDate").addEventListener("change",renderBestExport);
+$("bestExpScopeCurrent").addEventListener("click",function(){
+bestExp.scope="current"; renderBestExport();
+});
+$("bestExpScopeAll").addEventListener("click",function(){
+bestExp.scope="all"; renderBestExport();
+});
+$("bestExpDates").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-best-date]"):null;
+if(!btn) return;
+$("bestExpDate").value=btn.dataset.bestDate;
+renderBestExport();
+});
+$("anaBestExportGo").addEventListener("click",function(){
+capturePlayerState();
+if(typeof anaBestSetCompact==="function") anaBestSetCompact(true);
+$("bestExpDate").value=todayStr();
+renderBestExport();
+$("bestExportBox").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("bestExpCopy").addEventListener("click",function(){
+capturePlayerState(); renderBestExport();
+copyText($("bestExpText").value,"ベストのテキストをコピーしました。");
+setBestExpStatus('<span class="ok">テキストをコピーしました。</span>LINEなどに貼って共有できます。');
+});
+$("bestExpPng").addEventListener("click",function(){
+capturePlayerState(); renderBestExport();
+makeBestExportPng(function(blob,date){
+if(!blob){
+setBestExpStatus("<strong>PNG画像を作れませんでした。</strong>テキストコピーかスクリーンショットを使ってください。");
+return;
+}
+showBestPngResult(blob,date);
+setBestExpStatus('<span class="ok">PNG画像ができました。</span>下のボタンで保存できます（iPhoneで画像が開いたら、共有ボタンから「画像を保存」）。');
+});
+});
+$("bestExpShare").addEventListener("click",function(){
+capturePlayerState(); renderBestExport();
+var date=$("bestExpDate").value||todayStr();
+var text=$("bestExpText").value;
+makeBestExportPng(function(blob){
+var file=null;
+try{
+if(blob) file=new File([blob],"best-"+date+".png",{type:"image/png"});
+}catch(e){}
+if(file&&navigator.canShare&&navigator.share&&
+navigator.canShare({files:[file]})){
+navigator.share({files:[file],title:"その日のベスト "+date,text:text})
+.then(function(){
+setBestExpStatus('<span class="ok">共有しました。</span>');
+}).catch(function(err){
+if(err&&err.name!=="AbortError"){
+showBestPngResult(blob,date);
+setBestExpStatus("共有できませんでした。下のボタンでPNGを保存するか、テキストをコピーしてください。");
+}
+});
+return;
+}
+if(navigator.share){
+navigator.share({title:"その日のベスト "+date,text:text})
+.then(function(){
+setBestExpStatus('<span class="ok">テキストを共有しました。</span>PNG画像は「PNG画像を作る」から保存できます。');
+}).catch(function(err){
+if(err&&err.name!=="AbortError"){
+copyText(text,"ベストのテキストをコピーしました。");
+setBestExpStatus("共有できませんでした。テキストをコピーしたので、貼って送れます。");
+}
+});
+return;
+}
+if(blob) showBestPngResult(blob,date);
+copyText(text,"ベストのテキストをコピーしました。");
+setBestExpStatus("この環境では直接共有できないため、テキストをコピーしました。PNGは下のボタンで保存できます。");
+});
+});
+renderBestExport();
+}
+
 
 /* ---------- 注釈入り書き出し（合成canvas録画＋静止画） ---------- */
 var expJob=null,expUrl=null;
@@ -3709,9 +6994,9 @@ ctx.stroke();
 }
 });
 ctx.restore();
-// 骨組み
+// 骨組み（画面と同じく小さめ・細め・半透明。スライダー設定を反映）
 ctx.save();
-ctx.strokeStyle="#fde047"; ctx.lineWidth=Math.max(2,3*sx); ctx.lineCap="round";
+ctx.strokeStyle="rgba(253,224,71,.62)"; ctx.lineWidth=Math.max(1,skelStyle.line*sx); ctx.lineCap="round";
 SKEL_BONES.forEach(function(bone){
 var a=joints[bone[0]],b=joints[bone[1]];
 if(!a||!b) return;
@@ -3719,14 +7004,15 @@ ctx.beginPath(); ctx.moveTo(a.x*W,a.y*H); ctx.lineTo(b.x*W,b.y*H); ctx.stroke();
 });
 joints.forEach(function(p,i){
 if(!p) return;
-ctx.fillStyle="#111"; ctx.strokeStyle="#fde047"; ctx.lineWidth=Math.max(2,3*sx);
-ctx.beginPath(); ctx.arc(p.x*W,p.y*H,Math.max(5,9*sx),0,Math.PI*2); ctx.fill(); ctx.stroke();
-ctx.font="700 "+Math.round(15*sx)+"px sans-serif";
+ctx.fillStyle="rgba(17,17,17,.35)"; ctx.strokeStyle="rgba(253,224,71,.92)";
+ctx.lineWidth=Math.max(0.8,skelStyle.line*0.8*sx);
+ctx.beginPath(); ctx.arc(p.x*W,p.y*H,Math.max(2,skelStyle.joint*sx),0,Math.PI*2); ctx.fill(); ctx.stroke();
+ctx.font="700 "+Math.round(13*sx)+"px sans-serif";
 ctx.textAlign="left"; ctx.textBaseline="middle";
-ctx.lineWidth=4; ctx.strokeStyle="rgba(0,0,0,.85)";
-ctx.strokeText(JOINTS[i],p.x*W+14*sx,p.y*H);
-ctx.fillStyle="#fef9c3";
-ctx.fillText(JOINTS[i],p.x*W+14*sx,p.y*H);
+ctx.lineWidth=Math.max(2,3*sx); ctx.strokeStyle="rgba(0,0,0,.7)";
+ctx.strokeText(JOINTS[i],p.x*W+(skelStyle.joint+4)*sx,p.y*H);
+ctx.fillStyle="rgba(254,249,195,.88)";
+ctx.fillText(JOINTS[i],p.x*W+(skelStyle.joint+4)*sx,p.y*H);
 });
 ctx.restore();
 // タグ表示＋時刻
@@ -3898,7 +7184,8 @@ window.addEventListener("resize",function(){
 if(resizeTimer) clearTimeout(resizeTimer);
 resizeTimer=setTimeout(function(){ resizeTimer=null; resizeDraw();},120);
 });
-setSport("pitch");
+if(typeof initPlayerRegistry==="function") initPlayerRegistry();
+setSport(sport||"pitch");
 setOffset(0); applyOverlay(); resizeDraw(); setPlayLabel(); updateDurUI();
 })();
 </script>
