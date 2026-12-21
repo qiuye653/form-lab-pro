@@ -1110,6 +1110,59 @@
     .duo-status{font-size:17px;padding:14px}
     .duo-join button{flex:1}
   }
+  /* ---- 局面の自動判定（推定）／角度・球速の推移グラフ ---- */
+  .phase-box{background:#141021;border:1px solid #5b4a8a;border-radius:16px;padding:16px;margin-top:16px}
+  .phase-box h3{margin:0;font-size:19px}
+  .phase-box .phase-lead{font-size:14px;color:var(--sub);margin:6px 0 10px;line-height:1.7}
+  .phase-box .phase-lead b{color:var(--amber)}
+  .phase-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .phase-btns .btn{flex:1 1 200px}
+  #phaseStatus{font-size:14px;font-weight:800;color:#ddd6fe;margin-top:10px;line-height:1.65;min-height:22px}
+  .phase-cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .phase-cand{background:var(--panel2);border:2px solid #5b4a8a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .phase-cand.done{border-color:var(--lime)}
+  .phase-cand .pc-name{font-size:20px;font-weight:900}
+  .phase-cand .pc-name .pc-est{font-size:12px;color:var(--amber);font-weight:900;border:1px solid var(--amber);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+  .phase-cand .pc-time{font-size:22px;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}
+  .phase-cand .pc-time small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+  .phase-cand .pc-basis{font-size:13px;color:var(--sub);line-height:1.6;flex:1}
+  .phase-cand .pc-conf{font-size:13px;font-weight:900}
+  .phase-cand .pc-conf.high{color:var(--lime)} .phase-cand .pc-conf.mid{color:var(--amber)} .phase-cand .pc-conf.low{color:var(--red)}
+  .phase-cand .pc-actions{display:flex;gap:6px}
+  .phase-cand .pc-actions button{flex:1;border-radius:10px;font-weight:900;font-size:15px;padding:8px 4px;border:2px solid var(--line);background:#0f120d;color:var(--text)}
+  .phase-cand .pc-actions .pc-ok{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .phase-cand .pc-actions button:disabled{opacity:.45;cursor:default}
+  .phase-empty{font-size:14px;color:var(--sub);line-height:1.7;margin-top:10px}
+  .trend-box{background:#0d1610;border:1px solid #2f5a3a;border-radius:16px;padding:16px;margin-top:16px}
+  .trend-box h3{margin:0;font-size:19px}
+  .trend-box .trend-lead{font-size:14px;color:var(--sub);margin:6px 0 12px;line-height:1.7}
+  .trend-box .trend-lead b{color:var(--lime)}
+  .trend-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .trend-controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--sub)}
+  .trend-controls select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:52px;padding:8px 10px;font-size:16px;font-weight:800;color:var(--text);max-width:100%}
+  .trend-mode{display:flex;gap:6px}
+  .trend-mode button{background:var(--panel2);border:2px solid var(--line);border-radius:12px;font-weight:900;font-size:16px;padding:8px 14px;color:var(--text);min-height:52px}
+  .trend-mode button[aria-pressed="true"]{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .trend-mode button small{display:block;font-size:11px;font-weight:700;opacity:.75}
+  .trend-series{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .trend-series button{border-radius:999px;border:2px solid var(--line);background:#0f120d;color:var(--sub);font-weight:900;font-size:14px;padding:6px 14px;min-height:44px}
+  .trend-series button[aria-pressed="true"]{color:#111;border-color:transparent}
+  .trend-chart{margin-top:14px;background:#0a0f0a;border:1px solid var(--line);border-radius:14px;padding:10px 6px 4px}
+  .trend-chart h4{margin:2px 8px 0;font-size:15px}
+  .trend-chart svg{width:100%;height:auto;display:block}
+  .trend-chart .tc-empty{font-size:14px;color:var(--sub);line-height:1.7;padding:10px}
+  #trendNote{font-size:13px;color:var(--sub);line-height:1.7;margin-top:10px}
+  .trend-latest{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+  .trend-latest .tl{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-variant-numeric:tabular-nums}
+  .trend-latest .tl b{display:block;font-size:14px}
+  .trend-latest .tl .tl-val{font-size:22px;font-weight:900}
+  .trend-latest .tl small{display:block;color:var(--sub);font-size:12px;line-height:1.5}
+  @media (max-width:640px){
+    .phase-cands{grid-template-columns:1fr}
+    .trend-controls label{flex:1 1 140px}
+    .trend-mode{flex:1 1 100%}
+    .trend-mode button{flex:1}
+  }
   /* ---- 球速測定（計測／映像分析） ---- */
   .speed-box{background:#101a24;border:2px solid #155e75;border-radius:18px;padding:18px;margin-top:22px}
   .speed-box h3{margin:0 0 6px;font-size:22px}
@@ -1657,6 +1710,17 @@
       <p class="guide-lead">角度は画面上の2次元（平らな映像）で測っているので、カメラの位置や体の向きで数字はずれます。毎回同じ場所・同じ高さから撮って、<b>直前の球との差</b>と合わせて見るのがおすすめです。痛みがあるときは、この数字で無理に直そうとせず、休む・専門家に相談してください。</p>
     </div>
     <div id="anaStatus" aria-live="polite">AI骨格はMediaPipe Pose（Googleの姿勢推定）を使い、処理はこの端末の中で行われます。全身が画面に入る画角だと検出しやすくなります。</div>
+    <div class="phase-box" id="phaseBox">
+      <h3>🤖 局面の自動判定（推定）</h3>
+      <p class="phase-lead">AI骨格の動きから、<b>トップ・踏み込み・リリース付近</b>の候補を推定して出します。ボール自体は見ていないので、<b>正確な瞬間ではなく「候補」</b>です（リリースは手首の速さが最大になった付近からの推定）。合っていれば<b>ワンタップでタグとして確定</b>でき、違うと思ったら却下してください。確定したタグはタグ一覧で時刻を少しずらすこともできます。真横から全身が入る画角だと推定しやすくなります。</p>
+      <div class="phase-btns">
+        <button type="button" class="btn" id="phaseAutoToggle" aria-pressed="true">🤖 自動で候補を出す：ON</button>
+        <button type="button" class="btn" id="phaseDetectNow">🔍 直近の動きから推定する</button>
+        <button type="button" class="btn" id="phaseConfirmAll">✓ 候補を全部タグにする</button>
+      </div>
+      <div id="phaseStatus" aria-live="polite">映像分析を始めて投げると、投球のあとに局面の候補がここに出ます（推定です）。</div>
+      <div class="phase-cands" id="phaseCands"></div>
+    </div>
     <h3 class="tag-subhead">⚾ 球種で付ける <span>ディレイで見返している瞬間に押すと、タグ＋「直前の球」保存が同時にできます。骨格は遅延補正済みフレーム（画面に出ている遅れた映像）から取ります</span></h3>
     <div class="tag-btns pitch-btns" id="anaPitchBtns" role="group" aria-label="球種でタグを付けて直前の球を保存する"></div>
     <div id="anaConfirm" aria-live="polite" hidden></div>
@@ -1676,6 +1740,26 @@
         <button type="button" class="btn primary" id="anaGotoSpeed">⚾ 計測タブで球速を測る →</button>
       </div>
       <div class="speed-stats" id="anaSpeedStats" aria-live="polite"></div>
+    </div>
+    <div class="trend-box" id="trendBox">
+      <h3>📈 角度・球速の推移グラフ</h3>
+      <p class="trend-lead">選手ごとに、<b>肘・肩・膝・体幹の角度</b>と<b>球速</b>の移り変わりを折れ線で見られます。「投球ごと」は球種ボタンを押すたびに記録される1球ごとの角度（これから記録が増えます）。「日ごと」は、その日のベスト角度と、その日の最高球速です。角度は画面上の2次元で測った目安です。</p>
+      <div class="trend-controls">
+        <label>選手
+          <select id="trendPlayer" aria-label="推移グラフを表示する選手"></select>
+        </label>
+        <label>球種
+          <select id="trendPitch" aria-label="推移グラフを表示する球種"></select>
+        </label>
+        <div class="trend-mode" role="group" aria-label="推移の単位">
+          <button type="button" id="trendModePitch" aria-pressed="true">投球ごと<small>1点＝1球</small></button>
+          <button type="button" id="trendModeDay" aria-pressed="false">日ごと<small>1点＝1日</small></button>
+        </div>
+      </div>
+      <div class="trend-series" id="trendSeries" role="group" aria-label="表示する項目"></div>
+      <div id="trendCharts" aria-live="polite"></div>
+      <div class="trend-latest" id="trendLatest"></div>
+      <p id="trendNote"></p>
     </div>
     <div class="ana-manual">
       <h3>🦴 AIが使えないとき（手動骨組みで比較）</h3>
@@ -4019,6 +4103,7 @@ if(tag.label===tag.result||!tag.result) tag.label=tag.pitch+(tag.result?"・"+ta
 }
 tag.speed=calcSpeed;
 tag.speedMeta=meta;
+if(typeof trendLogSpeed==="function") trendLogSpeed(tag);
 renderTags();
 $("spdTagSelect").value=String(tag.id);
 var st=speedStatsFor(tag.pitch);
@@ -5275,6 +5360,7 @@ var key=mode==="bat"?"バッティング":pitch;
 ana.lastPitch={skel:anaCloneSkel(skel,pitch),pitch:pitch,pressedAt:Date.now(),
 tagTime:isFinite(parseFloat(tagTime))?Math.max(0,parseFloat(tagTime)):null};
 if(mode==="pitch") ana.lastPitchType=pitch;
+if(typeof trendLogPitch==="function") trendLogPitch(pitch,skel,tagTime);
 var score=anaBestScore(skel,mode);
 if(!score||score.total<4){
 ana.bestLastEval[mode]={updated:false,text:"直近の「"+pitch+"」は、角度を出せる関節が足りず評価できませんでした（全身が入る画角だと評価できます）。"};
@@ -5633,6 +5719,7 @@ ana.raf=requestAnimationFrame(anaTick);
 }
 function anaOnEnter(){
 if(typeof renderBestExport==="function") renderBestExport();
+if(typeof trendRender==="function") trendRender();
 if(!ana.raf) ana.raf=requestAnimationFrame(anaTick);
 if(ana.on&&ana.ai&&ana.aiReady) anaStartAiTimer();
 anaRenderDiffs(true);
@@ -5726,6 +5813,7 @@ ana.delaySkel=skel;
 ana.delaySkelHist.push(skel);
 while(ana.delaySkelHist.length>30) ana.delaySkelHist.shift();
 }
+if(typeof phaseOnSample==="function") phaseOnSample(src,skel);
 }
 function anaCompareSourceForTag(){
 /* 押した瞬間に画面へ出ている遅延補正済みフレームに、一番近い骨格を選ぶ */
@@ -6446,6 +6534,7 @@ skelJoint:skelStyle.joint,skelLine:skelStyle.line,
 spdDist:parseFloat($("spdDist").value)||16.9,spdFps:spdFpsVal};
 if(typeof archiveBestInto==="function") archiveBestInto(b,b.best);
 b.tags=JSON.parse(JSON.stringify(tags));
+if(typeof pitchLog!=="undefined") b.pitchLog=JSON.parse(JSON.stringify(pitchLog));
 b.prev=ana.prev?JSON.parse(JSON.stringify(ana.prev)):null;
 b.joints=JSON.parse(JSON.stringify(joints));
 b.shapes=JSON.parse(JSON.stringify(shapes));
@@ -6535,6 +6624,11 @@ shapes=Array.isArray(b.shapes)?JSON.parse(JSON.stringify(b.shapes)):[];
 redrawShapes(); renderSkel(); renderTags();
 if(typeof refreshExpSources==="function") refreshExpSources();
 anaRenderDiffs(true);
+if(typeof sanitizePitchLog==="function") pitchLog=sanitizePitchLog(b.pitchLog);
+if(typeof trend!=="undefined"){ trend.playerId=""; trend.playerSig="";}
+if(typeof trendRender==="function") trendRender();
+if(typeof phase!=="undefined"){ phase.cands=[]; phase.lastReleaseT=0;
+if(typeof phaseRender==="function") phaseRender();}
 /* 保存タブ側もこの選手に合わせる */
 var pl=currentPlayer();
 $("playerName").value=pl?pl.name:"";
@@ -8370,7 +8464,626 @@ window.addEventListener("resize",function(){
 if(resizeTimer) clearTimeout(resizeTimer);
 resizeTimer=setTimeout(function(){ resizeTimer=null; resizeDraw();},120);
 });
+
+/* ---------- 局面の自動判定（推定） ----------
+   AI骨格の時系列（ライブ／ディレイ別）から、投球の
+   トップ（投げる側の手首が最も高い付近）・踏み込み（前足が
+   着地した付近）・リリース付近（手首の速さが最大になった付近）
+   を推定して候補として出す。ボールは見ていないので正確な瞬間
+   ではなく候補であり、ワンタップでタグとして確定／却下できる。
+   タグ時刻は録画開始（cam.startAt）からの秒数に換算する。 */
+var phase={auto:true,hist:{live:[],delay:[]},cands:[],seq:1,
+lastAutoAt:0,lastReleaseT:0,statusSig:""};
+function phaseOnSample(src,skel){
+if(!skel||!skel.pts) return;
+var key=src==="live"?"live":"delay";
+var t=skel.frameAt||performance.now();
+var arr=phase.hist[key];
+arr.push({t:t,pts:skel.pts.map(function(p){ return p?{x:p.x,y:p.y}:null;}),
+aspect:skel.aspect||1});
+var cutoff=performance.now()-40000;
+while(arr.length&&(arr[0].t<cutoff||arr.length>240)) arr.shift();
+if(phase.auto&&sport==="pitch"&&currentTab==="analysis"){
+var now=performance.now();
+if(now-phase.lastAutoAt>700){
+phase.lastAutoAt=now;
+phaseTryAuto();
+}
+}
+}
+function phaseSmooth(samples){
+return samples.map(function(s,i){
+var pts=s.pts.map(function(p,j){
+if(!p) return null;
+var sx=0,sy=0,n=0;
+for(var k=Math.max(0,i-1);k<=Math.min(samples.length-1,i+1);k++){
+var q=samples[k].pts[j];
+if(q){ sx+=q.x; sy+=q.y; n++;}
+}
+return n?{x:sx/n*(s.aspect||1),y:sy/n}:null;
+});
+return {t:s.t,pts:pts,aspect:s.aspect};
+});
+}
+function phaseMedianHeight(samples){
+var hs=[];
+samples.forEach(function(s){
+var h=anaHeightUnits({pts:s.pts.map(function(p){
+return p?{x:p.x/(s.aspect||1),y:p.y}:null;}),aspect:s.aspect});
+if(h>0.05) hs.push(h);
+});
+if(!hs.length) return 0;
+hs.sort(function(a,b){ return a-b;});
+return hs[Math.floor(hs.length/2)];
+}
+/* 直近windowMsの骨格から局面候補を推定する。見つからなければnull */
+function phaseDetect(samples,windowMs){
+if(!samples||samples.length<8) return null;
+var lastT=samples[samples.length-1].t;
+var win=samples.filter(function(s){ return s.t>=lastT-windowMs;});
+if(win.length<8||win[win.length-1].t-win[0].t<1200) return null;
+var sm=phaseSmooth(win);
+var height=phaseMedianHeight(sm);
+if(!(height>0.05)) return null;
+/* 投げる側：手首の最高速度が大きい側 */
+var arms=[{side:"右",wrist:3,elbow:2,shoulder:1,frontAnkle:11},
+{side:"左",wrist:6,elbow:5,shoulder:4,frontAnkle:9}];
+var best=null;
+arms.forEach(function(arm){
+var peak=0,peakIdx=-1,yMin=Infinity,yMax=-Infinity,speeds=[];
+for(var i=1;i<sm.length;i++){
+var a=sm[i-1].pts[arm.wrist],b=sm[i].pts[arm.wrist];
+if(b){ yMin=Math.min(yMin,b.y); yMax=Math.max(yMax,b.y);}
+if(!a||!b) continue;
+var dt=(sm[i].t-sm[i-1].t)/1000;
+if(dt<0.05||dt>1.2) continue;
+var v=Math.hypot(b.x-a.x,b.y-a.y)/dt/height;
+speeds.push(v);
+if(v>peak){ peak=v; peakIdx=i;}
+}
+speeds.sort(function(a,b){ return a-b;});
+var medSpeed=speeds.length?speeds[Math.floor(speeds.length/2)]:0;
+if(peakIdx>0&&(!best||peak>best.peak)){
+best={arm:arm,peak:peak,peakIdx:peakIdx,yRange:(yMax-yMin)/height,
+medSpeed:medSpeed};
+}
+});
+if(!best||best.peak<0.9||best.yRange<0.22) return null;
+/* 一定の速さで歩いているだけ等を除く：ピークが普段の動きより際立つこと */
+if(best.medSpeed>0.25&&best.peak<best.medSpeed*1.7) return null;
+var relIdx=best.peakIdx,relT=sm[relIdx].t,arm=best.arm;
+var confOf=function(score){ return score>=2?"high":score>=1?"mid":"low";};
+var cands=[];
+/* トップ：リリース前2.5秒で手首が最も高い（y最小）付近 */
+var topIdx=-1,topY=Infinity;
+sm.forEach(function(s,i){
+if(s.t<relT-2500||s.t>relT-120) return;
+var w=s.pts[arm.wrist];
+if(w&&w.y<topY){ topY=w.y; topIdx=i;}
+});
+if(topIdx>=0){
+var sh=sm[topIdx].pts[arm.shoulder];
+var topScore=(sh&&topY<sh.y+0.08*height?1:0)+(best.peak>=1.3?1:0);
+cands.push({name:"トップ",t:sm[topIdx].t,conf:confOf(topScore),
+basis:arm.side+"手首が最も高い位置に来た付近からの推定です。"});
+}
+/* 踏み込み：前足が上がってから最も低く（着地）なった付近 */
+var fa=arm.frontAnkle,liftIdx=-1,liftY=Infinity;
+sm.forEach(function(s,i){
+if(s.t<relT-2200||s.t>relT+200) return;
+var a=s.pts[fa];
+if(a&&a.y<liftY){ liftY=a.y; liftIdx=i;}
+});
+if(liftIdx>=0){
+var landY=-Infinity;
+for(var i=liftIdx;i<sm.length;i++){
+if(sm[i].t>relT+500) break;
+var a2=sm[i].pts[fa];
+if(a2&&a2.y>landY) landY=a2.y;
+}
+var landIdx=-1;
+for(var j=liftIdx;j<sm.length;j++){
+if(sm[j].t>relT+500) break;
+var a3=sm[j].pts[fa];
+if(a3&&a3.y>=landY-0.03*height){ landIdx=j; break;}
+}
+if(landIdx>=0){
+var liftRange=(landY-liftY)/height;
+var footScore=(liftRange>=0.12?1:0)+(sm[landIdx].t<=relT+150?1:0);
+cands.push({name:"踏み込み",t:sm[landIdx].t,conf:confOf(footScore),
+basis:"前足（"+(arm.side==="右"?"左":"右")+"足）が上がってから着地した付近からの推定です。"});
+}
+}
+/* リリース付近：手首の速さが最大になった付近 */
+cands.push({name:"リリース",t:relT,conf:confOf(best.peak>=1.9?2:best.peak>=1.25?1:0),
+basis:arm.side+"手首の速さが最大になった付近からの推定です（ボール自体は見ていません）。"});
+cands.sort(function(a,b){ return a.t-b.t;});
+return {releaseT:relT,armSide:arm.side,peak:best.peak,cands:cands,
+sampleCount:sm.length};
+}
+function phaseTagTime(t){
+if(!cam.startAt||t<cam.startAt) return null;
+return Math.max(0,(t-cam.startAt)/1000);
+}
+function phaseSetCands(result,srcLabel){
+phase.cands=result.cands.map(function(c){
+return {id:phase.seq++,name:c.name,t:c.t,tagTime:phaseTagTime(c.t),
+conf:c.conf,basis:c.basis,state:"pending",srcLabel:srcLabel,
+releaseT:result.releaseT};
+});
+phase.lastReleaseT=result.releaseT;
+phaseRender();
+}
+function phaseTryAuto(){
+/* ライブ優先。ライブで取れなければディレイ側で見る */
+var sources=[["live","ライブ映像"],["delay","ディレイ映像"]];
+for(var i=0;i<sources.length;i++){
+var result=phaseDetect(phase.hist[sources[i][0]],8000);
+if(!result) continue;
+var age=(performance.now()-result.releaseT)/1000;
+if(sources[i][0]==="live"&&(age<0.35||age>3)) continue;
+if(Math.abs(result.releaseT-phase.lastReleaseT)<3000) return;
+if(phase.cands.some(function(c){ return c.state==="pending";})) return;
+phaseSetCands(result,sources[i][1]);
+phaseStatus("🤖 局面の候補を推定しました（"+sources[i][1]+"・推定です）。合っていればワンタップでタグにできます。");
+return;
+}
+}
+function phaseStatus(html){
+if(html===phase.statusSig) return;
+phase.statusSig=html;
+$("phaseStatus").innerHTML=html;
+}
+function phaseConfLabel(conf){
+return conf==="high"?"自信：高め":conf==="mid"?"自信：中くらい":"自信：低め（要確認）";
+}
+function phaseRender(){
+var box=$("phaseCands"); if(!box) return;
+if(!phase.cands.length){ box.innerHTML=""; return;}
+var now=performance.now();
+box.innerHTML=phase.cands.map(function(c){
+var ago=Math.max(0,(now-c.t)/1000);
+var timeHtml=c.tagTime!==null
+?fmtClock(c.tagTime)+"<small>録画開始からの時刻・約"+ago.toFixed(1)+"秒前（"+escapeHtml(c.srcLabel)+"から推定）</small>"
+:"—<small>録画開始前の映像のため、タグ時刻にできません</small>";
+var actions=c.state==="done"
+?'<button type="button" disabled>✓ タグにしました</button>'
+:c.state==="dismissed"
+?'<button type="button" disabled>却下しました</button>'
+:'<button type="button" class="pc-ok" data-phase-confirm="'+c.id+'"'+
+(c.tagTime===null?" disabled":"")+">✓ この局面を確定</button>"+
+'<button type="button" data-phase-dismiss="'+c.id+'">却下</button>';
+return '<div class="phase-cand'+(c.state==="done"?" done":"")+'">'+
+'<div class="pc-name">'+escapeHtml(c.name)+'<span class="pc-est">推定</span></div>'+
+'<div class="pc-time">'+timeHtml+"</div>"+
+'<div class="pc-basis">'+escapeHtml(c.basis)+"</div>"+
+'<div class="pc-conf '+c.conf+'">'+phaseConfLabel(c.conf)+"</div>"+
+'<div class="pc-actions">'+actions+"</div></div>";
+}).join("");
+}
+function phaseConfirm(c){
+if(!c||c.state!=="pending") return false;
+if(c.tagTime===null){
+phaseStatus("⚠ 「"+escapeHtml(c.name)+"」は録画開始前の映像からの推定なので、タグにできません。録画中に投げた球で試してください。");
+return false;
+}
+if(cam.mode!=="recording"&&cam.mode!=="playback"&&!cam.inA){
+phaseStatus("⚠ 録画中（または撮影した動画を表示中）でないため、タグにできません。映像分析を始めて録画してから確定してください。");
+return false;
+}
+var dup=tags.some(function(t){
+return t.label===c.name&&Math.abs(t.time-c.tagTime)<0.4;});
+if(!dup){
+var tag=addTag(c.name,{time:c.tagTime,
+note:"局面の自動判定（推定・"+c.basis+"）実際の瞬間とずれることがあります。"});
+if(!tag) return false;
+}
+c.state="done";
+phaseRender();
+phaseStatus(dup
+?"「"+escapeHtml(c.name)+"」（"+fmtClock(c.tagTime)+"）のタグはすでにありました。"
+:"✓ 「"+escapeHtml(c.name)+"」を "+fmtClock(c.tagTime)+" のタグにしました（推定です。タグ一覧で時刻を微調整できます）。");
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+return true;
+}
+function phaseInit(){
+var toggle=$("phaseAutoToggle");
+if(!toggle) return;
+toggle.addEventListener("click",function(){
+phase.auto=!phase.auto;
+toggle.setAttribute("aria-pressed",String(phase.auto));
+toggle.textContent=phase.auto?"🤖 自動で候補を出す：ON":"🤖 自動で候補を出す：OFF";
+phaseStatus(phase.auto
+?"自動判定をONにしました。投球のあとに局面の候補（推定）が出ます。"
+:"自動判定をOFFにしました。「直近の動きから推定する」ボタンではいつでも推定できます。");
+});
+$("phaseDetectNow").addEventListener("click",function(){
+if(sport==="bat"){
+phaseStatus("局面の自動判定は投球用です（トップ・踏み込み・リリース）。投球に切り替えて試してください。");
+return;
+}
+var result=phaseDetect(phase.hist.live,9000)||phaseDetect(phase.hist.delay,9000);
+if(!result){
+phaseStatus("⚠ まだ推定できませんでした。映像分析を始めて、全身が入る画角で1球投げてから、もう一度押してください（手首の動きが小さい・骨格が取れていないと推定できません）。");
+return;
+}
+phaseSetCands(result,phase.hist.live.length?"ライブ映像":"ディレイ映像");
+phaseStatus("🔍 直近の動きから局面を推定しました（推定です）。合っていればワンタップでタグにできます。");
+});
+$("phaseConfirmAll").addEventListener("click",function(){
+var pend=phase.cands.filter(function(c){ return c.state==="pending";});
+if(!pend.length){
+phaseStatus("確定できる候補がありません。投球のあとに候補が出てから押してください。");
+return;
+}
+var done=0;
+pend.forEach(function(c){ if(phaseConfirm(c)) done++;});
+if(done) phaseStatus("✓ 候補"+done+"件をタグにしました（推定です。タグ一覧で時刻を微調整できます）。");
+});
+$("phaseCands").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-phase-confirm],[data-phase-dismiss]"):null;
+if(!btn) return;
+var id=parseInt(btn.dataset.phaseConfirm||btn.dataset.phaseDismiss,10);
+var c=null;
+phase.cands.forEach(function(x){ if(x.id===id) c=x;});
+if(!c) return;
+if(btn.dataset.phaseConfirm) phaseConfirm(c);
+else{
+c.state="dismissed";
+phaseRender();
+phaseStatus("「"+escapeHtml(c.name)+"」の候補を却下しました。");
+}
+});
+phaseRender();
+}
+
+/* ---------- 角度・球速の推移グラフ ----------
+   投球ごと：球種ボタンを押すたびに記録する pitchLog（選手バケットに
+   保存）の角度と、タグに付けた球速を1球ずつ並べる。
+   日ごと：bestHistory のその日のベスト角度と、その日の最高球速
+   （pitchLog・保存記録・今日のタグから集計）。 */
+var pitchLog=[];
+var TREND_SERIES=[
+{name:"右肘",color:"#b6f34a",kind:"angle"},
+{name:"左肘",color:"#2dd4bf",kind:"angle"},
+{name:"右肩",color:"#38bdf8",kind:"angle"},
+{name:"左肩",color:"#818cf8",kind:"angle"},
+{name:"右膝",color:"#fbbf24",kind:"angle"},
+{name:"左膝",color:"#fb923c",kind:"angle"},
+{name:"体幹",color:"#f472b6",kind:"angle"},
+{name:"球速",color:"#fda4af",kind:"speed"}];
+var trend={playerId:"",pitch:"ストレート",mode:"pitch",
+on:{"右肘":true,"右肩":true,"右膝":true,"体幹":true,"球速":true},
+playerSig:""};
+function sanitizePitchLog(list){
+if(!Array.isArray(list)) return [];
+return list.filter(function(e){ return e&&typeof e==="object";})
+.slice(-1200).map(function(e){
+var angles=null;
+if(e.angles&&typeof e.angles==="object"){
+angles={};
+ANA_BEST_NAMES.forEach(function(n){
+var v=parseFloat(e.angles[n]);
+angles[n]=isFinite(v)?Math.round(clamp(v,-90,200)):null;
+});
+}
+return {date:/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")?e.date:todayStr(),
+at:isFinite(parseFloat(e.at))?parseFloat(e.at):Date.now(),
+pitch:typeof e.pitch==="string"?e.pitch.slice(0,40):"ストレート",
+angles:angles,
+speed:isFinite(parseFloat(e.speed))&&parseFloat(e.speed)>0
+?clamp(parseFloat(e.speed),0,250):null,
+tagTime:isFinite(parseFloat(e.tagTime))?Math.max(0,parseFloat(e.tagTime)):null};
+});
+}
+function trendLogPitch(pitch,skel,tagTime){
+if(!skel) return;
+var angles=anaAngles(skel);
+var n=ANA_BEST_NAMES.filter(function(k){
+return angles[k]!==null&&angles[k]!==undefined;}).length;
+if(n<3) return;
+pitchLog.push({date:todayStr(),at:Date.now(),
+pitch:sport==="bat"?"バッティング":pitch,angles:angles,speed:null,
+tagTime:isFinite(parseFloat(tagTime))?Math.max(0,parseFloat(tagTime)):null});
+while(pitchLog.length>1200) pitchLog.shift();
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+trendRender();
+}
+function trendLogSpeed(tag){
+if(!tag||typeof tag.speed!=="number"||!(tag.speed>0)) return;
+var found=null;
+for(var i=pitchLog.length-1;i>=0;i--){
+var e=pitchLog[i];
+if(e.pitch===(tag.pitch||"ストレート")&&e.speed===null&&
+e.tagTime!==null&&Math.abs(e.tagTime-tag.time)<1.5){ found=e; break;}
+}
+if(found) found.speed=tag.speed;
+else pitchLog.push({date:todayStr(),at:Date.now(),
+pitch:tag.pitch||"ストレート",angles:null,speed:tag.speed,
+tagTime:tag.time});
+while(pitchLog.length>1200) pitchLog.shift();
+trendRender();
+}
+function trendBucketId(){
+return trend.playerId||playerBucketId();
+}
+function trendPlayerName(bucketId){
+var pl=null;
+playerReg.players.forEach(function(x){ if(x.id===bucketId) pl=x;});
+return pl?playerLabel(pl):"選手未選択（共通）";
+}
+function trendPitchMatch(pitch){
+return trend.pitch==="all"||pitch===trend.pitch;
+}
+/* 投球ごとの点：pitchLog＋（まだlogに無い）球速付きタグ */
+function trendPitchPoints(bucketId){
+var b=playerReg.data[bucketId]||{};
+var isCurrent=bucketId===playerBucketId();
+var log=isCurrent?pitchLog:sanitizePitchLog(b.pitchLog);
+var bucketTags=isCurrent?tags:sanitizeTagList(b.tags);
+var entries=log.filter(function(e){ return trendPitchMatch(e.pitch);})
+.map(function(e){
+return {date:e.date,at:e.at,pitch:e.pitch,angles:e.angles,
+speed:e.speed,tagTime:e.tagTime};});
+bucketTags.forEach(function(t){
+if(!t.pitch||typeof t.speed!=="number"||!(t.speed>0)) return;
+if(!trendPitchMatch(t.pitch)) return;
+var dup=entries.some(function(e){
+return e.pitch===t.pitch&&e.speed!==null&&
+Math.abs(e.speed-t.speed)<0.6&&e.tagTime!==null&&
+Math.abs(e.tagTime-t.time)<1.5;});
+if(!dup) entries.push({date:todayStr(),at:0,pitch:t.pitch,angles:null,
+speed:t.speed,tagTime:t.time,legacyTag:true});
+});
+entries.sort(function(a,b2){
+if(a.date!==b2.date) return a.date<b2.date?-1:1;
+var ta=a.at||0,tb=b2.at||0;
+if(ta&&tb&&ta!==tb) return ta-tb;
+return (a.tagTime||0)-(b2.tagTime||0);
+});
+return entries.slice(-60);
+}
+/* 日ごとの点：その日のベスト角度＋その日の最高球速 */
+function trendDayPoints(bucketId){
+var b=playerReg.data[bucketId]||{};
+var isCurrent=bucketId===playerBucketId();
+var log=isCurrent?pitchLog:sanitizePitchLog(b.pitchLog);
+var bucketTags=isCurrent?tags:sanitizeTagList(b.tags);
+var dates={};
+if(b.bestHistory) Object.keys(b.bestHistory).forEach(function(d){ dates[d]=1;});
+if(b.best&&b.best.date) dates[b.best.date]=1;
+log.forEach(function(e){ dates[e.date]=1;});
+if(isCurrent&&Object.keys(ana.bestSlots).length) dates[todayStr()]=1;
+/* 保存記録の球速（日付つき） */
+var recSpeeds={};
+if(typeof ensurePlayers==="function") ensurePlayers();
+var pl=null;
+playerReg.players.forEach(function(x){ if(x.id===bucketId) pl=x;});
+playerRecords.forEach(function(r){
+var mine=pl?(r.playerId===pl.id||r.name===pl.name):!r.playerId;
+if(!mine) return;
+(r.tags||[]).forEach(function(t){
+if(t.pitch&&typeof t.speed==="number"&&t.speed>0&&trendPitchMatch(t.pitch)){
+(recSpeeds[r.date]=recSpeeds[r.date]||[]).push(t.speed);
+dates[r.date]=1;
+}
+});
+});
+return Object.keys(dates).sort().slice(-30).map(function(date){
+var payload=bestPayloadFor(bucketId,date);
+var angles=null;
+if(payload&&payload.slots){
+var keys=trend.pitch==="all"
+?PITCH_TYPES.map(function(d){ return d[0];}).concat(["バッティング"])
+:[trend.pitch];
+var acc={},cnt={};
+keys.forEach(function(key){
+var raw=payload.slots[key];
+var best=raw?anaBestSanitize(raw,key==="バッティング"?"bat":"pitch"):null;
+if(!best) return;
+ANA_BEST_NAMES.forEach(function(n){
+var v=best.angles?best.angles[n]:null;
+if(v!==null&&v!==undefined){ acc[n]=(acc[n]||0)+v; cnt[n]=(cnt[n]||0)+1;}
+});
+});
+if(Object.keys(acc).length){
+angles={};
+ANA_BEST_NAMES.forEach(function(n){
+angles[n]=cnt[n]?Math.round(acc[n]/cnt[n]):null;});
+}
+}
+var speeds=[];
+log.forEach(function(e){
+if(e.date===date&&e.speed!==null&&trendPitchMatch(e.pitch)) speeds.push(e.speed);});
+(recSpeeds[date]||[]).forEach(function(v){ speeds.push(v);});
+if(date===todayStr()){
+bucketTags.forEach(function(t){
+if(t.pitch&&typeof t.speed==="number"&&t.speed>0&&trendPitchMatch(t.pitch)&&
+!speeds.some(function(v){ return Math.abs(v-t.speed)<0.6;})) speeds.push(t.speed);
+});
+}
+return {date:date,angles:angles,
+speed:speeds.length?Math.max.apply(null,speeds):null,
+speedCount:speeds.length};
+}).filter(function(p){ return p.angles||p.speed!==null;});
+}
+function trendChartSvg(title,unit,series,xLabels){
+var W=720,H=250,padL=52,padR=16,padT=18,padB=36;
+var vals=[];
+series.forEach(function(s){
+s.values.forEach(function(v){ if(v!==null&&v!==undefined) vals.push(v);});});
+if(!vals.length){
+return '<div class="trend-chart"><h4>'+escapeHtml(title)+'</h4>'+
+'<p class="tc-empty">まだ表示できる記録がありません。</p></div>';
+}
+var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+if(unit==="°"){ min=Math.max(-60,Math.floor((min-8)/10)*10);
+max=Math.min(190,Math.ceil((max+8)/10)*10);}
+else{ min=Math.max(0,Math.floor((min-5)/5)*5);
+max=Math.ceil((max+5)/5)*5;}
+if(max-min<10){ max=min+10;}
+var n=xLabels.length;
+var X=function(i){ return n<=1?(padL+(W-padL-padR)/2)
+:padL+(W-padL-padR)*i/(n-1);};
+var Y=function(v){ return padT+(H-padT-padB)*(1-(v-min)/(max-min));};
+var svg='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+
+escapeHtml(title)+'の折れ線グラフ">';
+for(var g=0;g<=4;g++){
+var gv=min+(max-min)*g/4,gy=Y(gv);
+svg+='<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+
+'" y2="'+gy.toFixed(1)+'" stroke="#33402a" stroke-width="1"/>';
+svg+='<text x="'+(padL-6)+'" y="'+(gy+4).toFixed(1)+
+'" fill="#ccd6ba" font-size="12" text-anchor="end">'+
+Math.round(gv)+unit+"</text>";
+}
+var labelIdx=n<=1?[0]:[0,Math.floor((n-1)/2),n-1].filter(function(v,i,a){
+return a.indexOf(v)===i;});
+labelIdx.forEach(function(i){
+svg+='<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+
+'" fill="#ccd6ba" font-size="12" text-anchor="middle">'+
+escapeHtml(xLabels[i])+"</text>";
+});
+series.forEach(function(s){
+var seg=[];
+var flush=function(){
+if(seg.length>1){
+svg+='<polyline fill="none" stroke="'+s.color+
+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+
+seg.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ")+'"/>';
+}
+seg=[];
+};
+s.values.forEach(function(v,i){
+if(v===null||v===undefined){ flush(); return;}
+seg.push([X(i),Y(v)]);
+svg+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+
+'" r="4" fill="'+s.color+'" stroke="#0a0f0a" stroke-width="1.5"><title>'+
+escapeHtml(s.name+" "+xLabels[i]+" "+(unit==="°"?v+"°":v.toFixed(1)+" km/h"))+
+"</title></circle>";
+});
+flush();
+});
+svg+="</svg>";
+return '<div class="trend-chart"><h4>'+escapeHtml(title)+"</h4>"+svg+"</div>";
+}
+function trendRender(){
+var box=$("trendCharts");
+if(!box||typeof playerReg==="undefined"||!playerReg.ready) return;
+/* 選手・球種セレクト（中身が変わったときだけ作り直す） */
+var playerSel=$("trendPlayer");
+var sig=playerReg.players.map(function(p){ return p.id;}).join(",")+
+"|"+playerBucketId();
+if(sig!==trend.playerSig){
+trend.playerSig=sig;
+playerSel.innerHTML='<option value="">今の選手（'+
+escapeHtml(currentPlayerLabel())+"）</option>"+
+playerReg.players.map(function(pl){
+return '<option value="'+escapeHtml(pl.id)+'">'+
+escapeHtml(playerLabel(pl))+"</option>";}).join("")+
+'<option value="'+PLAYER_COMMON+'">選手未選択（共通）</option>';
+playerSel.value=trend.playerId||"";
+}
+var pitchSel=$("trendPitch");
+if(!pitchSel.options.length){
+pitchSel.innerHTML='<option value="all">すべての球種</option>'+
+PITCH_TYPES.map(function(d){
+return '<option value="'+escapeHtml(d[0])+'">'+escapeHtml(d[0])+"</option>";
+}).join("")+'<option value="バッティング">バッティング</option>';
+pitchSel.value=trend.pitch;
+}
+$("trendModePitch").setAttribute("aria-pressed",String(trend.mode==="pitch"));
+$("trendModeDay").setAttribute("aria-pressed",String(trend.mode==="day"));
+var seriesBox=$("trendSeries");
+seriesBox.innerHTML=TREND_SERIES.map(function(s){
+var on=!!trend.on[s.name];
+return '<button type="button" data-trend-series="'+escapeHtml(s.name)+
+'" aria-pressed="'+String(on)+'"'+
+(on?' style="background:'+s.color+'"':"")+">"+escapeHtml(s.name)+
+(s.kind==="speed"?"（km/h）":"")+"</button>";
+}).join("");
+var bucketId=trendBucketId();
+var points=trend.mode==="pitch"
+?trendPitchPoints(bucketId):trendDayPoints(bucketId);
+var xLabels=points.map(function(p,i){
+if(trend.mode==="day"){
+var d=p.date.split("-");
+return parseInt(d[1],10)+"/"+parseInt(d[2],10);
+}
+return (i+1)+"球目";
+});
+var angleSeries=TREND_SERIES.filter(function(s){
+return s.kind==="angle"&&trend.on[s.name];}).map(function(s){
+return {name:s.name,color:s.color,values:points.map(function(p){
+return p.angles?(p.angles[s.name]===undefined?null:p.angles[s.name]):null;})};
+});
+var speedSeries=TREND_SERIES.filter(function(s){
+return s.kind==="speed"&&trend.on[s.name];}).map(function(s){
+return {name:s.name,color:s.color,values:points.map(function(p){
+return p.speed===undefined?null:p.speed;})};
+});
+var html="";
+if(angleSeries.length){
+html+=trendChartSvg("角度の推移（"+(trend.mode==="day"
+?"その日のベスト角度":"1球ごとの角度")+"）","°",angleSeries,xLabels);
+}
+if(speedSeries.length){
+html+=trendChartSvg("球速の推移（平均球速・km/h"+
+(trend.mode==="day"?"／その日の最高":"")+"）","",speedSeries,xLabels);
+}
+if(!html) html='<div class="trend-chart"><p class="tc-empty">表示する項目を上のボタンで選んでください。</p></div>';
+box.innerHTML=html;
+/* 最新値と前回との差 */
+var latest=TREND_SERIES.filter(function(s){ return trend.on[s.name];})
+.map(function(s){
+var vals=points.map(function(p){
+return s.kind==="speed"?p.speed:(p.angles?p.angles[s.name]:null);})
+.filter(function(v){ return v!==null&&v!==undefined;});
+if(!vals.length) return "";
+var last=vals[vals.length-1],prev=vals.length>1?vals[vals.length-2]:null;
+var fmt=function(v){ return s.kind==="speed"?v.toFixed(1)+" km/h":v+"°";};
+var diff=prev===null?"":(last-prev>0?"+":"")+
+(s.kind==="speed"?(last-prev).toFixed(1):Math.round(last-prev))+
+(s.kind==="speed"?" km/h":"°");
+return '<div class="tl"><b style="color:'+s.color+'">'+escapeHtml(s.name)+
+'</b><span class="tl-val">'+fmt(last)+"</span><small>最新（"+vals.length+
+"点）"+(prev===null?"":"／前回と "+diff)+"</small></div>";
+}).join("");
+$("trendLatest").innerHTML=latest;
+var pitchLabel=trend.pitch==="all"?"すべての球種":trend.pitch;
+var note=trendPlayerName(bucketId)+"・"+pitchLabel+"・"+
+(trend.mode==="pitch"
+?"投球ごと（直近"+points.length+"球）。角度は球種ボタンを押した瞬間の記録で、これから押すたびに増えます。球速はタグに付けた平均球速です。"
+:"日ごと（"+points.length+"日分）。角度はその日のベスト角度"+
+(trend.pitch==="all"?"（球種ごとのベストの平均）":"")+
+"、球速はその日の最高（平均球速）です。");
+if(!points.length){
+note+=" まだ記録がありません。映像分析で球種ボタンを押すか、球速をタグに付けると、ここに線が出ます。過去のベストがある場合は「日ごと」で見られます。";
+}
+$("trendNote").textContent=note;
+}
+function trendInit(){
+if(!$("trendBox")) return;
+$("trendPlayer").addEventListener("change",function(){
+trend.playerId=this.value; trendRender();});
+$("trendPitch").addEventListener("change",function(){
+trend.pitch=this.value; trendRender();});
+$("trendModePitch").addEventListener("click",function(){
+trend.mode="pitch"; trendRender();});
+$("trendModeDay").addEventListener("click",function(){
+trend.mode="day"; trendRender();});
+$("trendSeries").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-trend-series]"):null;
+if(!btn) return;
+var name=btn.dataset.trendSeries;
+trend.on[name]=!trend.on[name];
+trendRender();
+});
+trendRender();
+}
+
 if(typeof initPlayerRegistry==="function") initPlayerRegistry();
+phaseInit();
+trendInit();
 setSport(sport||"pitch");
 setOffset(0); applyOverlay(); resizeDraw(); setPlayLabel(); updateDurUI();
 })();
