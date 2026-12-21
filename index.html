@@ -998,6 +998,118 @@
   .be-empty b{color:var(--text)}
   #bestExpText{width:100%;background:#0f120d;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;margin-top:12px;min-height:110px;color:var(--text)}
   @media (max-width:560px){.be-skel{width:76px;height:100px}.be-actions button{min-width:calc(50% - 4px);font-size:15px}}
+
+  /* ---- 2台連携（撮影用／タギング用） ---- */
+  .tabbar{grid-template-columns:repeat(7,1fr)}
+  .tabbar button{font-size:11px;padding:4px 0}
+  body[data-tab="duo"] #stage,body[data-tab="duo"] #transport,body[data-tab="duo"] #singlePicker{display:none}
+  body[data-tab="duo"] .wrap>.mode-entries-head,body[data-tab="duo"] .wrap>.mode-entries,
+  body[data-tab="duo"] .wrap>.both-slim,body[data-tab="duo"] .wrap>.lead,
+  body[data-tab="duo"] .wrap>.sport-seg,body[data-tab="duo"] .wrap>.entry-grid,
+  body[data-tab="duo"] .wrap>.player-switch-top{display:none}
+  .duo-status{
+    display:flex;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;
+    font-size:19px;font-weight:900;line-height:1.5;border:3px solid var(--line);
+    background:var(--panel2);color:var(--sub);margin-bottom:14px;
+  }
+  .duo-status #duoStatusIcon{font-size:26px;flex:none}
+  .duo-status.wait{border-color:var(--amber);background:#2a1e05;color:#fde68a}
+  .duo-status.on{border-color:var(--lime);background:#16200f;color:#d9f99d}
+  .duo-status.err{border-color:var(--red);background:#2a0a12;color:#fecdd3}
+  .duo-steps{margin-bottom:16px}
+  .duo-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+  .duo-roles button{
+    text-align:left;border-radius:20px;padding:18px 16px;min-height:132px;
+    display:flex;flex-direction:column;gap:6px;border:3px solid var(--line);
+    background:var(--panel2);color:var(--text);opacity:.55;
+  }
+  .duo-roles button .duo-role-title{font-size:26px;font-weight:900;line-height:1.3}
+  .duo-roles button .duo-role-desc{font-size:14px;font-weight:700;line-height:1.6;color:var(--sub)}
+  .duo-roles button[aria-pressed="true"]{opacity:1}
+  #duoRoleShoot[aria-pressed="true"]{background:var(--cyan);color:#082f3f;border-color:#bae6fd;box-shadow:0 6px 0 #155e75}
+  #duoRoleShoot[aria-pressed="true"] .duo-role-desc{color:#0c4a5e}
+  #duoRoleTag[aria-pressed="true"]{background:var(--lime);color:#1a2e05;border-color:#d9f99d;box-shadow:0 6px 0 #365314}
+  #duoRoleTag[aria-pressed="true"] .duo-role-desc{color:#3f6212}
+  .duo-code-wrap{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-top:6px}
+  .duo-code-label{font-size:14px;font-weight:900;color:var(--sub)}
+  .duo-code{
+    font-size:clamp(44px,11vw,72px);font-weight:900;letter-spacing:.14em;line-height:1.15;
+    color:var(--cyan);font-variant-numeric:tabular-nums;word-break:break-all;
+  }
+  .duo-qr{background:#fff;border-radius:14px;padding:10px;width:168px;height:168px;display:flex;align-items:center;justify-content:center}
+  .duo-qr svg{width:100%;height:100%;display:block}
+  .duo-qr .duo-qr-none{color:#444;font-size:13px;font-weight:700;text-align:center;line-height:1.6}
+  .duo-note{font-size:14px;color:var(--sub);line-height:1.65;margin:6px 0 12px}
+  .duo-state{
+    background:#0f120d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-size:16px;font-weight:800;line-height:1.65;margin-top:14px;font-variant-numeric:tabular-nums;
+  }
+  .duo-state .rec-on{color:#fda4af}
+  .duo-state b{color:var(--cyan)}
+  .duo-correct{margin-top:14px}
+  .duo-correct #duoCorrectDelay[aria-pressed="true"]{background:var(--cyan);color:#082f3f}
+  .duo-correct #duoCorrectLive[aria-pressed="true"]{background:var(--lime);color:#1a2e05}
+  .duo-log{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .duo-log li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+  .duo-log li.duo-log-empty{color:var(--sub);font-weight:700}
+  .duo-log li.bad{border-color:var(--red);color:#fecdd3}
+  .duo-join{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .duo-join input{
+    flex:1;min-width:190px;background:#0f120d;border:3px solid var(--lime);border-radius:14px;
+    padding:12px 16px;font-size:30px;font-weight:900;letter-spacing:.18em;text-align:center;
+    text-transform:uppercase;min-height:72px;color:var(--text);
+  }
+  .duo-join button{
+    background:var(--lime);color:#1a2e05;border:3px solid var(--lime);border-radius:14px;
+    font-weight:900;font-size:20px;min-height:72px;padding:10px 24px;
+  }
+  .duo-join button.duo-disc{background:var(--panel2);color:var(--red);border-color:var(--line);font-size:17px}
+  #duoTagConfirm{
+    margin-top:12px;background:#16200f;border:2px solid #4d7c0f;border-radius:14px;
+    padding:14px 16px;font-size:19px;font-weight:900;color:#d9f99d;line-height:1.55;
+  }
+  #duoTagConfirm.bad{background:#2a0a12;border-color:var(--red);color:#fecdd3}
+  #duoTagConfirm[hidden]{display:none!important}
+  .duo-pitch-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+  .duo-pitch-btns button{
+    min-height:104px;border-radius:18px;font-size:24px;font-weight:900;padding:10px 2px;
+    background:#0c1a20;border:3px solid #155e75;color:var(--text);line-height:1.3;
+  }
+  .duo-pitch-btns button small{display:block;font-size:12px;color:var(--sub);font-weight:700;margin-top:2px}
+  .duo-pitch-btns button:active,.duo-pitch-btns button.flash{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .duo-pitch-btns button:active small,.duo-pitch-btns button.flash small{color:#3f6212}
+  .duo-pitch-btns button.not-ready{opacity:.45}
+  .duo-result-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+  .duo-result-btns button{
+    min-height:84px;border-radius:16px;font-size:21px;font-weight:900;padding:8px 2px;
+    background:var(--panel2);border:3px solid #55663f;color:var(--text);line-height:1.3;
+  }
+  .duo-result-btns button small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+  .duo-result-btns button:active,.duo-result-btns button.flash{background:var(--amber);color:#451a03;border-color:var(--amber)}
+  .duo-result-btns button:active small,.duo-result-btns button.flash small{color:#78350f}
+  .duo-result-btns button.not-ready{opacity:.45}
+  .duo-result-btns button.duo-sub{background:transparent;border-color:var(--line);color:var(--sub);font-size:17px}
+  .duo-manual textarea{
+    width:100%;background:#0f120d;border:1px solid var(--line);border-radius:10px;
+    padding:12px;font-size:12px;min-height:84px;color:var(--text);margin:8px 0;word-break:break-all;
+  }
+  .duo-manual label{font-size:15px;font-weight:900;display:block;margin-top:14px}
+  .duo-manual-status{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}
+  .duo-manual-status .ok{color:var(--lime);font-weight:800}
+  @media (max-width:640px){
+    .duo-roles button{min-height:118px;padding:15px 13px}
+    .duo-roles button .duo-role-title{font-size:19px;white-space:nowrap;letter-spacing:-.03em}
+    .duo-code-wrap{grid-template-columns:1fr}
+    .duo-qr{width:180px;height:180px;margin:0 auto}
+    .duo-pitch-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .duo-pitch-btns button{min-height:96px;font-size:20px;white-space:nowrap;letter-spacing:-.03em}
+    .duo-join input{font-size:24px;letter-spacing:.08em;min-width:150px;padding:12px 10px}
+    .duo-join button{font-size:18px;white-space:nowrap;padding:10px 16px}
+    .duo-result-btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .duo-result-btns button{min-height:76px;font-size:18px}
+    .duo-status{font-size:17px;padding:14px}
+    .duo-join button{flex:1}
+  }
 </style>
 </head>
 <body class="is-single">
@@ -1033,6 +1145,7 @@
     </button>
   </div>
   <button type="button" class="both-slim" data-big-kind="both">● ライブ＋⏪ ディレイ（2画面並べて表示）も開く →</button>
+  <button type="button" class="both-slim" data-duo-entry>📡 2台連携（iPadで撮影＋もう1台でタギング）→</button>
   <p class="lead" id="leadText"><strong>フォームを動画で見るアプリ</strong>です。タギングや比較をしたいときは、投球かバッティングかを選んで、下のカードから進んでください。動画がなくても見本アニメーションで試せます。</p>
   <!-- 投球／バッティング切替：上部にこれ一つだけ。画面は共通で、タグ・局面・見本だけが変わる -->
   <div class="sport-seg" role="group" aria-label="投球・バッティングの切り替え">
@@ -1793,6 +1906,116 @@
     <div class="result-links" id="expResult"></div>
   </section>
   </div>
+
+  <!-- 2台連携：撮影用（iPad）とタギング用（もう1台）を分ける -->
+  <div class="tab-panel" data-panel="duo" role="tabpanel" aria-label="2台連携" hidden>
+  <p class="tab-lead">📡 2台連携（試作）：iPadを撮影・ディレイ表示専用にして、もう1台をタギング専用リモコンにします。<small>映像は送られません。送られるのは球種・結果と「押した時刻」だけです。タグは撮影側の録画に、遅延分を引いて付きます。</small></p>
+  <section class="panel" id="duoPanel">
+    <h2>📡 2台連携</h2>
+    <div class="duo-status" id="duoStatus" aria-live="polite"><span id="duoStatusIcon" aria-hidden="true">⚪</span><span id="duoStatusText">まだつながっていません。下でこの端末の役割を選んでください。</span></div>
+    <ol class="steps duo-steps">
+      <li><b>撮影用（iPad）</b>でこの画面を開き、「🎥 撮影用」を押すと<b>部屋コード</b>が出ます。</li>
+      <li><b>タギング用（もう1台）</b>でも同じアプリを開き、「🏷️ タギング用」を選んで部屋コードを入力し、「接続する」を押します。</li>
+      <li>両方の画面が<b>緑の「接続できました」</b>になったら完了です。撮影側で録画を始め、タギング側の大きな球種ボタンを押すだけです。</li>
+    </ol>
+    <div class="duo-roles" role="group" aria-label="この端末の役割を選ぶ">
+      <button type="button" id="duoRoleShoot" aria-pressed="false">
+        <span class="duo-role-title">🎥 撮影用</span>
+        <span class="duo-role-desc">iPadなど。カメラ・ディレイ・録画と、タグの保存はこちら。部屋コードを出します。</span>
+      </button>
+      <button type="button" id="duoRoleTag" aria-pressed="false">
+        <span class="duo-role-title">🏷️ タギング用</span>
+        <span class="duo-role-desc">もう1台。球種・結果の大きなボタンだけの画面になります。</span>
+      </button>
+    </div>
+
+    <div id="duoShoot" hidden>
+      <h3 class="tag-subhead">🎥 撮影用（この端末）<span>部屋コードをもう1台に入力してもらってください</span></h3>
+      <div class="duo-code-wrap">
+        <div>
+          <div class="duo-code-label">部屋コード（6文字）</div>
+          <div class="duo-code" id="duoCode">------</div>
+          <p class="duo-note">もう1台で「🏷️ タギング用」を選び、この6文字を入力して「接続する」を押します。QRはスマホのカメラアプリで読むとコードが文字で表示されるので、それを見ながら入力してください。</p>
+          <div class="btnrow">
+            <button type="button" class="btn" id="duoNewCode">コードを作り直す</button>
+            <button type="button" class="btn danger" id="duoDisconnectShoot" hidden>接続を切る</button>
+          </div>
+        </div>
+        <div class="duo-qr" id="duoQr" aria-label="部屋コードのQRコード"></div>
+      </div>
+      <div class="duo-state" id="duoShootState" aria-live="polite"></div>
+      <div class="cam-controls">
+        <button type="button" class="cam-start" id="duoCamBtn">📷 カメラを起動</button>
+        <button type="button" class="cam-rec" id="duoRecBtn">● 録画開始</button>
+      </div>
+      <p class="duo-note">カメラ映像・ディレイ映像は「タギング」タブの1画面（ライブ／ディレイ切替）や専用画面で表示できます。この画面を開いたままでも、タグは受け取れます。録画していない間はタグを付けられないので、タギング側にもその旨が表示されます。</p>
+      <h3 class="tag-subhead">押した時刻の扱い<span>タギング側が何を見て押すかで選びます</span></h3>
+      <div class="shoot-toggle duo-correct" role="group" aria-label="押した時刻の扱い">
+        <button type="button" id="duoCorrectDelay" aria-pressed="true">⏪ ディレイを見て押す<small>遅延秒数を引いて付ける</small></button>
+        <button type="button" id="duoCorrectLive" aria-pressed="false">● ライブを見て押す<small>押した時刻そのまま</small></button>
+      </div>
+      <p class="shoot-note" id="duoCorrectNote"></p>
+      <div class="delay-secs" id="duoDelaySecs" role="group" aria-label="遅らせる秒数（2台連携）">
+        <button type="button" data-duo-delay="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
+        <button type="button" data-duo-delay="10" aria-pressed="true">10秒<small>おすすめ</small></button>
+        <button type="button" data-duo-delay="15" aria-pressed="false">15秒<small>ゆっくり戻る</small></button>
+        <button type="button" data-duo-delay="30" aria-pressed="false">30秒<small>連続投球向け</small></button>
+      </div>
+      <h3 class="tag-subhead">受け取ったタグ<span>新しい順。タグ一覧は「タギング」タブで確認できます</span></h3>
+      <ul class="duo-log" id="duoLog"><li class="duo-log-empty">まだありません。接続できたら、タギング側で球種ボタンを押してみてください。</li></ul>
+      <details class="details-box duo-manual" id="duoManualShoot">
+        <summary>うまくつながらないとき：手動コードでつなぐ（撮影用）</summary>
+        <ol class="steps">
+          <li>「① 手動コードを作る」を押して、出てきた長いコードをコピーし、LINEやメモなどでタギング側へ送ります。</li>
+          <li>タギング側が返してきた「返信コード」を下に貼って、「④ 接続する」を押します。</li>
+        </ol>
+        <div class="btnrow" style="margin-top:10px">
+          <button type="button" class="btn primary" id="duoManualOfferBtn">① 手動コードを作る</button>
+          <button type="button" class="btn" id="duoManualOfferCopy">② コードをコピー</button>
+        </div>
+        <textarea id="duoManualOffer" readonly aria-label="手動コード（撮影用）" placeholder="ここに手動コードが出ます"></textarea>
+        <label for="duoManualAnswerIn">③ 相手の返信コードを貼る</label>
+        <textarea id="duoManualAnswerIn" aria-label="返信コードを貼る" placeholder="タギング側から受け取った返信コードを貼ってください"></textarea>
+        <div class="btnrow"><button type="button" class="btn primary" id="duoManualConnectBtn">④ 接続する</button></div>
+        <div class="duo-manual-status" id="duoManualShootStatus" aria-live="polite"></div>
+      </details>
+    </div>
+
+    <div id="duoTag" hidden>
+      <h3 class="tag-subhead">🏷️ タギング用（この端末）<span>撮影側の部屋コードを入力してください</span></h3>
+      <div class="duo-join">
+        <input id="duoJoinCode" type="text" placeholder="部屋コード" aria-label="部屋コード（6文字）" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+        <button type="button" id="duoJoinBtn">接続する</button>
+        <button type="button" class="duo-disc" id="duoDisconnectTag" hidden>接続を切る</button>
+      </div>
+      <div class="duo-state" id="duoTagState" aria-live="polite">撮影側の状態は、接続できるとここに出ます（録画中かどうか・遅延補正の秒数など）。</div>
+      <div id="duoTagConfirm" aria-live="polite" hidden></div>
+      <h3 class="tag-subhead" id="duoPitchHead">⚾ 球種<span>押すと撮影側へ時刻付きで送られます</span></h3>
+      <div class="duo-pitch-btns" id="duoPitchBtns" role="group" aria-label="球種でタグを送る"></div>
+      <div id="duoResultWrap">
+        <h3 class="tag-subhead" id="duoResultHead">結果<span>球種の直後に押すと、撮影側で1つのタグに合体します</span></h3>
+        <div class="duo-result-btns" id="duoResultBtns" role="group" aria-label="結果でタグを送る"></div>
+      </div>
+      <details class="details-box duo-manual" id="duoManualTag">
+        <summary>うまくつながらないとき：手動コードでつなぐ（タギング用）</summary>
+        <ol class="steps">
+          <li>撮影側から受け取った「手動コード」を下に貼って、「② 返信コードを作る」を押します。</li>
+          <li>出てきた返信コードをコピーして、撮影側へ送り返します。撮影側が「接続する」を押すとつながります。</li>
+        </ol>
+        <label for="duoManualOfferIn">① 撮影側の手動コードを貼る</label>
+        <textarea id="duoManualOfferIn" aria-label="手動コードを貼る" placeholder="撮影側から受け取った手動コードを貼ってください"></textarea>
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="duoManualAnswerBtn">② 返信コードを作る</button>
+          <button type="button" class="btn" id="duoManualAnswerCopy">③ 返信コードをコピー</button>
+        </div>
+        <textarea id="duoManualAnswer" readonly aria-label="返信コード（タギング用）" placeholder="ここに返信コードが出ます"></textarea>
+        <div class="duo-manual-status" id="duoManualTagStatus" aria-live="polite"></div>
+      </details>
+    </div>
+
+    <p class="note">接続の仕組み：最初の接続だけ、2台を出会わせるための仲介（PeerJS）にインターネットを使います。つながった後は2台が直接やり取りし、映像は一切送られません。同じWi-Fiにつないでおくと安定します。仲介に届かない環境では、上の「手動コード」でつなげます（コードの受け渡しはLINEやメモなどで）。2台の時計のずれは接続時に自動で測って補正するので、押した時刻がそのまま撮影側の時刻に換算されます。</p>
+  </section>
+  </div>
 </div>
 <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
   <button type="button" role="tab" data-tab="compare" aria-selected="false"><span class="ticon" aria-hidden="true">⚖️</span>比較</button>
@@ -1801,6 +2024,7 @@
   <button type="button" role="tab" data-tab="draw" aria-selected="false"><span class="ticon" aria-hidden="true">✏️</span>描画</button>
   <button type="button" role="tab" data-tab="measure" aria-selected="false"><span class="ticon" aria-hidden="true">📐</span>計測</button>
   <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">💾</span>保存</button>
+  <button type="button" role="tab" data-tab="duo" aria-selected="false"><span class="ticon" aria-hidden="true">📡</span>2台連携</button>
 </nav>
 
 <!-- 専用画面：ライブだけ（1画面）／ディレイだけ（1画面）／ライブ＋ディレイ（2画面） -->
@@ -7177,6 +7401,727 @@ job.raf=requestAnimationFrame(loop);
 job.raf=requestAnimationFrame(loop);
 });
 /* 書き出し範囲の一覧は「保存」タブを開いたときに作る（初期表示を軽く） */
+
+/* ---------- 2台連携（撮影用／タギング用） ----------
+   撮影用（iPad）が部屋コードを出し、タギング用がコード入力で接続する。
+   接続はWebRTCのデータチャネル（PeerJSの仲介で出会う）。仲介に届かない
+   ときは、手動コード（接続情報の文字列）の貼り付けにフォールバックする。
+   タギング側は球種・結果の大きなボタンだけ。押すと「押した時刻」付きで
+   撮影側へ送られ、撮影側で時計のずれと遅延秒数を補正してタグ付けする。
+   映像は送らない。 */
+var duo={role:null,code:"",peer:null,conn:null,pc:null,dc:null,connected:false,
+via:"",correct:"delay",clockOffset:0,clockRtt:null,remote:null,session:0,
+joinTimer:null,stateTimer:null,pingTimer:null,hostRetries:0};
+function duoSetStatus(kind,text){
+var box=$("duoStatus");
+box.className="duo-status"+(kind==="off"?"":" "+kind);
+$("duoStatusIcon").textContent=kind==="on"?"🟢":kind==="wait"?"🟡":kind==="err"?"🔴":"⚪";
+$("duoStatusText").textContent=text;
+}
+function duoLoadScript(urls,cb){
+var i=0;
+function next(){
+if(i>=urls.length){ cb(false); return;}
+var done=false,sc=document.createElement("script");
+sc.src=urls[i++];
+sc.onload=function(){ if(!done){ done=true; cb(true);} };
+sc.onerror=function(){ if(!done){ done=true; next();} };
+setTimeout(function(){ if(!done){ done=true; next();} },12000);
+document.head.appendChild(sc);
+}
+next();
+}
+function duoLoadPeerJs(cb){
+if(window.Peer){ cb(true); return;}
+duoLoadScript([
+"https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
+"https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
+],function(ok){ cb(ok&&!!window.Peer);});
+}
+function duoMakeCode(){
+var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
+var buf=new Uint32Array(6);
+if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(buf);
+else for(var i=0;i<6;i++) buf[i]=Math.floor(Math.random()*4294967296);
+for(var j=0;j<6;j++) out+=chars[buf[j]%chars.length];
+return out;
+}
+function duoRenderQr(){
+var box=$("duoQr");
+if(!duo.code){ box.innerHTML='<span class="duo-qr-none">コード準備中…</span>'; return;}
+var text="FORM LAB PRO 2台連携 部屋コード: "+duo.code;
+function draw(){
+try{
+var qr=window.qrcode(0,"M");
+qr.addData(text); qr.make();
+box.innerHTML=qr.createSvgTag({cellSize:8,margin:4,scalable:true});
+return true;
+}catch(e){ return false;}
+}
+if(window.qrcode&&draw()) return;
+box.innerHTML='<span class="duo-qr-none">QR準備中…<br>コードは左の6文字です</span>';
+duoLoadScript([
+"https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
+"https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js"
+],function(ok){
+if(duo.role!=="shoot") return;
+if(!ok||!window.qrcode||!draw()){
+box.innerHTML='<span class="duo-qr-none">QRを表示できませんでした。<br>左の6文字を入力してください。</span>';
+}
+});
+}
+function duoSend(obj){
+try{
+if(duo.conn&&duo.conn.open){ duo.conn.send(obj); return true;}
+if(duo.dc&&duo.dc.readyState==="open"){ duo.dc.send(JSON.stringify(obj)); return true;}
+}catch(e){}
+return false;
+}
+function duoTeardown(full){
+duo.session++;
+duo.connected=false; duo.via=""; duo.remote=null;
+if(duo.joinTimer){ clearTimeout(duo.joinTimer); duo.joinTimer=null;}
+if(duo.pingTimer){ clearInterval(duo.pingTimer); duo.pingTimer=null;}
+if(duo.conn){ try{ duo.conn.close();}catch(e){} duo.conn=null;}
+if(duo.dc){ try{ duo.dc.close();}catch(e){} duo.dc=null;}
+if(duo.pc){ try{ duo.pc.close();}catch(e){} duo.pc=null;}
+if(full&&duo.peer){ try{ duo.peer.destroy();}catch(e){} duo.peer=null;}
+duoRefreshButtons();
+}
+function duoConnected(via){
+duo.connected=true; duo.via=via;
+if(duo.joinTimer){ clearTimeout(duo.joinTimer); duo.joinTimer=null;}
+duoSetStatus("on","接続できました（"+via+"）。"+
+(duo.role==="shoot"?"タギング側のボタンが使えます。録画を始めてください。":"撮影側へタグを送れます。球種ボタンを押してください。"));
+if(navigator.vibrate) navigator.vibrate(60);
+duoRefreshButtons();
+if(duo.role==="shoot"){ duoSendState(); duoRenderShootState();}
+if(duo.role==="tag"){
+duoSend({type:"hello"});
+duoStartPings();
+duoShowTagConfirm("✓ 接続できました。撮影側が録画中なら、球種ボタンを押すとタグが付きます。",false);
+}
+}
+function duoDisconnected(msg){
+var was=duo.connected;
+duo.connected=false; duo.via=""; duo.remote=null; duo.conn=null;
+if(duo.pingTimer){ clearInterval(duo.pingTimer); duo.pingTimer=null;}
+if(duo.role==="shoot"&&duo.peer&&!duo.peer.destroyed){
+duoSetStatus("wait",msg||"相手との接続が切れました。部屋コード "+duo.code+" で、もう一度接続を待っています。");
+}else if(duo.role==="tag"){
+duoSetStatus(was?"err":"off",msg||"接続が切れました。部屋コードを確かめて、もう一度「接続する」を押してください。");
+duoShowTagConfirm("⚠ 接続が切れました。もう一度接続してください。",true);
+}
+duoRefreshButtons();
+duoRenderShootState(); duoRenderTagState();
+}
+function duoSetupConn(conn){
+duo.conn=conn;
+conn.on("data",function(data){ duoHandle(data);});
+conn.on("open",function(){ duoConnected("部屋コード");});
+conn.on("close",function(){ if(duo.conn===conn) duoDisconnected();});
+conn.on("error",function(){ if(duo.conn===conn&&!duo.connected) duoDisconnected("接続でエラーが起きました。もう一度試すか、下の手動コードを使ってください。");});
+}
+function duoStartHost(){
+var token=++duo.session;
+if(!duo.code) duo.code=duoMakeCode();
+$("duoCode").textContent=duo.code;
+duoRenderQr();
+duoSetStatus("wait","部屋コード "+duo.code+" を出しました。もう1台で「タギング用」を選び、このコードを入力してもらってください。接続を待っています…");
+duoLoadPeerJs(function(ok){
+if(token!==duo.session||duo.role!=="shoot") return;
+if(!ok){
+duoSetStatus("err","接続の仲介（PeerJS）に届きませんでした。インターネット接続を確かめるか、下の「手動コードでつなぐ」を使ってください。");
+$("duoManualShoot").open=true;
+return;
+}
+if(duo.peer){ try{ duo.peer.destroy();}catch(e){} duo.peer=null;}
+var peer;
+try{ peer=new window.Peer("formlab-duo-"+duo.code.toLowerCase());}
+catch(e){
+duoSetStatus("err","接続の準備に失敗しました。下の「手動コードでつなぐ」を使ってください。");
+$("duoManualShoot").open=true;
+return;
+}
+duo.peer=peer;
+peer.on("open",function(){
+if(token!==duo.session) return;
+if(!duo.connected) duoSetStatus("wait","部屋コード "+duo.code+" で接続を待っています。もう1台でコードを入力して「接続する」を押してください。");
+});
+peer.on("connection",function(conn){
+if(token!==duo.session){ try{ conn.close();}catch(e){} return;}
+if(duo.connected){ try{ conn.close();}catch(e){} return;}
+duoSetStatus("wait","タギング側が接続してきました。つないでいます…");
+duoSetupConn(conn);
+});
+peer.on("error",function(err){
+if(token!==duo.session) return;
+var type=err&&err.type?err.type:"";
+if(type==="unavailable-id"&&duo.hostRetries<3){
+duo.hostRetries++;
+duo.code=duoMakeCode();
+$("duoCode").textContent=duo.code;
+duoRenderQr();
+duoStartHost();
+return;
+}
+if(!duo.connected){
+duoSetStatus("err","接続の仲介でエラーが起きました（"+type+"）。少し待って「コードを作り直す」を押すか、下の手動コードを使ってください。");
+$("duoManualShoot").open=true;
+}
+});
+peer.on("disconnected",function(){
+if(token===duo.session&&!duo.connected){
+try{ peer.reconnect();}catch(e){}
+}
+});
+});
+}
+function duoNormalizeCode(raw){
+var s=(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+if(s.indexOf("FORMLABPRO")===0||s.indexOf("FORMLABDUO")===0) s=s.slice(-6);
+if(s.length>6) s=s.slice(-6);
+return s;
+}
+function duoJoin(){
+var code=duoNormalizeCode($("duoJoinCode").value);
+$("duoJoinCode").value=code;
+if(code.length!==6){
+duoSetStatus("err","部屋コードは6文字です。撮影側の画面に出ているコードを、そのまま入力してください。");
+duoShowTagConfirm("⚠ 部屋コードは6文字です。撮影側の画面を確かめてください。",true);
+return;
+}
+duoTeardown(true);
+duo.role="tag";
+var token=++duo.session;
+duoSetStatus("wait","部屋コード "+code+" の撮影側へ接続しています…");
+duoShowTagConfirm("接続しています…少し待ってください。",false);
+duoLoadPeerJs(function(ok){
+if(token!==duo.session||duo.role!=="tag") return;
+if(!ok){
+duoSetStatus("err","接続の仲介（PeerJS）に届きませんでした。インターネット接続を確かめるか、下の「手動コードでつなぐ」を使ってください。");
+$("duoManualTag").open=true;
+duoShowTagConfirm("⚠ 仲介に届きませんでした。下の手動コードでもつなげます。",true);
+return;
+}
+var peer;
+try{ peer=new window.Peer();}
+catch(e){
+duoSetStatus("err","接続の準備に失敗しました。下の手動コードを使ってください。");
+$("duoManualTag").open=true;
+return;
+}
+duo.peer=peer;
+peer.on("open",function(){
+if(token!==duo.session) return;
+var conn=peer.connect("formlab-duo-"+code.toLowerCase(),{reliable:true});
+duoSetupConn(conn);
+duo.joinTimer=setTimeout(function(){
+if(token===duo.session&&!duo.connected){
+duoSetStatus("err","まだつながりません。撮影側で「🎥 撮影用」を選んで部屋コードが出ているか、コードが合っているか確かめてください。");
+duoShowTagConfirm("⚠ まだつながりません。撮影側の部屋コードを確かめてください。",true);
+}
+},15000);
+});
+peer.on("error",function(err){
+if(token!==duo.session||duo.connected) return;
+var type=err&&err.type?err.type:"";
+if(type==="peer-unavailable"){
+duoSetStatus("err","その部屋コードの撮影側が見つかりません。撮影側で「🎥 撮影用」を選んでコードが出ているか、入力が合っているか確かめてください。");
+duoShowTagConfirm("⚠ 撮影側が見つかりません。部屋コードを確かめてください。",true);
+}else{
+duoSetStatus("err","接続でエラーが起きました（"+type+"）。もう一度試すか、下の手動コードを使ってください。");
+$("duoManualTag").open=true;
+}
+});
+});
+}
+/* ---- 手動コード（WebRTCの接続情報を文字列で受け渡す） ---- */
+function duoEncodeDesc(desc){
+return btoa(unescape(encodeURIComponent(JSON.stringify({type:desc.type,sdp:desc.sdp}))));
+}
+function duoDecodeDesc(text){
+var obj=JSON.parse(decodeURIComponent(escape(atob((text||"").trim()))));
+if(!obj||(obj.type!=="offer"&&obj.type!=="answer")||!obj.sdp) throw new Error("bad code");
+return obj;
+}
+function duoWaitIce(pc){
+return new Promise(function(resolve){
+if(pc.iceGatheringState==="complete"){ resolve(); return;}
+var done=false;
+function finish(){ if(!done){ done=true; resolve();} }
+pc.addEventListener("icegatheringstatechange",function(){
+if(pc.iceGatheringState==="complete") finish();
+});
+setTimeout(finish,3500);
+});
+}
+function duoSetupPc(isHost){
+if(duo.pc){ try{ duo.pc.close();}catch(e){} }
+var pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+duo.pc=pc;
+function bindDc(dc){
+duo.dc=dc;
+dc.onopen=function(){ duoConnected("手動コード");};
+dc.onmessage=function(ev){ duoHandle(ev.data);};
+dc.onclose=function(){ if(duo.dc===dc&&duo.connected) duoDisconnected();};
+}
+if(isHost) bindDc(pc.createDataChannel("duo"));
+else pc.ondatachannel=function(ev){ bindDc(ev.channel);};
+pc.oniceconnectionstatechange=function(){
+var st=pc.iceConnectionState;
+if((st==="disconnected"||st==="failed"||st==="closed")&&duo.connected&&duo.pc===pc){
+duoDisconnected("手動コードの接続が切れました。もう一度手動コードを作り直してください。");
+}
+};
+return pc;
+}
+function duoManualStatus(id,html){ $(id).innerHTML=html; }
+function duoCopy(text,statusId){
+if(!text){ duoManualStatus(statusId,"コピーするコードがまだありません。先にコードを作ってください。"); return;}
+function fallback(){
+var ta=document.createElement("textarea");
+ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.focus(); ta.select();
+var ok=false;
+try{ ok=document.execCommand("copy");}catch(e){}
+ta.remove();
+duoManualStatus(statusId,ok?"<span class=\"ok\">コピーしました。</span>LINEやメモなどで相手へ送ってください。":"コピーできませんでした。コードを長押しで選んでコピーしてください。");
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){
+duoManualStatus(statusId,"<span class=\"ok\">コピーしました。</span>LINEやメモなどで相手へ送ってください。");
+},fallback);
+}else fallback();
+}
+/* ---- 役割選択 ---- */
+function duoSetRole(role){
+if(duo.role===role&&role==="shoot"&&duo.code) return;
+duoTeardown(true);
+duo.role=role; duo.hostRetries=0;
+$("duoRoleShoot").setAttribute("aria-pressed",String(role==="shoot"));
+$("duoRoleTag").setAttribute("aria-pressed",String(role==="tag"));
+$("duoShoot").hidden=role!=="shoot";
+$("duoTag").hidden=role!=="tag";
+if(role==="shoot"){
+duo.code=duoMakeCode();
+duoStartHost();
+duoRenderShootState();
+}else{
+duoSetStatus("off","タギング用です。撮影側の部屋コードを入力して「接続する」を押してください。");
+duoRenderTagState();
+setTimeout(function(){ try{ $("duoJoinCode").focus({preventScroll:true});}catch(e){} },60);
+}
+duoRefreshButtons();
+}
+$("duoRoleShoot").addEventListener("click",function(){ duoSetRole("shoot");});
+$("duoRoleTag").addEventListener("click",function(){ duoSetRole("tag");});
+$("duoNewCode").addEventListener("click",function(){
+duoTeardown(true); duo.role="shoot"; duo.hostRetries=0;
+duo.code=duoMakeCode();
+duoStartHost();
+});
+$("duoJoinBtn").addEventListener("click",duoJoin);
+$("duoJoinCode").addEventListener("keydown",function(e){
+if(e.key==="Enter"){ e.preventDefault(); duoJoin();}
+});
+function duoDisconnectClick(){
+var role=duo.role;
+if(role==="shoot"){
+/* 待受（Peerと部屋コード）は残し、現在の接続だけを閉じる。
+   セッションを進めると待受ハンドラが無効になり、同じコードで
+   再接続できなくなるため、ここでは duoTeardown を使わない。 */
+duo.connected=false; duo.via=""; duo.remote=null;
+if(duo.conn){ try{ duo.conn.close();}catch(e){} duo.conn=null;}
+if(duo.dc){ try{ duo.dc.close();}catch(e){} duo.dc=null;}
+if(duo.pc){ try{ duo.pc.close();}catch(e){} duo.pc=null;}
+duoSetStatus("wait","接続を切りました。部屋コード "+duo.code+" で、もう一度接続を待っています。");
+}else{
+duoTeardown(true);
+duo.role=role;
+duoSetStatus("off","接続を切りました。もう一度つなぐときは部屋コードを入力して「接続する」を押してください。");
+duoShowTagConfirm("",false);
+}
+duoRefreshButtons(); duoRenderShootState(); duoRenderTagState();
+}
+$("duoDisconnectShoot").addEventListener("click",duoDisconnectClick);
+$("duoDisconnectTag").addEventListener("click",duoDisconnectClick);
+document.querySelectorAll("[data-duo-entry]").forEach(function(b){
+b.addEventListener("click",function(){ setTab("duo");});
+});
+/* ---- 撮影側：状態表示・カメラ操作・補正設定 ---- */
+function duoCamText(){
+if(cam.mode==="recording") return '<span class="rec-on">● 録画中 '+fmtRec(camElapsed())+"</span>";
+if(cam.mode==="live") return "カメラ起動済み（録画前）。「● 録画開始」を押してください";
+if(cam.mode==="playback") return "録画した動画の再生中。もう一度撮るときはカメラを起動してください";
+return "カメラ未起動。「📷 カメラを起動」を押してください";
+}
+function duoRenderShootState(){
+if(duo.role!=="shoot") return;
+$("duoShootState").innerHTML="撮影側："+duoCamText()+
+"／補正：<b>"+(duo.correct==="delay"?"ディレイ"+delay.sec+"秒を引く":"押した時刻そのまま")+"</b>"+
+"／接続：<b>"+(duo.connected?"接続中（"+duo.via+"）":"接続待ち")+"</b>";
+var camBtn=$("duoCamBtn"),recBtn=$("duoRecBtn");
+camBtn.textContent=cam.mode==="idle"?"📷 カメラを起動":
+cam.mode==="playback"?"🎥 もう一度撮る（カメラ起動）":"📷 カメラ起動済み";
+camBtn.disabled=cam.mode==="live"||cam.mode==="recording";
+if(cam.mode==="recording"){ recBtn.textContent="■ 録画停止"; recBtn.disabled=false; recBtn.className="cam-stop";}
+else if(cam.mode==="live"){ recBtn.textContent="● 録画開始"; recBtn.disabled=!window.MediaRecorder; recBtn.className="cam-rec";}
+else{ recBtn.textContent="● 録画開始（カメラ起動後）"; recBtn.disabled=true; recBtn.className="cam-rec";}
+}
+$("duoCamBtn").addEventListener("click",function(){
+if(cam.mode==="idle"||cam.mode==="playback") startCamera();
+setTimeout(duoRenderShootState,400);
+});
+$("duoRecBtn").addEventListener("click",function(){
+if(cam.mode==="recording") stopRecording();
+else if(cam.mode==="live") startRecording();
+setTimeout(function(){ duoRenderShootState(); duoSendState();},400);
+});
+function duoRenderCorrect(){
+$("duoCorrectDelay").setAttribute("aria-pressed",String(duo.correct==="delay"));
+$("duoCorrectLive").setAttribute("aria-pressed",String(duo.correct==="live"));
+$("duoCorrectNote").textContent=duo.correct==="delay"
+?"今は「ディレイを見て押す」です。タギング側が遅れた映像を見て押したものとして、押した時刻から"+delay.sec+"秒を引いた時刻にタグが付き、範囲は前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"（合計"+fmtSec(delay.sec)+"）になります。"
+:"今は「ライブを見て押す」です。実際の投球やライブ映像を見て押したものとして、押した時刻そのままにタグが付きます（範囲は今のデュレーション設定どおり）。";
+document.querySelectorAll("[data-duo-delay]").forEach(function(b){
+b.setAttribute("aria-pressed",String(parseInt(b.dataset.duoDelay,10)===delay.sec));
+});
+}
+$("duoCorrectDelay").addEventListener("click",function(){
+duo.correct="delay"; duoRenderCorrect(); duoRenderShootState(); duoSendState();
+});
+$("duoCorrectLive").addEventListener("click",function(){
+duo.correct="live"; duoRenderCorrect(); duoRenderShootState(); duoSendState();
+});
+document.querySelectorAll("[data-duo-delay]").forEach(function(btn){
+btn.addEventListener("click",function(){
+delay.sec=parseInt(btn.dataset.duoDelay,10);
+document.querySelectorAll("[data-delay-sec],[data-big-delay-sec]").forEach(function(b){
+var v=b.dataset.delaySec||b.dataset.bigDelaySec;
+b.setAttribute("aria-pressed",String(parseInt(v,10)===delay.sec));
+});
+duoRenderCorrect(); duoRenderShootState(); duoSendState();
+if(typeof schedulePlayerAutosave==="function") schedulePlayerAutosave();
+});
+});
+function duoSendState(){
+if(duo.role!=="shoot"||!duo.connected) return;
+var pending=pendingTag();
+duoSend({type:"state",camMode:cam.mode,elapsed:camElapsed(),delaySec:delay.sec,
+correct:duo.correct,sport:sport,pending:pending?pending.pitch:null});
+}
+function duoLog(html,bad){
+var list=$("duoLog");
+var empty=list.querySelector(".duo-log-empty");
+if(empty) empty.remove();
+var li=document.createElement("li");
+if(bad) li.className="bad";
+li.innerHTML=html;
+list.insertBefore(li,list.firstChild);
+while(list.children.length>8) list.removeChild(list.lastChild);
+}
+/* ---- 撮影側：タグ受け取り（時計と遅延の補正） ---- */
+function duoAck(ok,text){
+duoSend({type:"ack",ok:ok,text:text});
+}
+function duoReceiveTag(msg){
+var kind=msg.kind,label=msg.label;
+var pitchNames=PITCH_TYPES.map(function(d){ return d[0];});
+var resultNames=TAG_DEFS.pitch.concat(TAG_DEFS.bat).map(function(d){ return d[0];});
+if(kind==="done"||kind==="cancel"){
+var pending=pendingTag();
+if(kind==="cancel"&&pending){
+tags=tags.filter(function(t){ return t.id!==pending.id;});
+pendingTagId=null;
+renderTags();
+duoLog("取り消し：「"+escapeHtml(pending.pitch)+"」（"+fmtClock(pending.time)+"）",false);
+duoAck(true,"「"+pending.pitch+"」のタグを取り消しました。");
+}else{
+pendingTagId=null; renderTags();
+duoAck(true,pending?"「"+pending.pitch+"」だけで確定しました（"+fmtClock(pending.time)+"）。":"確定しました。");
+}
+duoSendState();
+return;
+}
+if(kind==="pitch"&&pitchNames.indexOf(label)<0) return;
+if(kind==="result"&&resultNames.indexOf(label)<0) return;
+if(kind!=="pitch"&&kind!=="result") return;
+if(cam.mode!=="recording"){
+var reason=cam.mode==="live"
+?"撮影側のカメラは起動していますが、録画が始まっていません。撮影側で「● 録画開始」を押してから、もう一度押してください。"
+:"撮影側が録画していないので、タグを付けられませんでした。撮影側でカメラを起動して録画を始めてください。";
+duoLog("⚠ 付けられませんでした：「"+escapeHtml(label)+"」— 撮影側が録画していません",true);
+duoAck(false,reason);
+return;
+}
+/* 押した時刻（撮影側の時計に換算済み）から、届くまでの時間を引く */
+var age=0;
+if(typeof msg.pressAt==="number"){
+age=(Date.now()-msg.pressAt)/1000;
+if(age<-2||age>30) age=0; /* 時計合わせができていないときは届いた時刻で付ける */
+}
+var elapsedAtPress=Math.max(0,camElapsed()-age);
+if(kind==="result"){
+var tag=pendingTag();
+if(tag&&!tag.result){
+tag.result=label;
+tag.label=tag.pitch+"・"+label;
+pendingTagId=null;
+if(navigator.vibrate) navigator.vibrate(30);
+$("tagStatus").textContent=fmtClock(tag.time)+"「"+tag.label+"」として記録しました（2台連携）。";
+renderTags();
+duoLog("✓ "+fmtClock(tag.time)+"「"+escapeHtml(tag.label)+"」",false);
+duoAck(true,fmtClock(tag.time)+"「"+tag.label+"」として記録しました。");
+duoSendState();
+return;
+}
+}
+var tagTime=elapsedAtPress,opts={};
+if(duo.correct==="delay"){
+tagTime=elapsedAtPress-delay.sec;
+if(tagTime<0){
+var wait=Math.ceil(-tagTime);
+duoLog("⚠ 付けられませんでした：「"+escapeHtml(label)+"」— 見えている映像は録画開始前のものです",true);
+duoAck(false,"今見えている映像は録画開始前のものなので、まだ付けられません。あと約"+wait+"秒待ってから押してください。");
+return;
+}
+syncDelayDuration();
+opts.durPre=delay.sec/2; opts.durPost=delay.sec/2; opts.delaySec=delay.sec;
+}
+opts.time=tagTime;
+if(kind==="pitch") opts.pitch=label; else opts.result=label;
+var newTag=addTag(label,opts);
+if(!newTag){ duoAck(false,"タグを付けられませんでした。もう一度押してください。"); return;}
+if(kind==="pitch") pendingTagId=newTag.id;
+var camCount=tags.filter(function(t){ return t.src==="camera";}).length;
+$("tagStatus").textContent=fmtClock(newTag.time)+" に「"+label+"」のタグを付けました（2台連携"+
+(duo.correct==="delay"?"・ディレイ"+delay.sec+"秒補正":"")+"）。";
+renderTags();
+duoLog("✓ "+fmtClock(newTag.time)+"「"+escapeHtml(label)+"」"+
+(duo.correct==="delay"?"（ディレイ"+delay.sec+"秒補正／範囲 前"+fmtSec(delay.sec/2)+"・後"+fmtSec(delay.sec/2)+"）":"")+
+"　この録画のタグ "+camCount+"件",false);
+duoAck(true,fmtClock(newTag.time)+"「"+label+"」を記録しました"+
+(duo.correct==="delay"?"（ディレイ"+delay.sec+"秒補正）":"")+
+(kind==="pitch"?"。続けて結果を押すと合体します。":"。"));
+duoSendState();
+}
+/* ---- タギング側：大きなボタンと状態表示 ---- */
+function duoShowTagConfirm(text,bad){
+var box=$("duoTagConfirm");
+box.textContent=text||"";
+box.hidden=!text;
+box.classList.toggle("bad",!!bad);
+}
+function duoMakeBtn(def,onClick){
+var b=document.createElement("button");
+b.type="button";
+b.innerHTML=escapeHtml(def[0])+(def[1]?"<small>"+escapeHtml(def[1])+"</small>":"");
+b.addEventListener("click",function(){
+onClick();
+b.classList.add("flash");
+setTimeout(function(){ b.classList.remove("flash");},350);
+});
+return b;
+}
+function duoPress(kind,label){
+if(!duo.connected){
+duoShowTagConfirm("⚠ まだ接続できていません。部屋コードを入力して「接続する」を押してください。",true);
+duoSetStatus("err","まだ接続できていません。撮影側の部屋コードを入力して「接続する」を押してください。");
+return;
+}
+if(navigator.vibrate) navigator.vibrate(30);
+var ok=duoSend({type:"tag",kind:kind,label:label,pressAt:Date.now()+duo.clockOffset});
+duoShowTagConfirm(ok?"送信しました：「"+label+"」。撮影側の返事を待っています…":"⚠ 送れませんでした。接続を確かめてください。",!ok);
+}
+function duoRenderButtons(mode){
+var pitchBox=$("duoPitchBtns"); pitchBox.innerHTML="";
+var resBox=$("duoResultBtns"); resBox.innerHTML="";
+if(mode==="bat"){
+$("duoPitchHead").innerHTML="🏏 打撃タグ<span>押すと撮影側へ時刻付きで送られます</span>";
+$("duoResultWrap").hidden=true;
+TAG_DEFS.bat.forEach(function(def){
+pitchBox.appendChild(duoMakeBtn(def,function(){ duoPress("result",def[0]);}));
+});
+}else{
+$("duoPitchHead").innerHTML="⚾ 球種<span>押すと撮影側へ時刻付きで送られます</span>";
+$("duoResultWrap").hidden=false;
+PITCH_TYPES.forEach(function(def){
+pitchBox.appendChild(duoMakeBtn(def,function(){ duoPress("pitch",def[0]);}));
+});
+TAG_DEFS.pitch.forEach(function(def){
+resBox.appendChild(duoMakeBtn(def,function(){ duoPress("result",def[0]);}));
+});
+var done=duoMakeBtn(["球種だけで確定",""],function(){ duoPress("done","");});
+done.className="duo-sub"; resBox.appendChild(done);
+var cancel=duoMakeBtn(["取り消す",""],function(){ duoPress("cancel","");});
+cancel.className="duo-sub"; resBox.appendChild(cancel);
+}
+duoRefreshButtons();
+}
+function duoRenderTagState(){
+if(duo.role!=="tag") return;
+var r=duo.remote;
+if(!duo.connected||!r){
+$("duoTagState").textContent="撮影側の状態は、接続できるとここに出ます（録画中かどうか・遅延補正の秒数など）。";
+}else{
+var camText=r.camMode==="recording"
+?'<span class="rec-on">● 撮影側は録画中 '+fmtRec(r.elapsed||0)+"</span>"
+:r.camMode==="live"?"撮影側はカメラ起動済み（録画前）。録画が始まるまでタグは付きません"
+:"撮影側はまだ録画していません。録画が始まるまでタグは付きません";
+$("duoTagState").innerHTML=camText+
+"／補正：<b>"+(r.correct==="delay"?"ディレイ"+r.delaySec+"秒を引く":"押した時刻そのまま")+"</b>"+
+(r.pending?"／<b>「"+escapeHtml(r.pending)+"」を記録中</b> — 結果を押すと合体します":"")+
+(duo.clockRtt!==null?"／時計合わせ済み":"");
+if(r.sport&&r.sport!==duoButtonsSport){
+duoButtonsSport=r.sport;
+duoRenderButtons(r.sport);
+}
+$("duoResultHead").innerHTML=r.pending
+?"結果<span>「"+escapeHtml(r.pending)+"」— 続けて結果を押すと合体します</span>"
+:"結果<span>球種の直後に押すと、撮影側で1つのタグに合体します</span>";
+}
+duoRefreshButtons();
+}
+var duoButtonsSport="pitch";
+function duoRefreshButtons(){
+var ready=duo.connected;
+var recording=ready&&duo.remote&&duo.remote.camMode==="recording";
+document.querySelectorAll("#duoPitchBtns button,#duoResultBtns button").forEach(function(b){
+b.classList.toggle("not-ready",!ready||(duo.role==="tag"&&duo.remote&&!recording));
+});
+$("duoDisconnectShoot").hidden=!(duo.role==="shoot"&&duo.connected);
+$("duoDisconnectTag").hidden=!(duo.role==="tag"&&duo.connected);
+}
+function duoStartPings(){
+duo.clockOffset=0; duo.clockRtt=null;
+var sent=0;
+if(duo.pingTimer) clearInterval(duo.pingTimer);
+function ping(){
+if(!duo.connected||sent>=5){ if(duo.pingTimer) clearInterval(duo.pingTimer); duo.pingTimer=null; return;}
+sent++;
+duoSend({type:"ping",t0:Date.now()});
+}
+ping();
+duo.pingTimer=setInterval(ping,350);
+}
+/* ---- 共通：メッセージ処理 ---- */
+function duoHandle(data){
+var msg=data;
+if(typeof data==="string"){
+try{ msg=JSON.parse(data);}catch(e){ return;}
+}
+if(!msg||typeof msg!=="object") return;
+if(msg.type==="ping"&&duo.role==="shoot"){
+duoSend({type:"pong",t0:msg.t0,shooterNow:Date.now()});
+}else if(msg.type==="pong"&&duo.role==="tag"){
+var now=Date.now(),rtt=now-msg.t0;
+if(rtt>=0&&(duo.clockRtt===null||rtt<duo.clockRtt)){
+duo.clockRtt=rtt;
+duo.clockOffset=msg.shooterNow-(msg.t0+now)/2;
+duoRenderTagState();
+}
+}else if(msg.type==="hello"&&duo.role==="shoot"){
+duoSendState();
+}else if(msg.type==="state"&&duo.role==="tag"){
+/* 相手端末から届く値は、そのまま画面に入れず必ず検証する */
+var pitchNames2=PITCH_TYPES.map(function(d){ return d[0];});
+duo.remote={
+camMode:["idle","live","recording","playback"].indexOf(msg.camMode)>=0?msg.camMode:"idle",
+elapsed:isFinite(parseFloat(msg.elapsed))?clamp(parseFloat(msg.elapsed),0,86400):0,
+delaySec:[5,10,15,30].indexOf(parseInt(msg.delaySec,10))>=0?parseInt(msg.delaySec,10):10,
+correct:msg.correct==="live"?"live":"delay",
+sport:msg.sport==="bat"?"bat":"pitch",
+pending:pitchNames2.indexOf(msg.pending)>=0?msg.pending:null
+};
+duoRenderTagState();
+}else if(msg.type==="tag"&&duo.role==="shoot"){
+duoReceiveTag(msg);
+}else if(msg.type==="ack"&&duo.role==="tag"){
+duoShowTagConfirm((msg.ok?"✓ ":"⚠ ")+msg.text,!msg.ok);
+if(navigator.vibrate) navigator.vibrate(msg.ok?40:[60,40,60]);
+}
+}
+/* ---- 手動コードのボタン ---- */
+$("duoManualOfferBtn").addEventListener("click",function(){
+if(!window.RTCPeerConnection){
+duoManualStatus("duoManualShootStatus","このブラウザでは手動コード接続が使えません。");
+return;
+}
+duoManualStatus("duoManualShootStatus","手動コードを作っています…");
+var pc=duoSetupPc(true);
+pc.createOffer().then(function(offer){ return pc.setLocalDescription(offer);})
+.then(function(){ return duoWaitIce(pc);})
+.then(function(){
+$("duoManualOffer").value=duoEncodeDesc(pc.localDescription);
+duoManualStatus("duoManualShootStatus","<span class=\"ok\">手動コードができました。</span>「② コードをコピー」でコピーして、タギング側へ送ってください。返信コードが届いたら下に貼って「④ 接続する」を押します。");
+duoSetStatus("wait","手動コードを出しました。タギング側からの返信コードを待っています。");
+}).catch(function(){
+duoManualStatus("duoManualShootStatus","手動コードを作れませんでした。もう一度押してみてください。");
+});
+});
+$("duoManualOfferCopy").addEventListener("click",function(){
+duoCopy($("duoManualOffer").value,"duoManualShootStatus");
+});
+$("duoManualConnectBtn").addEventListener("click",function(){
+if(!duo.pc){
+duoManualStatus("duoManualShootStatus","先に「① 手動コードを作る」を押してください。");
+return;
+}
+var desc;
+try{ desc=duoDecodeDesc($("duoManualAnswerIn").value);}
+catch(e){
+duoManualStatus("duoManualShootStatus","返信コードを読み取れませんでした。タギング側から受け取った文字列を、最初から最後まで貼ってください。");
+return;
+}
+duoSetStatus("wait","返信コードを受け取りました。つないでいます…");
+duo.pc.setRemoteDescription(desc).then(function(){
+duoManualStatus("duoManualShootStatus","接続しています…上の表示が緑になれば完了です。");
+}).catch(function(){
+duoManualStatus("duoManualShootStatus","接続できませんでした。手動コードを作り直して、最初からやり直してください。");
+duoSetStatus("err","手動コードで接続できませんでした。コードを作り直してやり直してください。");
+});
+});
+$("duoManualAnswerBtn").addEventListener("click",function(){
+if(!window.RTCPeerConnection){
+duoManualStatus("duoManualTagStatus","このブラウザでは手動コード接続が使えません。");
+return;
+}
+var desc;
+try{ desc=duoDecodeDesc($("duoManualOfferIn").value);}
+catch(e){
+duoManualStatus("duoManualTagStatus","手動コードを読み取れませんでした。撮影側から受け取った文字列を、最初から最後まで貼ってください。");
+return;
+}
+duoManualStatus("duoManualTagStatus","返信コードを作っています…");
+var pc=duoSetupPc(false);
+pc.setRemoteDescription(desc)
+.then(function(){ return pc.createAnswer();})
+.then(function(answer){ return pc.setLocalDescription(answer);})
+.then(function(){ return duoWaitIce(pc);})
+.then(function(){
+$("duoManualAnswer").value=duoEncodeDesc(pc.localDescription);
+duoManualStatus("duoManualTagStatus","<span class=\"ok\">返信コードができました。</span>「③ 返信コードをコピー」でコピーして撮影側へ送り返してください。撮影側が「接続する」を押すと、上の表示が緑になります。");
+duoSetStatus("wait","返信コードを作りました。撮影側へ送り返してください。接続を待っています…");
+}).catch(function(){
+duoManualStatus("duoManualTagStatus","返信コードを作れませんでした。手動コードを貼り直して、もう一度押してみてください。");
+});
+});
+$("duoManualAnswerCopy").addEventListener("click",function(){
+duoCopy($("duoManualAnswer").value,"duoManualTagStatus");
+});
+/* 撮影側の状態を定期的に更新し、タギング側へも送る */
+duo.stateTimer=setInterval(function(){
+if(duo.role==="shoot"){
+duoRenderShootState();
+if(duo.connected) duoSendState();
+}else if(duo.role==="tag"&&duo.connected&&duo.remote&&duo.remote.camMode==="recording"){
+duo.remote.elapsed=(duo.remote.elapsed||0)+1;
+duoRenderTagState();
+}
+},1000);
+duoRenderButtons("pitch");
+duoRenderCorrect();
 
 /* 回転・リサイズ中は連続発火するので、落ち着いてから1回だけ測り直す */
 var resizeTimer=null;
