@@ -1527,11 +1527,119 @@
     #pcReset{margin-left:0;flex:1}
   }
   @media (prefers-reduced-motion:reduce){.pc-bar i{transition:none}}
+
+  /* ---- 初心者向け整理：トップは大きな3つ＋3ステップガイド ---- */
+  body{font-size:18px}
+  .wrap{max-width:880px;padding:20px 16px 40px}
+  .panel{margin-top:24px}
+  .panel .desc{font-size:16px}
+  .btn{min-height:64px;font-size:18px}
+  .cam-controls button,.cam-controls a,.cam-controls label{min-height:64px;font-size:18px}
+  .tag-btns button{min-height:92px}
+  .tabbar{grid-template-columns:repeat(4,1fr)}
+  .tabbar button{font-size:15px;min-height:72px}
+  .tabbar button .ticon{font-size:24px}
+  /* トップ以外・各画面で不要な上の部品を隠す（機能は消さない） */
+  .lead,.entry-grid,.both-slim,.mode-entries-head,.wrap>.mode-entries{display:none!important}
+  body[data-tab="home"] .pitch-count,body[data-tab="home"] .sport-seg,
+  body[data-tab="home"] #stage,body[data-tab="home"] #transport,body[data-tab="home"] #singlePicker,
+  body[data-tab="tagging"] .pitch-count,body[data-tab="tagging"] #stage,
+  body[data-tab="tagging"] #transport,body[data-tab="tagging"] #singlePicker,
+  body[data-tab="tagging"] .player-switch-top,
+  body[data-tab="watch"] .pitch-count,body[data-tab="watch"] .player-switch-top,
+  body[data-tab="save"] .sport-seg,body[data-tab="save"] #stage,
+  body[data-tab="save"] #transport,body[data-tab="save"] #singlePicker,
+  body[data-tab="compare"] .pitch-count,body[data-tab="compare"] .player-switch-top,
+  body[data-tab="draw"] .pitch-count,body[data-tab="draw"] .player-switch-top,body[data-tab="draw"] .sport-seg,
+  body[data-tab="measure"] .pitch-count,body[data-tab="measure"] .player-switch-top,body[data-tab="measure"] .sport-seg,
+  body[data-tab="analysis"] .sport-seg,body[data-tab="tagging"] .sport-seg{display:none!important}
+  .tab-panel[data-panel="tagging"] .ps-summary{display:none}
+  @media (max-width:640px){.mode-entry .mode-title{white-space:normal;font-size:16px;line-height:1.35}}
+  .home-section,.watch-head{display:none}
+  body[data-tab="home"] .home-section{display:block}
+  body[data-tab="watch"] .watch-head{display:block}
+  body[data-tab="home"] .player-switch-top .ps-manage,
+  body[data-tab="home"] .player-switch-top .ps-summary{display:none}
+  .guide-card{background:linear-gradient(180deg,#1d2a11,#121a0b);border:2px solid #4d7c0f;border-radius:22px;padding:20px;margin:0 0 20px}
+  .guide-card[hidden]{display:none!important}
+  .guide-title{font-size:22px;font-weight:900;margin:0 0 4px}
+  .guide-sub{font-size:15px;color:var(--sub);margin:0 0 14px}
+  .guide-dots{display:flex;gap:8px;margin:0 0 14px}
+  .guide-dots span{flex:1;white-space:nowrap;font-size:14px;text-align:center;font-weight:900;font-size:15px;color:var(--sub);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:8px 2px}
+  .guide-dots span.on{background:var(--lime);color:#1a2e05;border-color:var(--lime)}
+  .guide-dots span.done{color:var(--lime);border-color:#4d7c0f}
+  .guide-step-title{font-size:26px;font-weight:900;line-height:1.35;margin:0 0 6px}
+  .guide-step-desc{font-size:16px;color:var(--sub);margin:0 0 16px;line-height:1.65}
+  .guide-action{width:100%;min-height:76px;border-radius:16px;border:0;background:var(--lime);color:#1a2e05;font-size:22px;font-weight:900;padding:12px}
+  .guide-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px}.guide-links button{flex:0 1 auto}
+  .guide-links button{background:none;border:0;color:var(--sub);font-size:15px;font-weight:700;min-height:48px;padding:6px 2px;text-decoration:underline}
+  .guide-reopen{width:100%;background:transparent;border:1px dashed var(--line);border-radius:14px;color:var(--sub);font-size:16px;font-weight:800;min-height:56px;margin:0 0 20px}
+  .guide-reopen[hidden]{display:none!important}
+  .home-big{display:grid;gap:16px;margin:0 0 16px}
+  .home-btn{text-align:left;border-radius:24px;border:3px solid;padding:24px 22px;min-height:128px;display:flex;flex-direction:column;gap:6px;width:100%}
+  .home-btn:active{transform:translateY(3px)}
+  .home-btn .hb-title{font-size:34px;font-weight:900;line-height:1.25}
+  .home-btn .hb-desc{font-size:16px;font-weight:700;line-height:1.6;opacity:.92}
+  .home-btn.shoot{background:var(--lime);color:#1a2e05;border-color:#d9f99d;box-shadow:0 7px 0 #365314}
+  .home-btn.watch{background:var(--cyan);color:#082f3f;border-color:#bae6fd;box-shadow:0 7px 0 #155e75}
+  .home-btn.record{background:var(--panel2);color:var(--text);border-color:var(--line);box-shadow:0 7px 0 #000}
+  .sample-btn{width:100%;min-height:76px;border-radius:18px;background:#2a1e05;border:3px solid var(--amber);color:#fde68a;font-size:21px;font-weight:900;padding:12px;margin:0 0 16px;line-height:1.45}
+  .sample-btn small{display:block;font-size:14px;font-weight:700;color:#fcd34d}
+  .advanced-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+  .advanced-box>summary{cursor:pointer;font-weight:900;font-size:19px;padding:18px 2px;list-style:none;min-height:64px;display:flex;align-items:center;gap:8px}
+  .advanced-box>summary::-webkit-details-marker{display:none}
+  .advanced-box>summary::after{content:"▸";margin-left:auto;font-size:20px}
+  .advanced-box[open]>summary::after{content:"▾"}
+  .advanced-box .adv-note{font-size:14px;color:var(--sub);margin:0 0 12px}
+  .adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:16px}
+  .adv-grid button{background:var(--panel2);border:1px solid var(--line);border-radius:14px;font-weight:900;font-size:17px;min-height:72px;padding:10px;color:var(--text);line-height:1.4}
+  .adv-grid button small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+  @media (max-width:560px){.home-btn{min-height:116px;padding:20px}.home-btn .hb-title{font-size:30px}.guide-step-title{font-size:23px}.adv-grid{grid-template-columns:1fr 1fr}.adv-grid button{font-size:15px}}
+  .watch-head{margin:0 0 16px}
+  .watch-head h2{font-size:28px;margin:0 0 4px}
+  .watch-head p{font-size:16px;color:var(--sub);margin:0 0 14px}
+  /* 撮影位置ガイド */
+  .cam-guide{background:#101a24;border:2px solid #155e75;border-radius:18px;padding:4px 16px;margin:16px 0}
+  .cam-guide>summary{cursor:pointer;font-weight:900;font-size:19px;padding:16px 2px;list-style:none;min-height:60px;display:flex;align-items:center;gap:8px}
+  .cam-guide>summary::-webkit-details-marker{display:none}
+  .cam-guide>summary::after{content:"▸";margin-left:auto}
+  .cam-guide[open]>summary::after{content:"▾"}
+  .cam-guide .cg-body{padding-bottom:16px}
+  .cam-guide svg{width:100%;height:auto;display:block;background:#050605;border:1px solid var(--line);border-radius:14px}
+  .cam-guide p{font-size:16px;color:var(--sub);line-height:1.7;margin:12px 0}
+  .cam-guide p b{color:var(--text)}
+  .cg-checks{display:grid;gap:10px}
+  .cg-checks button{text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:14px;font-size:17px;font-weight:800;min-height:64px;padding:10px 14px;color:var(--text);line-height:1.5}
+  .cg-checks button[aria-pressed="true"]{background:#16200f;border-color:var(--lime);color:#d9f99d}
+  .cg-ok{font-size:17px;font-weight:900;color:var(--lime);min-height:26px;margin:12px 0 0}
+  /* 取り消しを目立たせる */
+  .undo-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#2a1e05;border:2px solid var(--amber);border-radius:16px;padding:12px;margin:14px 0}
+  .undo-bar .undo-text{flex:1;min-width:170px;font-size:15px;font-weight:800;color:#fde68a;line-height:1.55}
+  #undoLastTag{background:var(--amber);color:#451a03;border:0;border-radius:14px;font-size:19px;font-weight:900;min-height:68px;padding:10px 20px}
+  #undoLastTag:disabled{opacity:.45}
+  #pendingCancel{background:#dc2626!important;color:#fff;border-color:#fda4af!important;font-weight:900}
+  #clearTags.arm{background:#dc2626;color:#fff;border-color:#fda4af}
+  .yt-details{margin-bottom:16px}
 </style>
 </head>
-<body class="is-single">
+<body class="is-single" data-tab="home">
 <div class="wrap">
-<div class="player-switch player-switch-top" data-player-switch aria-label="選手の切り替え">
+<section class="home-section" aria-label="トップ">
+  <div class="guide-card" id="guideCard">
+    <p class="guide-title">はじめての人へ：3ステップで使えます</p>
+    <p class="guide-sub">この順番に進むだけです。</p>
+    <div class="guide-dots" aria-hidden="true"><span data-guide-dot="1">① 選手</span><span data-guide-dot="2">② 撮影</span><span data-guide-dot="3">③ 直前を見る</span></div>
+    <p class="guide-step-title" id="guideStepTitle"></p>
+    <p class="guide-step-desc" id="guideStepDesc"></p>
+    <button type="button" class="guide-action" id="guideAction"></button>
+    <div class="guide-links">
+      <button type="button" id="guideNext">やらずに次へ →</button>
+      <button type="button" id="guideSkip">ガイドを閉じる（スキップ）</button>
+      <button type="button" id="guideOff">次回から表示しない</button>
+    </div>
+  </div>
+  <button type="button" class="guide-reopen" id="guideReopen" hidden>🧭 使い方ガイド（3ステップ）を見る</button>
+  <div class="player-switch player-switch-top" data-player-switch aria-label="選手の切り替え">
     <div class="ps-main">
       <span class="ps-label">👤 今の選手</span>
       <select class="ps-select" aria-label="選手を選ぶ（選ぶとその選手のベスト・タグ・設定がすぐ読み込まれます）"></select>
@@ -1539,6 +1647,43 @@
     </div>
     <div class="ps-summary" aria-live="polite"></div>
   </div>
+<div class="home-big" role="group" aria-label="やりたいことを選ぶ">
+    <button type="button" class="home-btn shoot" data-go-tab="tagging">
+      <span class="hb-title">🎥 撮影する</span>
+      <span class="hb-desc">投げる姿を撮って、少し遅れて再生でその場で確認</span>
+    </button>
+    <button type="button" class="home-btn watch" data-go-tab="watch">
+      <span class="hb-title">▶ 動画を見る</span>
+      <span class="hb-desc">撮った動画や、選んだ動画をスローで見る</span>
+    </button>
+    <button type="button" class="home-btn record" data-go-tab="save">
+      <span class="hb-title">📒 記録を見る</span>
+      <span class="hb-desc">選手・今日の投球数・保存した記録</span>
+    </button>
+  </div>
+  <button type="button" class="sample-btn" id="sampleTry">▶ 見本で試す<small>動画がなくてもOK。見本アニメーションで操作を練習できます</small></button>
+  <details class="advanced-box" id="advancedBox">
+    <summary>⚙ 詳しい機能</summary>
+    <p class="adv-note">よく使わない機能はこちらにまとめました。機能は消えていません。</p>
+    <div class="adv-grid">
+      <button type="button" data-go-tab="compare">⚖ 2動画を比較<small>並べる・重ねて違いを見る</small></button>
+      <button type="button" data-go-tab="analysis">📊 直前の球と比べる<small>AI骨格で角度の差を見る</small></button>
+      <button type="button" data-go-tab="draw">✏️ 線・骨組みを描く<small>角度を確認する</small></button>
+      <button type="button" data-go-tab="measure">📐 球速・回転数を測る<small>スロー動画から目安を計算</small></button>
+      <button type="button" data-go-tab="duo">📡 2台で連携<small>iPadで撮影＋もう1台で操作</small></button>
+      <button type="button" data-big-kind="both">●＋⏪ 2画面で見る<small>今の映像と遅れた映像を並べる</small></button>
+      <button type="button" data-go-tab="tagging" data-go-target="ytPanel">▶ YouTubeを見る<small>試合映像にしおりを付ける</small></button>
+      <button type="button" id="advSportToggle">🏏 バッティングに切り替える<small>しおり・見本が打撃用になります</small></button>
+      <button type="button" data-go-tab="save" data-go-target="regBox">👤 選手の登録・設定<small>選手ごとに記録を分ける</small></button>
+    </div>
+  </details>
+</section>
+<section class="watch-head" aria-label="動画を見る">
+  <h2>▶ 動画を見る</h2>
+  <p>下の見本アニメーションでも試せます。自分の動画は「動画を選ぶ」から開いて、スローやコマ送りで見てください。</p>
+  <button type="button" class="sample-btn" id="sampleTry2">▶ 見本で試す<small>見本アニメーションを再生します</small></button>
+</section>
+
   <!-- 今日の投球数：選手ごとに保存。球種ボタンで自動カウント、手動＋−・リセット・上限設定つき -->
   <section class="pitch-count" id="pitchCountCard" aria-label="今日の投球数">
     <div class="pc-head">
@@ -1749,7 +1894,7 @@
 
   <!-- チェックポイント -->
   <section class="panel">
-    <h2>局面を記録して行き来する</h2>
+    <h2>投げる動きの場面を記録する</h2>
     <p class="desc" id="checksDesc">動画Aで局面（トップ、リリース／インパクトなど）の瞬間を記録しておくと、ボタンひとつでその場面に戻れます。</p>
     <div class="checks" id="checks"></div>
   </section>
@@ -1768,6 +1913,9 @@
     </ol>
     <h2 style="margin-top:20px">用語メモ</h2>
     <dl class="glossary">
+      <div><dt>しおりを付ける（タギング）</dt><dd>動画の良い場面に印を付けること。タップするとその場面へすぐ戻れます。</dd></div>
+      <div><dt>少し遅れて再生（ディレイ／遅延再生）</dt><dd>カメラ映像を数秒遅らせて流すこと。投げ終わって画面を見ると、自分の投球が再生されます。</dd></div>
+      <div><dt>投げる動きの場面（局面）</dt><dd>トップ、踏み込み、リリースなど、投げる動きの中の大事な瞬間のことです。</dd></div>
       <div><dt>タグ（タギング）</dt><dd>動画の場面に付ける「しおり」。タップするとその場面へすぐ戻れます。</dd></div>
       <div><dt>骨組み</dt><dd>頭・肩・肘などの関節をつないだ線。肘や膝の角度が自動で出ます。</dd></div>
       <div><dt>切り出し範囲（デュレーション）</dt><dd>タグの前後何秒を1つの場面として見るかの設定です。</dd></div>
@@ -1777,8 +1925,30 @@
   </section>
   </details>
   </div>
-  <div class="tab-panel" data-panel="tagging" role="tabpanel" aria-label="タギング">
-  <p class="tab-lead">撮影する：映像は1画面だけです。「ライブ／ディレイ」切替で、その1画面の中身が切り替わります。<small>タグ＝あとでその場面へすぐ戻れる「しおり」です。大きく見たいときは「ライブだけ」「ディレイだけ」の専用画面からどうぞ。</small></p>
+  <div class="tab-panel" data-panel="tagging" role="tabpanel" aria-label="撮影する" hidden>
+  <p class="tab-lead">🎥 撮影する<small>「しおりを付ける（タギング）」＝良い場面に印を付けて、あとですぐ戻れる機能です。「少し遅れて再生（ディレイ）」＝投げた数秒後に自分の姿が自動で流れる機能です。</small></p>
+  <!-- 撮影するの中は3つ：①ライブ用 ②ディレイ用 ③直前の分析用 -->
+    <div class="mode-entries three" role="group" aria-label="撮影するの中の3つの画面">
+      <button type="button" class="mode-entry live" data-big-kind="live">
+        <span class="mode-kicker">① 今の映像</span>
+        <span class="mode-title">● ライブだけ</span>
+        <span class="mode-desc">今の映像1画面だけを大きく表示します。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+      <button type="button" class="mode-entry delay" data-big-kind="delay">
+        <span class="mode-kicker">② 直前の投球を見る</span>
+        <span class="mode-title">⏪ 少し遅れて再生</span>
+        <span class="mode-desc">投げ終わって画面を見ると、自分の投球が流れます。録画は自動で始まります。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+      <button type="button" class="mode-entry analysis" data-ana-entry>
+        <span class="mode-kicker">③ 詳しく比べる</span>
+        <span class="mode-title">⚖ 直前の球と比べる</span>
+        <span class="mode-desc">直前の球と今の球を重ねて、角度の差を見ます。</span>
+        <span class="mode-go">開く →</span>
+      </button>
+    </div>
+  <details class="details-box yt-details"><summary>▶ YouTubeの試合映像にしおりを付ける</summary>
   <section class="yt-panel" id="ytPanel" aria-label="YouTube動画">
     <div class="yt-head"><strong>▶ YouTubeの試合映像</strong><span>URLを貼るとここで再生して、ライブタギングできます</span></div>
     <div class="yt-row">
@@ -1788,10 +1958,11 @@
     </div>
     <div class="yt-status" id="ytStatus">草野球の試合映像などを貼って、良い場面にタグを付けられます。タグからは時刻付きリンク（t=秒）を作って共有できます。YouTubeのスローは0.25倍までです。</div>
   </section>
-  <!-- ライブタギング -->
+  </details>
+  <!-- 撮影してしおりを付ける -->
   <section class="panel" id="tagPanel">
-    <h2>ライブタギング</h2>
-    <p class="desc" id="tagDesc">再生しながら大きなボタンを押すと、その時刻にタグが付きます。試合映像を見ながら「良い球／良い打球」「要確認」を残すのに使えます。</p>
+    <h2>撮影して、しおりを付ける</h2>
+    <p class="desc" id="tagDesc">大きな球種ボタンを押すと、その場面に「しおり」が付きます。押し間違えても、下の「取り消す」で戻せます。</p>
 <div class="player-switch in-panel" data-player-switch aria-label="選手の切り替え（撮影）">
     <div class="ps-main">
       <span class="ps-label">👤 今の選手</span>
@@ -1800,35 +1971,52 @@
     </div>
     <div class="ps-summary" aria-live="polite"></div>
   </div>
-  <!-- 撮影するの中は3つ：①ライブ用 ②ディレイ用 ③直前の分析用 -->
-    <div class="mode-entries three" role="group" aria-label="撮影するの中の3つの画面">
-      <button type="button" class="mode-entry live" data-big-kind="live">
-        <span class="mode-kicker">① ライブ用</span>
-        <span class="mode-title">● ライブだけ</span>
-        <span class="mode-desc">ライブ映像1画面だけを大きく表示します。操作は終了だけです。</span>
-        <span class="mode-go">開く →</span>
-      </button>
-      <button type="button" class="mode-entry delay" data-big-kind="delay">
-        <span class="mode-kicker">② ディレイ用</span>
-        <span class="mode-title">⏪ ディレイだけ</span>
-        <span class="mode-desc">遅れた映像1画面だけを大きく表示します。見返しながら球種タグも付けられます（録画は自動で始まります）。</span>
-        <span class="mode-go">開く →</span>
-      </button>
-      <button type="button" class="mode-entry analysis" data-ana-entry>
-        <span class="mode-kicker">③ 直前の分析用</span>
-        <span class="mode-title">⚖ 映像分析</span>
-        <span class="mode-desc">直前の球と今の球をAI骨格で重ねて、角度差をその場で比べます。</span>
-        <span class="mode-go">開く →</span>
-      </button>
-    </div>
     <button type="button" class="both-slim" data-big-kind="both">● ライブ＋⏪ ディレイ（2画面並べて表示）も開く →</button>
-    <div class="cam-head"><strong>🎥 その場で撮影しながらタギング</strong><span>録画開始からの時刻でタグが付きます</span></div>
+
+    <details class="cam-guide" id="camGuide" open>
+      <summary>📷 撮影位置ガイド：真横から、全身が入るように</summary>
+      <div class="cg-body">
+        <svg viewBox="0 0 640 300" role="img" aria-label="撮影位置の図。左は上から見た図で、投げる方向の真横にカメラを置きます。右はカメラの画面で、頭から足まで全身が余白を持って入っています。">
+          <rect x="8" y="8" width="300" height="284" rx="14" fill="#0b1207" stroke="#414b34"/>
+          <text x="24" y="38" fill="#d9f99d" font-size="19" font-weight="bold">上から見た図</text>
+          <line x1="40" y1="120" x2="270" y2="120" stroke="#b6f34a" stroke-width="4" stroke-dasharray="10 8"/>
+          <polygon points="270,120 246,108 246,132" fill="#b6f34a"/>
+          <text x="150" y="100" fill="#ffffff" font-size="17" text-anchor="middle">投げる方向 →</text>
+          <circle cx="90" cy="120" r="17" fill="#b6f34a"/>
+          <text x="90" y="162" fill="#ffffff" font-size="17" text-anchor="middle">投手</text>
+          <line x1="90" y1="137" x2="90" y2="225" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 6"/>
+          <rect x="62" y="228" width="56" height="36" rx="8" fill="#38bdf8"/>
+          <text x="90" y="253" fill="#082f3f" font-size="17" font-weight="bold" text-anchor="middle">📷</text>
+          <text x="185" y="248" fill="#7dd3fc" font-size="17">真横に置く</text>
+          <text x="185" y="272" fill="#ccd6ba" font-size="14">斜め前・斜め後ろは避ける</text>
+          <rect x="332" y="8" width="300" height="284" rx="14" fill="#050605" stroke="#414b34"/>
+          <text x="348" y="38" fill="#d9f99d" font-size="19" font-weight="bold">カメラの画面</text>
+          <rect x="356" y="56" width="252" height="196" rx="10" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+          <circle cx="482" cy="96" r="15" fill="none" stroke="#b6f34a" stroke-width="5"/>
+          <line x1="482" y1="111" x2="482" y2="168" stroke="#b6f34a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="482" y1="126" x2="528" y2="92" stroke="#b6f34a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="482" y1="126" x2="444" y2="150" stroke="#b6f34a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="482" y1="168" x2="452" y2="228" stroke="#b6f34a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="482" y1="168" x2="522" y2="224" stroke="#b6f34a" stroke-width="5" stroke-linecap="round"/>
+          <text x="482" y="278" fill="#ccd6ba" font-size="15" text-anchor="middle">頭の上・足の下・腕の先に余白</text>
+        </svg>
+        <p><b>置き方：</b>投げる方向が画面の左右になる<b>真横</b>から撮ります。カメラの高さは腰〜胸くらい、三脚やフェンスで固定するとブレません。毎回同じ場所から撮ると、前の投球と比べやすくなります。</p>
+        <p><b>カメラを起動する前に確認</b>（できたらタップ）：</p>
+        <div class="cg-checks" role="group" aria-label="撮影前の確認">
+          <button type="button" data-cg-check aria-pressed="false">☐ 真横から撮れる位置に置いた</button>
+          <button type="button" data-cg-check aria-pressed="false">☐ 頭から足まで全身が入る（腕の先も切れない）</button>
+          <button type="button" data-cg-check aria-pressed="false">☐ カメラを固定した（手持ちでブレない）</button>
+        </div>
+        <p class="cg-ok" id="cgOk" aria-live="polite"></p>
+      </div>
+    </details>
+    <div class="cam-head"><strong>🎥 その場で撮影する</strong><span>録画しながら球種ボタンを押すだけです</span></div>
     <!-- 映像は常に1画面だけ。「ライブ／ディレイ」切替で中身が切り替わる -->
     <div class="shoot-toggle" id="shootToggle" role="group" aria-label="表示する映像の切り替え">
       <button type="button" id="shootLiveBtn" aria-pressed="true">● ライブ<small>今の映像を見る</small></button>
-      <button type="button" id="shootDelayBtn" aria-pressed="false">⏪ ディレイ<small>遅れた映像を見る</small></button>
+      <button type="button" id="shootDelayBtn" aria-pressed="false">⏪ 少し遅れて再生<small>数秒前の映像を見る</small></button>
     </div>
-    <p class="shoot-note" id="shootNote">今は「ライブ」を表示中です。「ディレイ」を押すと、同じ1画面が遅れた映像に切り替わります。</p>
+    <p class="shoot-note" id="shootNote">今は「ライブ（今の映像）」です。「少し遅れて再生」を押すと、同じ1画面が数秒前の映像に切り替わります。</p>
     <div class="shoot-view" id="shootView" data-shoot="live">
       <div class="cam-view shoot-layer" id="camView">
         <video id="camVideo" playsinline webkit-playsinline muted autoplay></video>
@@ -1847,7 +2035,7 @@
       </div>
     </div>
     <div class="delay-box" id="delayBox">
-      <div class="delay-head"><strong>⏪ ディレイ（遅延再生）の設定</strong><span>投げた直後に、少し遅れて自分のフォームを確認できます</span></div>
+      <div class="delay-head"><strong>⏪ 少し遅れて再生の設定</strong><span>何秒遅らせるかを選びます（ディレイ）</span></div>
       <div class="delay-secs" role="group" aria-label="遅らせる秒数">
         <button type="button" data-delay-sec="5" aria-pressed="false">5秒<small>すぐ確認</small></button>
         <button type="button" data-delay-sec="10" aria-pressed="true">10秒<small>おすすめ</small></button>
@@ -1874,19 +2062,25 @@
       </div>
       <div id="camStatus" aria-live="polite">「カメラを起動」を押すと、ブラウザから<strong>カメラの許可</strong>を求められます（背面カメラ優先・音声は録りません）。映像はこの端末の中だけで扱われ、どこにも送られません。許可できない環境では、下の「カメラアプリで撮って読み込む」でも同じようにタグ付けできます。</div>
     </div>
+
+    <div class="undo-bar">
+      <span class="undo-text">押し間違えても大丈夫です。直前のしおりはここから取り消せます（投球数も1球戻ります）。</span>
+      <button type="button" id="undoLastTag" disabled>↩ 直前を取り消す</button>
+    </div>
+    <p class="pc-line"><span class="pc-pill" id="tagPitchCount" aria-live="polite">今日 0球</span></p>
     <div id="pitchWrap">
       <h3 class="tag-subhead">⚾ 球種で付ける <span>投げた瞬間に押すと、その時刻にタグが付きます</span></h3>
       <div class="tag-btns pitch-btns" id="pitchBtns"></div>
       <div id="pendingBar" hidden>
         <span class="grow" id="pendingText"></span>
         <button type="button" id="pendingDone">球種だけで確定</button>
-        <button type="button" id="pendingCancel">取り消す</button>
+        <button type="button" id="pendingCancel">↩ 取り消す</button>
       </div>
     </div>
     <h3 class="tag-subhead" id="resultHead">結果を付ける <span>球種の直後に押すと、1つのタグに合体します（結果だけでも付けられます）</span></h3>
     <div class="tag-btns" id="tagBtns"></div>
     <div id="formWrap">
-      <h3 class="tag-subhead">フォームの局面 <span>リリースなどの瞬間を残すとき</span></h3>
+      <h3 class="tag-subhead">投げる動きの場面 <span>リリースなど、大事な瞬間にしおりを付けるとき（局面）</span></h3>
       <div class="tag-btns form-btns" id="formBtns"></div>
     </div>
     <div class="tag-custom">
@@ -1930,7 +2124,7 @@
     </details>
     <div id="tagTrack" aria-label="タグの位置"><div class="line"></div></div>
     <div class="tag-head">
-      <strong>タグ一覧 <span id="tagCount"></span></strong>
+      <strong>しおり一覧 <span id="tagCount"></span></strong>
       <button class="primary" id="copyTags">書き出しをコピー</button>
       <button id="clearTags">全部消す</button>
     </div>
@@ -2029,7 +2223,7 @@
       <div class="ana-pane" id="anaDelayPane">
         <canvas class="ana-video" id="anaDelayCanvas" width="960" height="540" aria-label="遅延再生の映像（映像分析）"></canvas>
         <canvas class="ana-overlay" id="anaDelayOverlay" aria-hidden="true"></canvas>
-        <span class="ana-label delay" id="anaDelayLabel">⏪ ディレイ（見返し）</span>
+        <span class="ana-label delay" id="anaDelayLabel">⏪ 少し遅れて再生（見返し）</span>
         <div class="ana-empty" id="anaDelayEmpty">開始してから選んだ秒数だけ待つと、遅れた映像が流れます</div>
       </div>
     </div>
@@ -2057,7 +2251,7 @@
     </div>
     <div id="anaStatus" aria-live="polite">AI骨格はMediaPipe Pose（Googleの姿勢推定）を使い、処理はこの端末の中で行われます。全身が画面に入る画角だと検出しやすくなります。</div>
     <div class="phase-box" id="phaseBox">
-      <h3>🤖 局面の自動判定（推定）</h3>
+      <h3>🤖 投げる動きの場面を自動で探す（局面の推定）</h3>
       <p class="phase-lead">AI骨格の動きから、<b>トップ・踏み込み・リリース付近</b>の候補を推定して出します。ボール自体は見ていないので、<b>正確な瞬間ではなく「候補」</b>です（リリースは手首の速さが最大になった付近からの推定）。合っていれば<b>ワンタップでタグとして確定</b>でき、違うと思ったら却下してください。確定したタグはタグ一覧で時刻を少しずらすこともできます。真横から全身が入る画角だと推定しやすくなります。</p>
       <div class="phase-btns">
         <button type="button" class="btn" id="phaseAutoToggle" aria-pressed="true">🤖 自動で候補を出す：ON</button>
@@ -2143,7 +2337,7 @@
     <div id="skelGuide" class="note hidden"></div>
     <div class="btnrow" style="margin-top:12px">
       <button class="btn" id="presetSkel">見本の骨組みを出す</button>
-      <button class="btn" id="undoDraw">1つ戻す</button>
+      <button class="btn" id="undoDraw">↩ 1つ戻す（取り消し）</button>
       <button class="btn danger" id="clearDraw">線・骨組みを全部消す</button>
     </div>
     <div class="skel-style">
@@ -2358,12 +2552,20 @@
 
   </div>
   <div class="tab-panel" data-panel="save" role="tabpanel" aria-label="保存" hidden>
-  <p class="tab-lead">保存：選手を登録・切り替えて、ベスト・タグ・記録をすぐ読み込む画面です。<small>保存先はこの端末の中だけです（動画ファイル自体は保存されません）。</small></p>
+  <p class="tab-lead">📒 記録を見る<small>選手・今日の投球数・保存した記録はこちらです。保存先はこの端末の中だけです。</small></p>
   <section class="panel" id="savePanel">
     <h2>選手ごとに保存する</h2>
     <p class="desc">選手名・日付・メモと、今のタグ（球種・結果・時刻）や切り出し範囲の設定、線・骨組みを、この端末の中に保存します。次に開いたときも一覧から呼び出せます。</p>
 
-    <div class="reg-box" id="regBox">
+    <div class="player-switch in-panel" data-player-switch aria-label="選手の切り替え">
+    <div class="ps-main">
+      <span class="ps-label">👤 今の選手</span>
+      <select class="ps-select" aria-label="選手を選ぶ（選ぶとその選手のベスト・タグ・設定がすぐ読み込まれます）"></select>
+      <button type="button" class="ps-manage">＋ 選手を登録・編集</button>
+    </div>
+    <div class="ps-summary" aria-live="polite"></div>
+  </div>
+<div class="reg-box" id="regBox">
       <h3>👤 選手を登録して、すぐ読み込む</h3>
       <p class="desc">選手を選ぶと、その選手の<b>今日のベスト（球種別）・タグ・保存記録・設定</b>（投球／打撃、ディレイ秒数、切り出し範囲、スロー速度など）がすぐ読み込まれます。選手ごとに分けて、この端末の中に自動保存されます。入口・撮影・映像分析の画面からいつでも切り替えられます。</p>
       <div class="form-grid">
@@ -2579,13 +2781,10 @@
   </div>
 </div>
 <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
-  <button type="button" role="tab" data-tab="compare" aria-selected="false"><span class="ticon" aria-hidden="true">⚖️</span>比較</button>
-  <button type="button" role="tab" data-tab="tagging" aria-selected="true"><span class="ticon" aria-hidden="true">🏷️</span>タギング</button>
-  <button type="button" role="tab" data-tab="analysis" aria-selected="false"><span class="ticon" aria-hidden="true">📊</span>映像分析</button>
-  <button type="button" role="tab" data-tab="draw" aria-selected="false"><span class="ticon" aria-hidden="true">✏️</span>描画</button>
-  <button type="button" role="tab" data-tab="measure" aria-selected="false"><span class="ticon" aria-hidden="true">📐</span>計測</button>
-  <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">💾</span>保存</button>
-  <button type="button" role="tab" data-tab="duo" aria-selected="false"><span class="ticon" aria-hidden="true">📡</span>2台連携</button>
+  <button type="button" role="tab" data-tab="home" aria-selected="true"><span class="ticon" aria-hidden="true">🏠</span>トップ</button>
+  <button type="button" role="tab" data-tab="tagging" aria-selected="false"><span class="ticon" aria-hidden="true">🎥</span>撮影する</button>
+  <button type="button" role="tab" data-tab="watch" aria-selected="false"><span class="ticon" aria-hidden="true">▶️</span>動画を見る</button>
+  <button type="button" role="tab" data-tab="save" aria-selected="false"><span class="ticon" aria-hidden="true">📒</span>記録を見る</button>
 </nav>
 
 <!-- 専用画面：ライブだけ（1画面）／ディレイだけ（1画面）／ライブ＋ディレイ（2画面） -->
@@ -2598,7 +2797,7 @@
     </div>
     <div class="big-pane" id="bigDelayPane">
       <canvas id="bigDelayCanvas" width="960" height="540" aria-label="遅延再生の映像（大きく表示）"></canvas>
-      <span class="big-label delay" id="bigDelayLabel">⏪ ディレイ</span>
+      <span class="big-label delay" id="bigDelayLabel">⏪ 少し遅れて再生</span>
       <div class="big-empty" id="bigDelayEmpty">ディレイ準備中…</div>
       <div class="big-countdown" id="bigCountdown" hidden aria-live="polite">
         <span class="big-count-num" id="bigCountNum"></span>
@@ -2611,7 +2810,7 @@
       <span class="big-tag-title">⚾ 球種タグ</span>
       <span class="pc-pill" id="bigPitchCount" aria-live="polite">今日 0球</span>
       <span id="bigTagStatus" aria-live="polite"></span>
-      <button type="button" id="bigStopTag">■ 停止してタギングへ</button>
+      <button type="button" id="bigStopTag">■ 停止して撮影へ</button>
     </div>
     <div class="big-pitch-btns" id="bigPitchBtns" role="group" aria-label="球種でタグを付ける"></div>
     <div id="bigTagConfirm" aria-live="polite" hidden></div>
@@ -3623,6 +3822,13 @@ if(!text){ $("copyStatus").textContent="書き出すタグがありません。�
 copyText(text,"タグ一覧をコピーしました。LINEなどに貼って共有できます。");
 });
 $("clearTags").addEventListener("click",function(){
+if(!$("clearTags").classList.contains("arm")){
+$("clearTags").classList.add("arm"); $("clearTags").textContent="本当に全部消す？";
+$("tagStatus").textContent="しおりを全部消します。よければ、もう一度「本当に全部消す？」を押してください。";
+setTimeout(function(){$("clearTags").classList.remove("arm");$("clearTags").textContent="全部消す";},4000);
+return;
+}
+$("clearTags").classList.remove("arm"); $("clearTags").textContent="全部消す";
 pitchCountOnTagsRemoved(tags);
 tags=[]; pendingTagId=null; tagFilter="all"; clipPlay=null; renderTags();
 $("tagStatus").textContent="タグを全部消しました。";
@@ -4795,7 +5001,7 @@ $("sportBat").addEventListener("click",function(){ setSport("bat");});
    メインは単体モード（動画1本を大きく表示。撮影・タギング・描画・
    骨組み・計測は単体で完結）。2動画表示・重ね・同期は比較タブだけ。
    起動時は単体モード（タギング画面）。 */
-var currentTab="tagging";
+var currentTab="home";
 var viewMode="single"; /* single | compare */
 function applyViewMode(){
 var single=viewMode==="single";
@@ -4809,8 +5015,9 @@ requestFrame();
 function setTab(name){
 currentTab=name;
 viewMode=name==="compare"?"compare":"single";
+var tabSel={home:"home",tagging:"tagging",analysis:"tagging",duo:"tagging",watch:"watch",compare:"watch",draw:"watch",measure:"watch",save:"save"}[name]||"home";
 document.querySelectorAll(".tabbar button[data-tab]").forEach(function(b){
-b.setAttribute("aria-selected",String(b.dataset.tab===name));
+b.setAttribute("aria-selected",String(b.dataset.tab===tabSel));
 });
 document.querySelectorAll(".tab-panel[data-panel]").forEach(function(p){
 p.hidden=p.dataset.panel!==name;
@@ -4820,6 +5027,7 @@ document.body.dataset.tab=name;
 if(name==="analysis"){ if(typeof anaOnEnter==="function") anaOnEnter();}
 else if(typeof anaOnLeave==="function") anaOnLeave();
 if(name==="tagging") renderTags();
+if(name==="save"&&typeof renderPitchCount==="function") renderPitchCount(true);
 if(name==="save"&&typeof renderPlayers==="function"){ ensurePlayers(); renderPlayers(); refreshExpSources();}
 window.scrollTo(0,0);
 requestFrame();
@@ -7425,7 +7633,7 @@ if(document.activeElement!==input) input.value=st.limit;
 document.querySelectorAll("[data-pc-limit]").forEach(function(b){
 b.setAttribute("aria-pressed",String(parseInt(b.dataset.pcLimit,10)===st.limit));
 });
-["bigPitchCount","anaPitchCount"].forEach(function(id){
+["bigPitchCount","anaPitchCount","tagPitchCount"].forEach(function(id){
 var pill=$(id);
 if(!pill) return;
 pill.textContent="⚾ "+pitchCountSummaryText();
@@ -9864,6 +10072,126 @@ trendRender();
 });
 trendRender();
 }
+
+
+/* ---------- 初心者向け：3ステップガイド／トップの大きな3つ／取り消し ---------- */
+document.querySelectorAll("[data-go-tab]").forEach(function(btn){
+btn.addEventListener("click",function(){
+setTab(btn.dataset.goTab);
+if(btn.dataset.goTarget){
+var target=$(btn.dataset.goTarget);
+if(target) setTimeout(function(){
+var det=target.closest?target.closest("details"):null;
+if(det) det.open=true;
+target.scrollIntoView({behavior:"smooth",block:"start"});
+},60);
+}
+});
+});
+function trySample(){
+setTab("watch");
+setTimeout(function(){
+$("stage").scrollIntoView({behavior:"smooth",block:"start"});
+if(!playing) $("playBtn").click();
+},60);
+}
+$("sampleTry").addEventListener("click",trySample);
+$("sampleTry2").addEventListener("click",trySample);
+$("advSportToggle").addEventListener("click",function(){
+if(sport==="pitch") $("sportBat").click(); else $("sportPitch").click();
+$("advSportToggle").firstChild.textContent=sport==="pitch"?"🏏 バッティングに切り替える":"⚾ 投球に切り替える";
+});
+var GUIDE_KEY="formlab_guide_off";
+var guideStep=1;
+var GUIDE_STEPS=[
+{title:"① 選手を選ぶ",desc:"下の「今の選手」で選んでください。登録がまだなら、そのままでも使えます。",action:"👤 選手を選ぶ"},
+{title:"② 撮影する",desc:"カメラは「真横から、全身が入るように」置くのがコツです。ガイドで確認してから起動してください。",action:"🎥 撮影画面を開く"},
+{title:"③ 直前の投球を見る",desc:"投げ終わって画面を見ると、自分の投球が自動で流れます。球種ボタンでしおりが付きます。",action:"⏪ 直前の投球を見る"}
+];
+function guideRender(){
+var st=GUIDE_STEPS[guideStep-1];
+$("guideStepTitle").textContent=st.title;
+$("guideStepDesc").textContent=st.desc;
+$("guideAction").textContent=st.action;
+$("guideNext").textContent=guideStep>=3?"ガイドを終える":"やらずに次へ →";
+document.querySelectorAll("[data-guide-dot]").forEach(function(d){
+var n=parseInt(d.dataset.guideDot,10);
+d.classList.toggle("on",n===guideStep);
+d.classList.toggle("done",n<guideStep);
+});
+}
+function guideShow(on){
+$("guideCard").hidden=!on;
+$("guideReopen").hidden=on;
+if(on) guideRender();
+}
+function guideAdvance(){
+if(guideStep>=3){ guideShow(false); return;}
+guideStep++; guideRender();
+}
+$("guideAction").addEventListener("click",function(){
+if(guideStep===1){
+var sel=document.querySelector(".player-switch-top .ps-select");
+if(sel){ sel.scrollIntoView({behavior:"smooth",block:"center"});
+setTimeout(function(){ sel.focus(); if(sel.showPicker) try{sel.showPicker();}catch(e){} },250);}
+guideAdvance();
+}else if(guideStep===2){
+guideAdvance();
+setTab("tagging");
+setTimeout(function(){ var g=$("camGuide"); if(g){g.open=true; g.scrollIntoView({behavior:"smooth",block:"start"});} },60);
+}else{
+guideShow(false);
+var delayBtn=document.querySelector('[data-panel="tagging"] [data-big-kind="delay"]');
+if(delayBtn) delayBtn.click();
+}
+});
+$("guideNext").addEventListener("click",guideAdvance);
+$("guideSkip").addEventListener("click",function(){ guideShow(false);});
+$("guideOff").addEventListener("click",function(){
+try{ window.localStorage.setItem(GUIDE_KEY,"1");}catch(e){}
+guideShow(false);
+});
+$("guideReopen").addEventListener("click",function(){
+try{ window.localStorage.removeItem(GUIDE_KEY);}catch(e){}
+guideStep=1; guideShow(true);
+$("guideCard").scrollIntoView({behavior:"smooth",block:"start"});
+});
+(function(){
+var off=false;
+try{ off=window.localStorage.getItem(GUIDE_KEY)==="1";}catch(e){}
+guideShow(!off);
+})();
+/* 撮影位置ガイドの確認チェック */
+document.querySelectorAll("[data-cg-check]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var on=btn.getAttribute("aria-pressed")!=="true";
+btn.setAttribute("aria-pressed",String(on));
+btn.textContent=(on?"☑ ":"☐ ")+btn.textContent.replace(/^[☐☑] /,"");
+var all=Array.prototype.every.call(document.querySelectorAll("[data-cg-check]"),function(b){
+return b.getAttribute("aria-pressed")==="true";});
+$("cgOk").textContent=all?"✓ 準備OKです。下の「カメラを起動」を押してください。":"";
+});
+});
+/* 直前のしおりを取り消す（投球数も戻す） */
+function undoRefresh(){
+var btn=$("undoLastTag"); if(!btn) return;
+btn.disabled=!tags.length;
+btn.textContent=tags.length?"↩ 直前を取り消す（"+tags[tags.length-1].label+"）":"↩ 直前を取り消す";
+}
+$("undoLastTag").addEventListener("click",function(){
+if(!tags.length) return;
+var tag=tags[tags.length-1];
+pitchCountOnTagRemoved(tag);
+tags=tags.filter(function(t){ return t.id!==tag.id;});
+if(pendingTagId===tag.id) pendingTagId=null;
+if(clipPlay&&clipPlay.tagId===tag.id) clipPlay=null;
+$("tagStatus").textContent="「"+tag.label+"」のしおりを取り消しました。";
+renderTags(); undoRefresh();
+});
+if(window.MutationObserver&&$("tagList")){
+new MutationObserver(undoRefresh).observe($("tagList"),{childList:true});
+}
+undoRefresh();
 
 if(typeof initPlayerRegistry==="function") initPlayerRegistry();
 initPitchCount();
